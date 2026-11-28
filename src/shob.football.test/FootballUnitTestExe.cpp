@@ -30,6 +30,11 @@ TEST(unitTest, testResults2standingsWithExtras)
     TestResultsToStandings::test3();
 }
 
+TEST(unitTest, testDeterministicSort)
+{
+    TestResultsToStandings::test_deterministic_sort();
+}
+
 TEST(unitTest, testResults2standingsWithMutualResults)
 {
     TestResultsToStandings::testMutualResults();

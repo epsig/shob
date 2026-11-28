@@ -12,16 +12,18 @@ namespace shob::football::test
 {
     using namespace readers::test;
 
-    const std::string eredivisie = "../../data/sport/eredivisie/eredivisie_2023_2024.csv";
+    const std::string eredivisie_2023_2024 = "../../data/sport/eredivisie/eredivisie_2023_2024.csv";
+    const std::string eredivisie_2021_2022 = "../../data/sport/eredivisie/eredivisie_2021_2022.csv";
     const std::string u2s = "../../data/sport/eredivisie/eredivisie_u2s.csv";
-    const std::string filename = TestUtils::refFileWithPath(__FILE__, eredivisie);
+    const std::string filename1 = TestUtils::refFileWithPath(__FILE__, eredivisie_2023_2024);
+    const std::string filename2 = TestUtils::refFileWithPath(__FILE__, eredivisie_2021_2022);
     const std::string clubs = "../../data/sport/clubs.csv";
 
     void TestResultsToStandings::test1()
     {
         auto competition = FootballCompetition();
 
-        competition.readFromCsv(filename);
+        competition.readFromCsv(filename1);
 
         auto table = ResultsToStandings::u2s(competition);
 
@@ -33,7 +35,7 @@ namespace shob::football::test
         const std::string filename2 = TestUtils::refFileWithPath(__FILE__, clubs);
         auto competition = FootballCompetition();
 
-        competition.readFromCsv(filename);
+        competition.readFromCsv(filename1);
 
         auto table = ResultsToStandings::u2s(competition);
 
@@ -52,7 +54,7 @@ namespace shob::football::test
         const std::string filename2 = TestUtils::refFileWithPath(__FILE__, clubs);
         auto competition = FootballCompetition();
     
-        competition.readFromCsv(filename);
+        competition.readFromCsv(filename1);
     
         auto table = ResultsToStandings::u2s(competition);
         auto extras = readers::CsvAllSeasonsReader();
@@ -133,6 +135,23 @@ namespace shob::football::test
         EXPECT_EQ(stand.list[1].sumPointsOpponents, 0);
         EXPECT_EQ(stand.list[2].sumPointsOpponents, 3);
         EXPECT_EQ(stand.list[3].sumPointsOpponents, 3);
+    }
+
+    void TestResultsToStandings::test_deterministic_sort()
+    {
+        auto competition = FootballCompetition();
+
+        competition.readFromCsv(filename2);
+
+        auto table = ResultsToStandings::u2s(competition);
+
+        EXPECT_EQ(table.list.size(), 18);
+
+        // 11th place has 36 points, 12th place has 36 points, and equal goal difference,
+        // but 11th place has more goals scored than 12th place,
+        // so 11th place is grn and 12th place is gae
+        EXPECT_EQ(table.list[11].team, "grn");
+        EXPECT_EQ(table.list[12].team, "gae");
     }
 
     TEST(ResultsToStandings, NationsLeagueHeadToHeadBeforeOverallGoals)
