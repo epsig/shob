@@ -624,24 +624,6 @@ namespace shob::pages
     MultipleStrings FormatStatsEredivisie::table5_to_html(const std::vector<std::pair<Season, football::Numbers1>>& topscorers) const
     {
         constexpr int threshold = 30;
-        struct tpSummary
-        {
-            std::string season;
-            std::string name;
-            int goals = 0;
-            int rank = 0;
-            bool compare(const tpSummary& other) const
-            {
-                if (goals == other.goals)
-                {
-                    return season < other.season;
-                }
-                else
-                {
-                    return goals > other.goals;
-                }
-            }
-        };
 
         auto sortedTp = std::vector<tpSummary>();
         for (const auto & tp : topscorers)
