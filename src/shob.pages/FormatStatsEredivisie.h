@@ -53,6 +53,25 @@ namespace shob::pages
         int first_year_standings = 0;
     };
 
+    struct tpSummary
+    {
+        std::string season;
+        std::string name;
+        int goals = 0;
+        int rank = 0;
+        bool compare(const tpSummary& other) const
+        {
+            if (goals == other.goals)
+            {
+                return season < other.season;
+            }
+            else
+            {
+                return goals > other.goals;
+            }
+        }
+    };
+
     class FormatStatsEredivisie
     {
     public:

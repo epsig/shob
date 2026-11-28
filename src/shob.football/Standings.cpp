@@ -164,6 +164,21 @@ namespace shob::football
         {
             if (totalGames == other.totalGames)
             {
+                if (goalDifference() == other.goalDifference())
+                {
+                    if (goals == other.goals)
+                    {
+                        return team < other.team;
+                    }
+                    else
+                    {
+                        return goals > other.goals;
+                    }
+                }
+                else
+                {
+                    return goalDifference() > other.goalDifference();
+                }
                 return goalDifference() > other.goalDifference();
             }
             else

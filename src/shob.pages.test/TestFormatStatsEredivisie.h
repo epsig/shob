@@ -10,6 +10,7 @@ namespace shob::pages::test
         static void test3();
         static void test4();
         static void test5();
+        static void test_sorting_all_time_topscorers();
     };
 
 }
