@@ -154,6 +154,27 @@ namespace shob::football::test
         EXPECT_EQ(table.list[12].team, "gae");
     }
 
+    void TestResultsToStandings::testZeroMatches()
+    {
+        auto competition = FootballCompetition();
+        auto match = FootballMatch("A", "B", std::make_shared<general::ItDate>(20240101), "-", 12345, "");
+        competition.matches.push_back(match);
+        auto table = ResultsToStandings::u2s(competition);
+        ASSERT_EQ(table.list.size(), 2);
+        EXPECT_EQ(table.list[0].team, "A");
+        EXPECT_EQ(table.list[1].team, "B");
+        for (const auto& row : table.list)
+        {
+            EXPECT_EQ(row.totalGames, 0);
+            EXPECT_EQ(row.points, 0);
+            EXPECT_EQ(row.wins, 0);
+            EXPECT_EQ(row.draws, 0);
+            EXPECT_EQ(row.losses, 0);
+            EXPECT_EQ(row.goals, 0);
+            EXPECT_EQ(row.goalsAgainst, 0);
+        }
+    }
+
     TEST(ResultsToStandings, NationsLeagueHeadToHeadBeforeOverallGoals)
     {
         auto competition = FootballCompetition();
