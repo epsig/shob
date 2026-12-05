@@ -16,7 +16,8 @@ namespace shob::football
             const auto& score = match.result;
             if (score == "-")
             {
-                continue;
+                table.findIndex(match.team1); // ensure team is in table
+                table.findIndex(match.team2); // idem
             }
             else if (match.team2 == "straf")
             {

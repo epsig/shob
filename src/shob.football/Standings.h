@@ -69,11 +69,11 @@ namespace shob::football
         void addNecessaryMutualResults(const std::vector<compactMatch>& matches);
         void sortNationsLeague(const std::vector<compactMatch>& matches);
         void addResultsOpponents(const std::vector<compactMatch>& matches);
+        size_t findIndex(const std::string& team);
     private:
         std::map<std::string, u2sExtra> extras;
         std::map<std::string, std::string> mapExtra;
         void addRow(const std::string& team1, const int goals1, const int goals2, const bool switched);
-        size_t findIndex(const std::string& team);
         void updateTeamWithExtras(std::string& team, const std::vector<std::string>& extraData, const int punishment) const;
         void updateTeamWithWnsCl(std::string& team, const size_t i) const;
         void expandExtra(std::string& extra) const;

@@ -12,5 +12,6 @@ namespace shob::football::test
         static void testMutualResults();
         static void testSortOnResultsOpponents();
         static void testSortOnResultsOpponent2Matches();
+        static void testZeroMatches();
     };
 }

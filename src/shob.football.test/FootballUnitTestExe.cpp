@@ -50,6 +50,11 @@ TEST(unitTest, testSortOnResultsOpponents2Matches)
     TestResultsToStandings::testSortOnResultsOpponent2Matches();
 }
 
+TEST(unitTest, testZeroMatches)
+{
+    TestResultsToStandings::testZeroMatches();
+}
+
 TEST(unitTest, TestFootballCompetition)
 {
     TestFootballCompetition::test1();
