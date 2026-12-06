@@ -4,6 +4,7 @@
 #include "../shob.teams/ClubTeams.h"
 #include "../shob.html/Settings.h"
 #include "../shob.general/MultipleStrings.h"
+#include "../shob.general/Translations.h"
 #include "../shob.football/ResultsToStandings.h"
 #include "../shob.football/Topscorers.h"
 
@@ -85,6 +86,8 @@ namespace shob::pages
         const teams::ClubTeams teams;
         const StatFilesSummary list_matches;
         const html::Settings settings;
+        general::Translations translations;
+        std::string tr(const std::string& key) const;
         static void updateOneResult(teamWithMinMaxResults& result, const int x, const std::string& team);
         goalsSummary getGoalsSummary(const football::Standings& table) const;
         static sumGoalsAndMatches getSumGoalsAndMatches(const football::Standings& table);

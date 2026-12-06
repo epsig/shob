@@ -4,6 +4,7 @@
 #include "TestUniqueStrings.h"
 #include "TestGlob.h"
 #include "TestSeason.h"
+#include "TestTranslations.h"
 
 using namespace shob::general::test;
 
@@ -57,5 +58,20 @@ TEST(unitTest, testSeason1)
 TEST(unitTest, testSeason2)
 {
     TestSeason::test2();
+}
+
+TEST(unitTest, testTranslationsLoadAndTranslate)
+{
+    TestTranslations::testLoadAndTranslate();
+}
+
+TEST(unitTest, testTranslationsFallbackToEnglish)
+{
+    TestTranslations::testFallbackToEnglish();
+}
+
+TEST(unitTest, testTranslationsMissingReturnsKey)
+{
+    TestTranslations::testMissingReturnsKey();
 }
 
