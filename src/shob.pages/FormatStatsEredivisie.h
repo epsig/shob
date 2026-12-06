@@ -77,7 +77,7 @@ namespace shob::pages
     {
     public:
         FormatStatsEredivisie(std::string folder, teams::ClubTeams& teams, StatFilesSummary& list_matches,
-            const html::Settings& settings);
+            const html::Settings& settings, general::Translations translations);
         void getPagesToFile(const bool extraStats, const std::string& filename) const;
         general::MultipleStrings getStats(const bool extraStats) const;
         static std::string getOutputFilename(const std::string& folder, const bool extraStats);

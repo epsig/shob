@@ -14,7 +14,7 @@ namespace shob::pages::test
 
     void TestFormatStatsEredivisie::test1()
     {
-        const std::string dataMap = "../../data/sport/eredivisie/";
+        const std::string dataMap = "../../data";
         const std::string dataFolder = TestUtils::refFileWithPath(__FILE__, dataMap);
         constexpr auto settings = html::Settings();
         const auto fmt_stats_eredivisie = FormatStatsEredivisieBuilder::build(dataFolder, settings);
@@ -25,7 +25,7 @@ namespace shob::pages::test
 
     void TestFormatStatsEredivisie::test2()
     {
-        const std::string dataMap = "../../data/sport/eredivisie";
+        const std::string dataMap = "../../data";
         const std::string dataFolder = TestUtils::refFileWithPath(__FILE__, dataMap);
         constexpr auto settings = html::Settings();
         const auto fmt_stats_eredivisie = FormatStatsEredivisieBuilder::build(dataFolder, settings);

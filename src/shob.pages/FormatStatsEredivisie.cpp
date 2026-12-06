@@ -13,44 +13,13 @@ namespace shob::pages
 {
     namespace fs = std::filesystem;
 
-    namespace
-    {
-        std::string getTranslationsFolder(const std::string& sportDataFolder)
-        {
-            const auto base = fs::path(sportDataFolder);
-            const auto candidates = std::vector<fs::path>{
-                base / "../translations",
-                base / "../../translations",
-                base / "../../data/translations",
-                fs::path("../data/translations"),
-                fs::path("data/translations")
-            };
-
-            for (const auto& candidate : candidates)
-            {
-                if (fs::exists(candidate / "translations.en.xml") && fs::exists(candidate / "translations.nl.xml"))
-                {
-                    return candidate.lexically_normal().string();
-                }
-            }
-
-            return "";
-        }
-    }
-
     using namespace shob::general;
 
     FormatStatsEredivisie::FormatStatsEredivisie(std::string folder, teams::ClubTeams& teams, StatFilesSummary& list_matches,
-        const html::Settings& settings) :
+        const html::Settings& settings, general::Translations translations) :
         sportDataFolder(std::move(folder)), teams(std::move(teams)), list_matches(std::move(list_matches)),
-        settings(settings)
+        settings(settings), translations(std::move(translations))
     {
-        const auto translationsFolder = getTranslationsFolder(sportDataFolder);
-        if (!translationsFolder.empty())
-        {
-            translations.loadFile("en", translationsFolder + "/translations.en.xml");
-            translations.loadFile("nl", translationsFolder + "/translations.nl.xml");
-        }
     }
 
     std::string FormatStatsEredivisie::tr(const std::string& key) const
@@ -335,18 +304,9 @@ namespace shob::pages
     {
         html::TableContent content1;
 
-        if (settings.lang == html::Language::English)
-        {
-            content1.header.data = { tr("stats.common.season"), tr("stats.table1.mostGoals"), tr("stats.table1.leastGoals"),
-                tr("stats.table1.mostGoalsAgainst"), tr("stats.table1.leastGoalsAgainst"),
-                tr("stats.table1.highestGoalDifference"), tr("stats.table1.lowestGoalDifference") };
-        }
-        else
-        {
-            content1.header.data = { tr("stats.common.season"), tr("stats.table1.mostGoals"), tr("stats.table1.leastGoals"),
-                tr("stats.table1.mostGoalsAgainst"), tr("stats.table1.leastGoalsAgainst"),
-                tr("stats.table1.highestGoalDifference"), tr("stats.table1.lowestGoalDifference") };
-        }
+        content1.header.data = { tr("stats.common.season"), tr("stats.table1.mostGoals"), tr("stats.table1.leastGoals"),
+            tr("stats.table1.mostGoalsAgainst"), tr("stats.table1.leastGoalsAgainst"),
+            tr("stats.table1.highestGoalDifference"), tr("stats.table1.lowestGoalDifference") };
 
         for (int updown = 1; updown <= 2; updown++)
         {
@@ -398,16 +358,8 @@ namespace shob::pages
     {
         html::TableContent content;
 
-        if (settings.lang == html::Language::English)
-        {
-            content.header.data = { tr("stats.common.season"), tr("stats.table2.goals"), tr("stats.table2.average"),
-                tr("stats.table2.nameTopscorer"), tr("stats.table2.numberOfGoals") };
-        }
-        else
-        {
-            content.header.data = { tr("stats.common.season"), tr("stats.table2.goals"), tr("stats.table2.average"),
-                tr("stats.table2.nameTopscorer"), tr("stats.table2.numberOfGoals") };
-        }
+        content.header.data = { tr("stats.common.season"), tr("stats.table2.goals"), tr("stats.table2.average"),
+            tr("stats.table2.nameTopscorer"), tr("stats.table2.numberOfGoals") };
 
         for (int updown = 1; updown <= 2; updown++)
         {
@@ -467,16 +419,8 @@ namespace shob::pages
     {
         html::TableContent content1;
 
-        if (settings.lang == html::Language::English)
-        {
-            content1.header.data = { tr("stats.common.season"), tr("stats.table3.biggestVictory"),
-                tr("stats.table3.mostGoalsPerTeam"), tr("stats.table3.mostGoalsPerMatch") };
-        }
-        else
-        {
-            content1.header.data = { tr("stats.common.season"), tr("stats.table3.biggestVictory"),
-                tr("stats.table3.mostGoalsPerTeam"), tr("stats.table3.mostGoalsPerMatch") };
-        }
+        content1.header.data = { tr("stats.common.season"), tr("stats.table3.biggestVictory"),
+            tr("stats.table3.mostGoalsPerTeam"), tr("stats.table3.mostGoalsPerMatch") };
 
         content1.colWidths = { 1, 2, 2, 2 };
 
@@ -510,18 +454,9 @@ namespace shob::pages
     {
         html::TableContent content1;
 
-        if (settings.lang == html::Language::English)
-        {
-            content1.header.data = { tr("stats.common.season"), tr("stats.table4a.totalSpectators"),
-                tr("stats.table4a.meanPerMatch"), tr("stats.table4a.highestMeanPerTeam"),
-                tr("stats.table4a.lowestMeanPerTeam")};
-        }
-        else
-        {
-            content1.header.data = { tr("stats.common.season"), tr("stats.table4a.totalSpectators"),
-                tr("stats.table4a.meanPerMatch"), tr("stats.table4a.highestMeanPerTeam"),
-                tr("stats.table4a.lowestMeanPerTeam") };
-        }
+        content1.header.data = { tr("stats.common.season"), tr("stats.table4a.totalSpectators"),
+            tr("stats.table4a.meanPerMatch"), tr("stats.table4a.highestMeanPerTeam"),
+            tr("stats.table4a.lowestMeanPerTeam") };
 
         for (int updown = 1; updown <= 2; updown++)
         {
@@ -597,14 +532,7 @@ namespace shob::pages
     {
         html::TableContent content1;
 
-        if (settings.lang == html::Language::English)
-        {
-            content1.header.data = { tr("stats.common.season"), tr("stats.table4b.mostVisitors"), tr("stats.table4b.leastVisitors")};
-        }
-        else
-        {
-            content1.header.data = { tr("stats.common.season"), tr("stats.table4b.mostVisitors"), tr("stats.table4b.leastVisitors")};
-        }
+        content1.header.data = { tr("stats.common.season"), tr("stats.table4b.mostVisitors"), tr("stats.table4b.leastVisitors") };
 
         for (int updown = 1; updown <= 2; updown++)
         {
@@ -687,14 +615,7 @@ namespace shob::pages
 
         html::TableContent content;
 
-        if (settings.lang == html::Language::English)
-        {
-            content.header.data = { tr("stats.table5.rank"), tr("stats.common.season"), tr("stats.table2.nameTopscorer"), tr("stats.table2.numberOfGoals") };
-        }
-        else
-        {
-            content.header.data = { tr("stats.table5.rank"), tr("stats.common.season"), tr("stats.table2.nameTopscorer"), tr("stats.table2.numberOfGoals") };
-        }
+        content.header.data = { tr("stats.table5.rank"), tr("stats.common.season"), tr("stats.table2.nameTopscorer"), tr("stats.table2.numberOfGoals") };
 
         std::ranges::sort(sortedTp, [](const tpSummary& val1, const tpSummary& val2) {return val1.compare(val2); });
 
