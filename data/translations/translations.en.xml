@@ -52,8 +52,8 @@
   <text key="ec.group.pool">Pool</text>
   <text key="ec.round.intermediate">Intermediate round</text>
   <text key="ec.round.roundSuffix">th round</text>
-  <text key="ec.round.last16Final">Last 16</text>
-  <text key="ec.round.last8Final">Last 8</text>
+  <text key="ec.round.last16Final">Round of 32</text>
+  <text key="ec.round.last8Final">Round of 16</text>
   <text key="ec.menu.final">Final</text>
   <text key="ec.page.title">Europa cup football season</text>
   <text key="ec.menu.otherSeasons">other seasons</text>
