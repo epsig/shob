@@ -16,10 +16,16 @@ namespace shob::pages
     using namespace shob::general;
 
     FormatStatsEredivisie::FormatStatsEredivisie(std::string folder, teams::ClubTeams& teams, StatFilesSummary& list_matches,
-        const html::Settings& settings) :
+        const html::Settings& settings, general::Translations translations) :
         sportDataFolder(std::move(folder)), teams(std::move(teams)), list_matches(std::move(list_matches)),
-        settings(settings)
+        settings(settings), translations(std::move(translations))
     {
+    }
+
+    std::string FormatStatsEredivisie::tr(const std::string& key) const
+    {
+        const std::string locale = settings.lang == html::Language::English ? "en" : "nl";
+        return translations.translate(locale, key);
     }
 
     void FormatStatsEredivisie::getPagesToFile(const bool extraStats, const std::string& filename) const
@@ -108,18 +114,18 @@ namespace shob::pages
         }
 
         auto topmenu = MultipleStrings();
-        topmenu.addContent("<hr>| <a href=\"#extr_goals\">meeste/minste goals</a>");
-        topmenu.addContent("| <a href=\"#tot_goals\">totaal goals/topscorers</a>");
-        topmenu.addContent("| <a href=\"#extr_uitsl\">opvallende uitslagen</a>");
-        topmenu.addContent("| <a href=\"#toesch\">toeschouwersaantallen</a>");
+        topmenu.addContent(std::format("<hr>| <a href=\"#extr_goals\">{}</a>", tr("stats.menu.mostLeastGoals")));
+        topmenu.addContent(std::format("| <a href=\"#tot_goals\">{}</a>", tr("stats.menu.totalGoalsTopscorers")));
+        topmenu.addContent(std::format("| <a href=\"#extr_uitsl\">{}</a>", tr("stats.menu.strikingResults")));
+        topmenu.addContent(std::format("| <a href=\"#toesch\">{}</a>", tr("stats.menu.spectators")));
         if (extraStats)
         {
-            topmenu.addContent("| <a href=\"#all_time_tp\">all time topscorers</a>");
-            topmenu.addContent("| <a href=\"sport_voetbal_nl_stats.html\">samengevat</a>");
+            topmenu.addContent(std::format("| <a href=\"#all_time_tp\">{}</a>", tr("stats.menu.allTimeTopscorers")));
+            topmenu.addContent(std::format("| <a href=\"sport_voetbal_nl_stats.html\">{}</a>", tr("stats.menu.summary")));
         }
         else
         {
-            topmenu.addContent("| <a href=\"sport_voetbal_nl_stats_more.html\">meer stats</a>");
+            topmenu.addContent(std::format("| <a href=\"sport_voetbal_nl_stats_more.html\">{}</a>", tr("stats.menu.moreStats")));
         }
         topmenu.addContent("|<hr>");
 
@@ -130,7 +136,7 @@ namespace shob::pages
         auto return_value4b = table4b_to_html(table4);
 
         auto hb = HeadBottomInput(dd);
-        hb.title = "Statistieken eredivisie";
+        hb.title = tr("stats.pageTitle");
         hb.js = JavaScriptType::SortTable;
         hb.css = StyleSheetType::SeparateFile;
         std::swap(hb.body, topmenu);
@@ -298,16 +304,9 @@ namespace shob::pages
     {
         html::TableContent content1;
 
-        if (settings.lang == html::Language::English)
-        {
-            content1.header.data = { "season", "most goals", "least goals", "most goals against", "least goals against",
-                "highest goal difference", "lowest goal difference" };
-        }
-        else
-        {
-            content1.header.data = { "seizoen", "meeste goals", "minste goals", "meeste tegengoals", "minste tegengoals",
-                "hoogste doelsaldo", "laagste doelsaldo" };
-        }
+        content1.header.data = { tr("stats.common.season"), tr("stats.table1.mostGoals"), tr("stats.table1.leastGoals"),
+            tr("stats.table1.mostGoalsAgainst"), tr("stats.table1.leastGoalsAgainst"),
+            tr("stats.table1.highestGoalDifference"), tr("stats.table1.lowestGoalDifference") };
 
         for (int updown = 1; updown <= 2; updown++)
         {
@@ -339,16 +338,16 @@ namespace shob::pages
         auto Table = html::Table(settings);
         Table.id = "id2";
         auto return_value = MultipleStrings();
-        return_value.addContent("<p id=\"extr_goals\">Gebruik pijltje om te sorteren</p>");
+        return_value.addContent(std::format("<p id=\"extr_goals\">{}</p>", tr("stats.table.sortHint")));
         auto table = Table.buildTable({ content1, content });
         return_value.addContent(table);
         if (data.back().first.getFirstYear() == 1956)
         {
-            return_value.addContent("<p>seizoen 2019-2020 is over 232 wedstrijden; seizoenen 1962-1963 t/m 1965-1966 over 240 wedstrijden en de overige seizoenen over 306 wedstrijden.</p>");
+            return_value.addContent(std::format("<p>{}</p>", tr("stats.table1.matchesPerSeason.long")));
         }
         else
         {
-            return_value.addContent("<p>seizoen 2019-2020 is over 232 wedstrijden; overige over 306.</p>");
+            return_value.addContent(std::format("<p>{}</p>", tr("stats.table1.matchesPerSeason.short")));
         }
         return return_value;
     }
@@ -359,14 +358,8 @@ namespace shob::pages
     {
         html::TableContent content;
 
-        if (settings.lang == html::Language::English)
-        {
-            content.header.data = { "season", "goals", "average", "name topscorer", "number of goals" };
-        }
-        else
-        {
-            content.header.data = { "seizoen", "doelpunten", "gemiddelde", "naam topscorer", "aantal goals" };
-        }
+        content.header.data = { tr("stats.common.season"), tr("stats.table2.goals"), tr("stats.table2.average"),
+            tr("stats.table2.nameTopscorer"), tr("stats.table2.numberOfGoals") };
 
         for (int updown = 1; updown <= 2; updown++)
         {
@@ -426,14 +419,8 @@ namespace shob::pages
     {
         html::TableContent content1;
 
-        if (settings.lang == html::Language::English)
-        {
-            content1.header.data = { "season", "biggest victory", "most goals per team", "most goals per match" };
-        }
-        else
-        {
-            content1.header.data = { "seizoen", "ruimste zege", "meeste treffers (&eacute;&eacute;n van beide)", "hoogste totaal" };
-        }
+        content1.header.data = { tr("stats.common.season"), tr("stats.table3.biggestVictory"),
+            tr("stats.table3.mostGoalsPerTeam"), tr("stats.table3.mostGoalsPerMatch") };
 
         content1.colWidths = { 1, 2, 2, 2 };
 
@@ -467,16 +454,9 @@ namespace shob::pages
     {
         html::TableContent content1;
 
-        if (settings.lang == html::Language::English)
-        {
-            content1.header.data = { "season", "total number of spectators", "mean per match", "highest mean per team",
-                "lowest mean per team"};
-        }
-        else
-        {
-            content1.header.data = { "seizoen", "totaal aantal toeschouwers", "gemiddelde per wedstrijd",
-                "hoogste gemiddelde per club", "laagste gemiddelde per club" };
-        }
+        content1.header.data = { tr("stats.common.season"), tr("stats.table4a.totalSpectators"),
+            tr("stats.table4a.meanPerMatch"), tr("stats.table4a.highestMeanPerTeam"),
+            tr("stats.table4a.lowestMeanPerTeam") };
 
         for (int updown = 1; updown <= 2; updown++)
         {
@@ -533,8 +513,11 @@ namespace shob::pages
         if (results.front().second.estimateSpectatorsCurrentSeason)
         {
             auto szn = results.front().first;
-            return_value.addContent(std::format("<p>Schatting van het totaal aantal toeschouwers voor {}: {:.1f} miljoen.</p>",
-                szn.toString(), static_cast<double>(results.front().second.totalSpectators) * 1e-6));
+            return_value.addContent(std::format("<p>{} {}: {:.1f} {}.</p>",
+                tr("stats.table4a.estimateTotalForSeason"),
+                szn.toString(),
+                static_cast<double>(results.front().second.totalSpectators) * 1e-6,
+                tr("stats.table4a.million")));
         }
         else
         {
@@ -549,14 +532,7 @@ namespace shob::pages
     {
         html::TableContent content1;
 
-        if (settings.lang == html::Language::English)
-        {
-            content1.header.data = { "season", "most visitors", "least visitors"};
-        }
-        else
-        {
-            content1.header.data = { "seizoen", "best bezocht", "minst bezocht"};
-        }
+        content1.header.data = { tr("stats.common.season"), tr("stats.table4b.mostVisitors"), tr("stats.table4b.leastVisitors") };
 
         for (int updown = 1; updown <= 2; updown++)
         {
@@ -591,14 +567,10 @@ namespace shob::pages
             body.data[2] = std::format("{:04.1f} k", static_cast<double>(data.mostSpectators[0].spectators) * 1e-3);
             if (data.leastSpectators.size() > 3 && data.leastSpectators[0].spectators == 0)
             {
-                if (settings.lang == html::Language::Dutch)
-                {
-                    body.data[3] = std::format("Geen publiek bij {} duels.", data.leastSpectators.size());
-                }
-                else
-                {
-                    body.data[3] = std::format("No spectators at {} matches.", data.leastSpectators.size());
-                }
+                body.data[3] = std::format("{} {} {}.",
+                    tr("stats.table4b.noSpectatorsAt"),
+                    data.leastSpectators.size(),
+                    tr("stats.table4b.matches"));
             }
             else
             {
@@ -643,14 +615,7 @@ namespace shob::pages
 
         html::TableContent content;
 
-        if (settings.lang == html::Language::English)
-        {
-            content.header.data = { "rank", "season", "name topscorer", "number of goals" };
-        }
-        else
-        {
-            content.header.data = { "positie", "seizoen", "naam topscorer", "aantal goals" };
-        }
+        content.header.data = { tr("stats.table5.rank"), tr("stats.common.season"), tr("stats.table2.nameTopscorer"), tr("stats.table2.numberOfGoals") };
 
         std::ranges::sort(sortedTp, [](const tpSummary& val1, const tpSummary& val2) {return val1.compare(val2); });
 
@@ -678,7 +643,7 @@ namespace shob::pages
         }
 
         auto return_value = MultipleStrings();
-        return_value.addContent("<h2 id=\"all_time_tp\"> All time Topscorers. </h2>");
+        return_value.addContent(std::format("<h2 id=\"all_time_tp\"> {} </h2>", tr("stats.table5.title")));
         auto Table = html::Table(settings);
         Table.id = "id3";
         auto table = Table.buildTable(content);

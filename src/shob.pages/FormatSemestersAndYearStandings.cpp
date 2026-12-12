@@ -10,6 +10,12 @@ namespace shob::pages
 {
     namespace fs = std::filesystem;
 
+    std::string FormatSemestersAndYearStandings::tr(const std::string& key) const
+    {
+        const auto locale = settings.lang == html::Language::English ? "en" : "nl";
+        return translations.translate(locale, key);
+    }
+
     int FormatSemestersAndYearStandings::getScoring(const general::Season & season) const
     {
         const auto currentRemarks = all_seasons_reader.getSeason(season);
@@ -70,11 +76,11 @@ namespace shob::pages
         const auto stand3 = football::ResultsToStandings::u2s(filtered3, scoring2);
 
         auto prep_table1 = stand1.prepareTable(teams, settings);
-        prep_table1.title = "stand 1e helft " + std::to_string(year);
+        prep_table1.title = tr("yearStandings.firstHalf") + " " + std::to_string(year);
         auto prep_table2 = stand2.prepareTable(teams, settings);
-        prep_table2.title = "stand 2e helft " + std::to_string(year);
+        prep_table2.title = tr("yearStandings.secondHalf") + " " + std::to_string(year);
         auto prep_table3 = stand3.prepareTable(teams, settings);
-        prep_table3.title = "kalenderjaar " + std::to_string(year);
+        prep_table3.title = tr("yearStandings.calendarYear") + " " + std::to_string(year);
 
         const auto table = html::Table(settings);
         auto part1 = table.buildTable(prep_table1);
@@ -92,7 +98,7 @@ namespace shob::pages
         }
 
         auto topMenu = menu.getMenu(std::to_string(year), 29);
-        return_value.addContent("<hr> Ga naar andere jaren: ");
+        return_value.addContent("<hr> " + tr("yearStandings.menu.otherYears") + ": ");
         return_value.addContent(topMenu);
         return_value.addContent("<hr>");
 
@@ -100,11 +106,11 @@ namespace shob::pages
 
         if (scoring1 != scoring2)
         {
-            return_value.addContent("<p> Opm: puntentelling is halverwege het jaar veranderd. Tabel kalenderjaar rekent met nieuwe telling. </p>");
+            return_value.addContent("<p> " + tr("yearStandings.scoringChanged") + " </p>");
         }
 
         auto hb = HeadBottomInput(dd);
-        hb.title = "Winterkampioen en jaarstanden eredivisie";
+        hb.title = tr("yearStandings.pageTitle");
         hb.css = StyleSheetType::SeparateFile;
         std::swap(hb.body, return_value);
 

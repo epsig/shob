@@ -11,6 +11,37 @@
 namespace shob::pages
 {
     namespace fs = std::filesystem;
+
+    namespace
+    {
+        general::Translations loadTranslations(const std::string& dataSportFolder)
+        {
+            auto translations = general::Translations();
+            const auto base = fs::path(dataSportFolder);
+            const auto candidates = std::vector<fs::path>{
+                base / "../translations",
+                base / "../../translations",
+                fs::path("../data/translations"),
+                fs::path("data/translations")
+            };
+
+            for (const auto& candidate : candidates)
+            {
+                const auto folder = candidate.lexically_normal();
+                const auto en = folder / "translations.en.xml";
+                const auto nl = folder / "translations.nl.xml";
+                if (fs::exists(en) && fs::exists(nl))
+                {
+                    translations.loadFile("en", en.string());
+                    translations.loadFile("nl", nl.string());
+                    break;
+                }
+            }
+
+            return translations;
+        }
+    }
+
     EkWkOneYear EkWkOneYearBuilder::build(const EkWkDate ekwk, const html::Settings settings, const teams::ClubTeams& teams,
             const readers::CsvAllSeasonsReader& top_scorers, const teams::Footballers& players,
             const std::vector<std::vector<std::string>>& current_remarks, const std::string& data_sport_folder)
@@ -31,8 +62,9 @@ namespace shob::pages
             reader = readers::XmlReader(filename_xml);
         }
 
+        auto translations = loadTranslations(data_sport_folder);
         auto result = EkWkOneYear(ekwk, settings, teams, top_scorers, players, current_remarks,
-            r2f, groups, round2, reader);
+            r2f, groups, round2, reader, std::move(translations));
         return result;
     }
 

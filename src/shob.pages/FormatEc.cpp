@@ -22,6 +22,12 @@ namespace shob::pages
 
     namespace fs = std::filesystem;
 
+    std::string FormatEc::tr(const std::string& key) const
+    {
+        const auto locale = settings.lang == Language::English ? "en" : "nl";
+        return translations.translate(locale, key);
+    }
+
     bool FormatEc::isValidSeason(const Season& season) const
     {
         const auto file1 = sportDataFolder + "/europacup/europacup_" + season.toPartFilename() + ".csv";
@@ -164,7 +170,7 @@ namespace shob::pages
         auto adjSettings = settings;
         adjSettings.addCountry = AddCountryType::withAcronym;
         auto prepTable = matches.prepareTable(teams, adjSettings);
-        prepTable.title = "Europese Supercup";
+        prepTable.title = tr("ec.supercup.title");
         auto table = Table(settings);
         return table.buildTable(prepTable);
     }
@@ -210,20 +216,19 @@ namespace shob::pages
             auto prepTable = matches.prepareTable(teams, adjSettings);
             if (qf == "po")
             {
-                prepTable.title = "Play-offs " + leagueNames.getFullName(part);
+                prepTable.title = tr("ec.round.playoffs") + " " + leagueNames.getFullName(part);
             }
             else if (qf == "itoto")
             {
-                prepTable.title = "Intertoto: laatste zestien";
+                prepTable.title = tr("ec.round.intertotoLast16");
             }
             else if (qf == "intertoto")
             {
-                prepTable.title = "Finale Intertoto";
+                prepTable.title = tr("ec.round.intertotoFinal");
             }
             else
             {
-                prepTable.title = "xe voorronde " + leagueNames.getFullName(part);
-                prepTable.title.front() = qf.back();
+                prepTable.title = std::format("{}{} {}", qf.back(), tr("ec.round.preliminarySuffix"), leagueNames.getFullName(part));
             }
             tables.push_back(prepTable);
             dd = std::max(dd, matches.lastDate().toInt());
@@ -240,12 +245,11 @@ namespace shob::pages
             auto prepTable = stand.prepareTable(teams, adjSettings);
             if (group.find('2') == std::string::npos)
             {
-                prepTable.title = leagueNames.getFullName(part) + ", Groep " + group.back();
+                prepTable.title = std::format("{}, {} {}", leagueNames.getFullName(part), tr("ec.group.group"), group.back());
             }
             else
             {
-                prepTable.title = "Tweede ronde, Poule ";
-                prepTable.title += group.back();
+                prepTable.title = std::format("{}, {} {}", tr("ec.round.secondRound"), tr("ec.group.pool"), group.back());
             }
             const auto matchesNL = groupsPhase.filterNL();
             const auto prepTable2 = matchesNL.prepareTable(teams, settings);
@@ -278,12 +282,11 @@ namespace shob::pages
                 auto prepTable = matches.prepareTable(teams, adjSettings);
                 if (qf == "xr")
                 {
-                    prepTable.title = "Tussenronde " + leagueNames.getFullName(part);
+                    prepTable.title = tr("ec.round.intermediate") + " " + leagueNames.getFullName(part);
                 }
                 else if (qf.starts_with("round"))
                 {
-                    prepTable.title = "xe ronde " + leagueNames.getShortName(part);
-                    prepTable.title.front() = qf.back();
+                    prepTable.title = std::format("{}{} {}", qf.back(), tr("ec.round.roundSuffix"), leagueNames.getShortName(part));
                     rounds++;
                 }
                 else if (qf == "16f")
@@ -291,16 +294,16 @@ namespace shob::pages
                     if (groups.empty() && rounds == 1)
                     {
                         rounds++;
-                        prepTable.title = "2e ronde " + leagueNames.getShortName(part);
+                        prepTable.title = tr("ec.round.secondRound") + " " + leagueNames.getShortName(part);
                     }
                     else
                     {
-                        prepTable.title = "16e finale " + leagueNames.getFullName(part);
+                        prepTable.title = tr("ec.round.last16Final") + " " + leagueNames.getFullName(part);
                     }
                 }
                 else
                 {
-                    prepTable.title = "8-ste finale " + leagueNames.getFullName(part);
+                    prepTable.title = tr("ec.round.last8Final") + " " + leagueNames.getFullName(part);
                 }
                 tables.push_back(prepTable);
                 dd = std::max(dd, matches.lastDate().toInt());
@@ -346,7 +349,7 @@ namespace shob::pages
                     out.addContent(link1);
                     if (hasFinal(part, csvData))
                     {
-                        auto link2 = " | <a href=\"#" + leagueNames.getLinkName(part) + "_last8\">Finale " + leagueNames.getShortName(part) + "</a>";
+                        auto link2 = " | <a href=\"#" + leagueNames.getLinkName(part) + "_last8\">" + tr("ec.menu.final") + " " + leagueNames.getShortName(part) + "</a>";
                         out.addContent(link2);
                     }
                 }
@@ -388,17 +391,8 @@ namespace shob::pages
         int sortRule = 0;
         readSortRule(sortRule, extraU2s);
 
-        std::string title;
-        if (settings.lang == Language::Dutch)
-        {
-            title = "Europacup voetbal seizoen " + season.toString();
-            menuOut.data[0] = "<hr> andere seizoenen: | " + menuOut.data[0];
-        }
-        else
-        {
-            title = "Europa cup football season " + season.toString();
-            menuOut.data[0] = "<hr> other seasons: | " + menuOut.data[0];
-        }
+        std::string title = tr("ec.page.title") + " " + season.toString();
+        menuOut.data[0] = "<hr> " + tr("ec.menu.otherSeasons") + ": | " + menuOut.data[0];
 
         out.addContent(menuOut);
 
@@ -408,10 +402,7 @@ namespace shob::pages
 
         if ( ! summary.data.empty())
         {
-            if (settings.lang == Language::Dutch)
-                out.addContent("<h2>Samenvatting Europacup Seizoen " + season.toString() + "</h2>");
-            else
-                out.addContent("<h2>Summary Europa cup season " + season.toString() + "</h2>");
+            out.addContent("<h2>" + tr("ec.summary.title") + " " + season.toString() + "</h2>");
             out.addContent(summary);
             out.addContent("<hr>");
         }
@@ -432,7 +423,7 @@ namespace shob::pages
                 {
                     const auto r2f = RouteToFinalFactory::createEC(csvData, part);
                     auto prepTable = r2f.prepareTable(teams, settings);
-                    prepTable[0].header.addContent(leagueNames.getFullName(part) + ": de laatste acht");
+                    prepTable[0].header.addContent(leagueNames.getFullName(part) + tr("ec.final.lastEightSuffix"));
                     auto table = Table(settings);
                     table.withBorder = false;
                     content = table.buildTable(prepTable);

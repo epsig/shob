@@ -2,10 +2,42 @@
 #include "../shob.general/Glob.h"
 #include "../shob.general/UniqueStrings.h"
 #include <algorithm>
+#include <filesystem>
 
 namespace shob::pages
 {
     using namespace shob::readers;
+    namespace fs = std::filesystem;
+
+    namespace
+    {
+        general::Translations loadTranslations(const std::string& dataFolder)
+        {
+            auto translations = general::Translations();
+            const auto base = fs::path(dataFolder);
+            const auto candidates = std::vector<fs::path>{
+                base / "../translations",
+                base / "../../translations",
+                fs::path("../data/translations"),
+                fs::path("data/translations")
+            };
+
+            for (const auto& candidate : candidates)
+            {
+                const auto folder = candidate.lexically_normal();
+                const auto en = folder / "translations.en.xml";
+                const auto nl = folder / "translations.nl.xml";
+                if (fs::exists(en) && fs::exists(nl))
+                {
+                    translations.loadFile("en", en.string());
+                    translations.loadFile("nl", nl.string());
+                    break;
+                }
+            }
+
+            return translations;
+        }
+    }
 
     bool FormatOsBuilder::cmpFunc(const std::string& a, const std::string& b)
     {
@@ -43,8 +75,9 @@ namespace shob::pages
         national_teams.InitFromFile(folder + "../landcodes.csv");
 
         auto menu = prepareTopMenu(folder);
+        auto translations = loadTranslations(folder);
 
-        auto os = FormatOs(folder, remarks, dames, heren, menu, national_teams, settings);
+        auto os = FormatOs(folder, remarks, dames, heren, menu, national_teams, settings, std::move(translations));
         return os;
     }
 }

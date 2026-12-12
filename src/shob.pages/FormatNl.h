@@ -6,6 +6,7 @@
 #include "../shob.readers/CsvAllSeasonsReader.h"
 #include "../shob.football/Topscorers.h"
 #include "../shob.general/Season.h"
+#include "../shob.general/Translations.h"
 #include "../shob.football/FootballCompetition.h"
 #include "TopMenu.h"
 
@@ -15,9 +16,9 @@ namespace shob::pages
     {
     public:
         FormatNl(std::string folder, readers::CsvAllSeasonsReader extras, readers::CsvAllSeasonsReader remarks, TopMenu menu,
-            teams::ClubTeams teams, html::Settings settings) :
+            teams::ClubTeams teams, html::Settings settings, general::Translations translations) :
             sportDataFolder(std::move(folder)), extras(std::move(extras)), remarks(std::move(remarks)), menu(std::move(menu)),
-            teams(std::move(teams)), settings(settings) {}
+            teams(std::move(teams)), settings(settings), translations(std::move(translations)) {}
         bool isValidSeason(const general::Season& season) const override;
         general::MultipleStrings getSeason(const general::Season& season) const override;
         general::MultipleStrings getSeason(const general::Season& season, int& dd) const;
@@ -32,6 +33,8 @@ namespace shob::pages
         const TopMenu menu;
         const teams::ClubTeams teams;
         const html::Settings settings;
+        const general::Translations translations;
+        std::string tr(const std::string& key) const;
         general::MultipleStrings getTopScorers(const std::string& file, const std::string& name_competition, const general::Season& season,
             const teams::Footballers& players) const;
         PageBlock getSupercup(const readers::CsvContent& dataBekerAndSupercup, const general::Season& season, int& dd) const;
