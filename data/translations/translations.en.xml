@@ -156,4 +156,10 @@
   <text key="nl.europaCup.conferenceLeagueQualifying">Conference League qualifying</text>
   <text key="nl.europaCup.uefaCup">UEFA Cup</text>
   <text key="nl.europaCup.cupWinnersCup">Cup Winners' Cup</text>
+  <text key="yearStandings.firstHalf">first-half standings</text>
+  <text key="yearStandings.secondHalf">second-half standings</text>
+  <text key="yearStandings.calendarYear">calendar-year standings</text>
+  <text key="yearStandings.menu.otherYears">Go to other years</text>
+  <text key="yearStandings.scoringChanged">Note: the points system changed halfway through the year. The calendar-year table uses the new system.</text>
+  <text key="yearStandings.pageTitle">Winter champions and Eredivisie calendar-year standings</text>
 </translations>

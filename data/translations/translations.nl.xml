@@ -156,4 +156,10 @@
   <text key="nl.europaCup.conferenceLeagueQualifying">voorronde Conference League</text>
   <text key="nl.europaCup.uefaCup">UEFA cup</text>
   <text key="nl.europaCup.cupWinnersCup">Europacup II</text>
+  <text key="yearStandings.firstHalf">stand 1e helft</text>
+  <text key="yearStandings.secondHalf">stand 2e helft</text>
+  <text key="yearStandings.calendarYear">kalenderjaar</text>
+  <text key="yearStandings.menu.otherYears">Ga naar andere jaren</text>
+  <text key="yearStandings.scoringChanged">Opm: puntentelling is halverwege het jaar veranderd. Tabel kalenderjaar rekent met nieuwe telling.</text>
+  <text key="yearStandings.pageTitle">Winterkampioen en jaarstanden eredivisie</text>
 </translations>
