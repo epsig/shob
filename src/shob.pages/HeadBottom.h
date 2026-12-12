@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../shob.html/Table.h"
+#include "../shob.html/Language.h"
 #include "../shob.general/ItDate.h"
 #include "../shob.bookmarks/ListOfEvents.h"
 #include <string>
@@ -48,6 +49,7 @@ namespace shob::pages
         HeadBottomInput(int d) : dd(general::ItDate(d)) {}
         general::MultipleStrings body;
         std::string title;
+        html::Language lang = html::Language::Dutch;
         StyleSheetType css = StyleSheetType::InlineInHead;
         JavaScriptType js = JavaScriptType::None;
         general::ItDate dd;

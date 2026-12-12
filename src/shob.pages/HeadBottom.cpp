@@ -143,7 +143,8 @@ namespace shob::pages
     {
         general::MultipleStrings out;
         out.addContent("<!doctype html>");
-        out.addContent("<html lang=\"NL\"><head><title>" + input.title + "</title>");
+        const auto lang = input.lang == html::Language::English ? "EN" : "NL";
+        out.addContent("<html lang=\"" + std::string(lang) + "\"><head><title>" + input.title + "</title>");
         if (input.css == StyleSheetType::InlineInHead)
         {
             auto style = getStyleSheet();

@@ -70,6 +70,7 @@ namespace shob::pages
         auto bottom = html::Table::yellowRed(content, block_bottom_right, tr("home.section.sportAndGames"), tr("home.section.links"));
 
         auto hb = HeadBottomInput(dd);
+        hb.lang = settings.lang;
         hb.title = tr("home.page.title");
         hb.css = StyleSheetType::SeparateFile;
         hb.copyTitleToH1 = false;
