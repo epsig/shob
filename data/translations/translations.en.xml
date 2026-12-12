@@ -42,4 +42,21 @@
   <text key="stats.table4b.matches">matches</text>
   <text key="stats.table5.rank">rank</text>
   <text key="stats.table5.title">All time topscorers.</text>
+  <text key="ec.supercup.title">European Super Cup</text>
+  <text key="ec.round.playoffs">Play-offs</text>
+  <text key="ec.round.intertotoLast16">Intertoto: last sixteen</text>
+  <text key="ec.round.intertotoFinal">Intertoto final</text>
+  <text key="ec.round.preliminarySuffix">th qualifying round</text>
+  <text key="ec.group.group">Group</text>
+  <text key="ec.round.secondRound">2nd round</text>
+  <text key="ec.group.pool">Pool</text>
+  <text key="ec.round.intermediate">Intermediate round</text>
+  <text key="ec.round.roundSuffix">th round</text>
+  <text key="ec.round.last16Final">Last 16</text>
+  <text key="ec.round.last8Final">Last 8</text>
+  <text key="ec.menu.final">Final</text>
+  <text key="ec.page.title">Europa cup football season</text>
+  <text key="ec.menu.otherSeasons">other seasons</text>
+  <text key="ec.summary.title">Summary Europa cup season</text>
+  <text key="ec.final.lastEightSuffix">: last eight</text>
 </translations>

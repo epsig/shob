@@ -42,4 +42,21 @@
   <text key="stats.table4b.matches">duels</text>
   <text key="stats.table5.rank">positie</text>
   <text key="stats.table5.title">All time Topscorers.</text>
+  <text key="ec.supercup.title">Europese Supercup</text>
+  <text key="ec.round.playoffs">Play-offs</text>
+  <text key="ec.round.intertotoLast16">Intertoto: laatste zestien</text>
+  <text key="ec.round.intertotoFinal">Finale Intertoto</text>
+  <text key="ec.round.preliminarySuffix">e voorronde</text>
+  <text key="ec.group.group">Groep</text>
+  <text key="ec.round.secondRound">Tweede ronde</text>
+  <text key="ec.group.pool">Poule</text>
+  <text key="ec.round.intermediate">Tussenronde</text>
+  <text key="ec.round.roundSuffix">e ronde</text>
+  <text key="ec.round.last16Final">16e finale</text>
+  <text key="ec.round.last8Final">8-ste finale</text>
+  <text key="ec.menu.final">Finale</text>
+  <text key="ec.page.title">Europacup voetbal seizoen</text>
+  <text key="ec.menu.otherSeasons">andere seizoenen</text>
+  <text key="ec.summary.title">Samenvatting Europacup Seizoen</text>
+  <text key="ec.final.lastEightSuffix">: de laatste acht</text>
 </translations>
