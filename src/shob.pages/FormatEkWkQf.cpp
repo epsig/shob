@@ -17,6 +17,12 @@ namespace shob::pages
     using namespace shob::general;
     namespace fs = std::filesystem;
 
+    std::string FormatEkWkQf::tr(const std::string& key) const
+    {
+        const auto locale = settings.lang == html::Language::English ? "en" : "nl";
+        return translations.translate(locale, key);
+    }
+
     bool FormatEkWkQf::isValidYear(const int year) const
     {
         return year >= 1996 && year % 2 == 0;
@@ -107,39 +113,43 @@ namespace shob::pages
         auto opms_beslissend = filter_remarks(remarks, "beslissend");
         pageBlocks[0].data = get_group_nl(dd, star, matches_data, opms_beslissend);
         pageBlocks[0].linkName = "groepNL";
-        pageBlocks[0].description = "Stand en uitslagen groep van Nederland";
+        pageBlocks[0].description = tr("qf.block.groupNl");
         const bool EKinBE_NL = pageBlocks[0].data.data.empty();
 
-        auto title = std::format("<h2 id=\"standen\"> {} {}groepen: </h2>", EKinBE_NL ? "Alle":"Overige", ekwk.isWk() ? "Europese " : "");
+        auto title = std::format("<h2 id=\"standen\"> {} {}{}: </h2>",
+            EKinBE_NL ? tr("qf.standings.all") : tr("qf.standings.other"),
+            ekwk.isWk() ? tr("qf.standings.european") + " " : "",
+            tr("qf.standings.groups"));
         pageBlocks[1].data = get_other_standings(ekwk, title);
         pageBlocks[1].linkName = "standen";
-        pageBlocks[1].description = std::format("Standen {} groepen", EKinBE_NL ? "alle" : "overige");
+        pageBlocks[1].description = std::format("{} {} {}", tr("qf.standings.standings"),
+            EKinBE_NL ? tr("qf.standings.allLower") : tr("qf.standings.otherLower"), tr("qf.standings.groups"));
 
         pageBlocks[2].data = get_nationsLeagueFinals(year-1, dd);
         pageBlocks[2].linkName = "natleaguefinals";
-        pageBlocks[2].description = "Finale Nations League";
+        pageBlocks[2].description = tr("qf.block.nationsLeagueFinal");
 
         pageBlocks[3].data = get_nationsLeagueGroupPhase(year-2, dd, natLeagueGroupStar);
         pageBlocks[3].linkName = "natleague";
-        pageBlocks[3].description = "Nations League groepsfase";
+        pageBlocks[3].description = tr("qf.block.nationsLeagueGroup");
 
         auto opms_vstand = filter_remarks(remarks, "vstand");
         pageBlocks[4].data = get_virtual_standings(ekwk, opms_vstand);
         pageBlocks[4].linkName = "vstandings";
-        pageBlocks[4].description = "Virtuele stand nummers 2";
+        pageBlocks[4].description = tr("qf.block.virtualStandings");
 
         pageBlocks[5].data = get_play_offs(dd, matches_data);
         pageBlocks[5].linkName = "playoffs";
-        pageBlocks[5].description = "Naar de play-offs";
+        pageBlocks[5].description = tr("qf.block.toPlayoffs");
 
-        const auto title_qualified = std::format("Overzicht deelnemende landen {}-{}", ekwk.shortNameUpper(), year);
+        const auto title_qualified = std::format("{} {}-{}", tr("qf.block.qualifiedOverview"), ekwk.shortNameUpper(), year);
         pageBlocks[6].data = get_list_qualified_countries(ekwk, title_qualified);
         pageBlocks[6].linkName = "deelnemers";
         pageBlocks[6].description = title_qualified;
 
         pageBlocks[7].data = get_friendlies(year, remarks, dd);
         pageBlocks[7].linkName = "keizersbaard";
-        pageBlocks[7].description = "Oefenduels van Oranje";
+        pageBlocks[7].description = tr("qf.block.friendliesOranje");
 
         const auto csvMainTournament = std::format("{}{}{}{}.csv", dataSportFolder, "../ekwk/", ekwk.shortName(), ekwk.year);
         auto submenu = MultipleStrings();
@@ -147,7 +157,7 @@ namespace shob::pages
         if (fs::exists(csvMainTournament))
         {
             submenu.addContent("<li> <a href=\"sport_voetbal_" + ekwk.shortNameUpper() + "_" + std::to_string(year)
-                + ".html\">Eindronde " + std::to_string(year) + " in " + organizingCountries.at(ekwk.shortNameWithYear()) + "</a> </li>");
+                + ".html\">" + tr("qf.submenu.mainTournament") + " " + std::to_string(year) + " " + tr("qf.submenu.in") + " " + organizingCountries.at(ekwk.shortNameWithYear()) + "</a> </li>");
         }
         for (const auto& block : pageBlocks)
         {
@@ -169,7 +179,7 @@ namespace shob::pages
         }
 
         auto hb = HeadBottomInput(dd);
-        hb.title = "Voorronde " + ekwk.shortNameUpper() + " Voetbal " + std::to_string(year) + " te " + organizingCountries.at(ekwk.shortNameWithYear());
+        hb.title = tr("qf.page.title") + " " + ekwk.shortNameUpper() + " " + tr("qf.page.football") + " " + std::to_string(year) + " " + tr("qf.submenu.in") + " " + organizingCountries.at(ekwk.shortNameWithYear());
         hb.css = StyleSheetType::SeparateFile;
         std::swap(hb.body, retVal);
 
@@ -193,13 +203,13 @@ namespace shob::pages
             }
             const auto filtered = matches.filter(top3);
             beslissend = filtered.prepareTable(teams, settings);
-            beslissend.title = "Beslissende duels";
+            beslissend.title = tr("qf.table.decisiveMatches");
         }
 
         auto splitted = matches.split_matches("NL");
 
         auto prepTableMatchesNL = splitted.first.prepareTable(teams, settings);
-        prepTableMatchesNL.title = "Uitslagen Nederlands Elftal";
+        prepTableMatchesNL.title = tr("qf.table.resultsDutchTeam");
         const auto Table = html::Table(settings);
         auto leftPart = Table.buildTable({ prepTableStandings, beslissend, prepTableMatchesNL });
 
@@ -237,10 +247,10 @@ namespace shob::pages
             stand.wns_cl = star;
 
             auto retVal = MultipleStrings();
-            retVal.addContent("<h2 id=\"groepNL\"> Stand en uitslagen groep van Nederland </h2>");
+            retVal.addContent(std::format("<h2 id=\"groepNL\"> {} </h2>", tr("qf.block.groupNl")));
             auto standing_and_matches = print_splitted(stand, matches, remarks,
-                std::format("{}{}", "Stand Groep ", part.back()) ,
-                std::format("Overige uitslagen Groep {}", part.back()) );
+                std::format("{} {}", tr("qf.table.standGroup"), part.back()) ,
+                std::format("{} {}", tr("qf.table.otherResultsGroup"), part.back()) );
             retVal.addContent(standing_and_matches);
             return retVal;
         }
@@ -268,7 +278,7 @@ namespace shob::pages
             auto standing = Standings();
             standing.initFromData(standings_data);
             auto prepTableStandings = standing.prepareTable(teams, settings);
-            prepTableStandings.title = "Virtuele stand nummers 2";
+            prepTableStandings.title = tr("qf.block.virtualStandings");
             auto table = html::Table(settings);
             auto lines = table.buildTable(prepTableStandings);
             retVal.addContent(lines);
@@ -299,7 +309,7 @@ namespace shob::pages
             dd = std::max(dd, matches.lastDate().toInt());
 
             auto prepTableMatchesNL = matches.prepareTable(teams, settings);
-            prepTableMatchesNL.title = "Naar de play-offs";
+            prepTableMatchesNL.title = tr("qf.block.toPlayoffs");
             const auto Table = html::Table(settings);
             auto playoffs = Table.buildTable(prepTableMatchesNL);
             retVal.addContent("<p id=\"playoffs\"> </p>");
@@ -318,7 +328,7 @@ namespace shob::pages
         {
             const auto finals = RouteToFinalFactory::create(csvInput);
             auto prepTable = finals.prepareTable(teams, settings);
-            prepTable[0].header.addContent("Finals Nations League");
+            prepTable[0].header.addContent(tr("qf.block.nationsLeagueFinals"));
             auto Table = html::Table(settings);
             Table.withBorder = false;
             retVal.addContent("<p id=\"natleaguefinals\"> </p>");
@@ -346,7 +356,7 @@ namespace shob::pages
             stand.wns_cl = natLeagueGroupStar;
             retVal.addContent("<p id=\"natleague\"> </p>");
             auto matches = print_splitted(stand, competition, MultipleStrings(),
-                "Stand Nations League groep Nederland", "Overige uitslagen");
+                tr("qf.table.nationsLeagueGroupNl"), tr("qf.table.otherResults"));
             retVal.addContent(matches);
         }
         return retVal;
@@ -374,7 +384,7 @@ namespace shob::pages
         if (!prepTableMatchesNL.empty())
         {
             dd = std::max(dd, filtered.lastDate().toInt());
-            prepTableMatchesNL.title = "Uitslagen Oefenduels Nederland";
+            prepTableMatchesNL.title = tr("qf.table.friendliesResultsNl");
             const auto Table = html::Table(settings);
             retVal.addContent("<p id=\"keizersbaard\"> </p>");
             auto matches = Table.buildTable(prepTableMatchesNL);
@@ -412,7 +422,7 @@ namespace shob::pages
                     auto standing = Standings();
                     standing.initFromData(csvStand);
                     auto prepTableStandings = standing.prepareTable(teams, settings);
-                    prepTableStandings.title = std::format("Groep {}", part[1]);
+                    prepTableStandings.title = std::format("{} {}", tr("qf.table.group"), part[1]);
                     if (i % 2 == 0)
                     {
                         tablesLeft.push_back(prepTableStandings);
@@ -442,7 +452,7 @@ namespace shob::pages
         {
             retVal.addContent(std::format("<h2 id=\"deelnemers\"> {} </h2>", title_qualified));
             html::TableContent content;
-            content.header.data = { "nr", "land", "opm" };
+            content.header.data = { tr("qf.qualified.nr"), tr("qf.qualified.country"), tr("qf.qualified.note") };
             for (size_t i = 0; i < csvData.body.size(); i++)
             {
                 const auto& row = csvData.body[i];

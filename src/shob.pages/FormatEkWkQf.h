@@ -4,6 +4,7 @@
 #include "../shob.teams/ClubTeams.h"
 #include "../shob.readers/CsvAllSeasonsReader.h"
 #include "../shob.html/Settings.h"
+#include "../shob.general/Translations.h"
 #include "../shob.football/FootballCompetition.h"
 #include "../shob.football/Standings.h"
 #include "EkWkDate.h"
@@ -16,10 +17,11 @@ namespace shob::pages
     {
     public:
         FormatEkWkQf(std::string folder, teams::ClubTeams teams, readers::CsvAllSeasonsReader reader, html::Settings settings,
-            TopMenu menu, std::map<std::string, std::string> organizingCountries, football::FootballCompetition allFriendlies) :
+            TopMenu menu, std::map<std::string, std::string> organizingCountries, football::FootballCompetition allFriendlies,
+            general::Translations translations) :
             dataSportFolder(std::move(folder)), teams(std::move(teams)), seasonsReader(std::move(reader)),
             settings(settings), menu(std::move(menu)), organizingCountries(std::move(organizingCountries)),
-            allFriendlies(std::move(allFriendlies)) {}
+            allFriendlies(std::move(allFriendlies)), translations(std::move(translations)) {}
         general::MultipleStrings getPages(const int year) const override;
         general::MultipleStrings getPages(const int year, int& dd) const;
         bool isValidYear(const int year) const override;
@@ -35,6 +37,8 @@ namespace shob::pages
         TopMenu menu;
         std::map<std::string, std::string> organizingCountries;
         football::FootballCompetition allFriendlies;
+        general::Translations translations;
+        std::string tr(const std::string& key) const;
         readers::CsvContent read_matches_data(const EkWkDate& ekwk, const char type) const;
         static general::MultipleStrings filter_remarks(const std::vector<std::vector<std::string>>& remarks, const std::string& key);
         general::MultipleStrings get_group_nl(int& dd, const int star, const readers::CsvContent& matches_data, const general::MultipleStrings& remarks) const;
