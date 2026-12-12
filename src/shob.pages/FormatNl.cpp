@@ -18,6 +18,12 @@ namespace shob::pages
     namespace fs = std::filesystem;
     using namespace shob::general;
 
+    std::string FormatNl::tr(const std::string& key) const
+    {
+        const auto locale = settings.lang == html::Language::English ? "en" : "nl";
+        return translations.translate(locale, key);
+    }
+
     bool FormatNl::isValidSeason(const Season& season) const
     {
         std::string file_eredivisie = sportDataFolder + "/eredivisie/eredivisie_" + season.toPartFilename() + ".csv";
@@ -98,7 +104,7 @@ namespace shob::pages
         pageBlocks[6] = getBothTopScorers(season);
 
         auto menuOut = menu.getMenu(season);
-        menuOut.data[0] = "<hr> andere seizoenen: | " + menuOut.data[0];
+        menuOut.data[0] = "<hr> " + tr("nl.menu.otherSeasons") + ": | " + menuOut.data[0];
         menuOut.data.push_back("<hr>| ");
         for (const auto& block : pageBlocks)
         {
@@ -107,9 +113,9 @@ namespace shob::pages
                 menuOut.addContent(" <a href=\"#" + block.linkName + "\">" + block.description + "</a> |");
             }
         }
-        std::string links = "<hr><a href=\"sport_voetbal_nl_stats.html\">Statistieken Eredivisie vanaf 1993</a> | ";
-        links += "<a href=\"sport_voetbal_nl_jaarstanden.html\"> Winterkampioen en jaarstanden vanaf 1993 </a> | ";
-        links += "<a href=\"sport_voetbal_nl_uit_thuis.html\">uit - en thuis standen vanaf 1993 </a> <hr>";
+        std::string links = "<hr><a href=\"sport_voetbal_nl_stats.html\">" + tr("nl.menu.eredivisieStats") + "</a> | ";
+        links += "<a href=\"sport_voetbal_nl_jaarstanden.html\">" + tr("nl.menu.yearStandings") + "</a> | ";
+        links += "<a href=\"sport_voetbal_nl_uit_thuis.html\">" + tr("nl.menu.homeAwayStandings") + "</a> <hr>";
         menuOut.data.push_back(links);
         out.addContent(menuOut);
 
@@ -122,7 +128,7 @@ namespace shob::pages
         }
 
         auto hb = HeadBottomInput(dd);
-        hb.title = "Overzicht betaald voetbal in Nederland, seizoen " + season.toString();
+        hb.title = tr("nl.page.title") + " " + season.toString();
         hb.css = StyleSheetType::SeparateFile;
         std::swap(hb.body, out);
 
@@ -142,11 +148,11 @@ namespace shob::pages
         if (!matches.matches.empty())
         {
             auto prepTable = matches.prepareTable(teams, settings);
-            prepTable.title = std::format("Johan Cruijff schaal {}", season.getFirstYear());
+            prepTable.title = std::format("{} {}", tr("nl.supercup.title"), season.getFirstYear());
             Table.id = "JC";
             retval.data = Table.buildTable(prepTable);
             retval.linkName = "JC";
-            retval.description = "supercup";
+            retval.description = tr("nl.block.supercup");
             dd = std::max(dd, matches.lastDate().toInt());
         }
         return retval;
@@ -162,12 +168,12 @@ namespace shob::pages
             auto Table = html::Table(settings);
             Table.id = "klassiekers";
             auto prepTable = filtered.prepareTable(teams, settings);
-            prepTable.title = "De traditionele toppers";
+            prepTable.title = tr("nl.block.classics");
             auto content = Table.buildTable(prepTable);
             retval.data.addContent("<p> </p>");
             retval.data.addContent(content);
             retval.linkName = "klassiekers";
-            retval.description = retval.linkName;
+            retval.description = tr("nl.block.classics");
         }
         return retval;
     }
@@ -179,7 +185,7 @@ namespace shob::pages
         auto Table = html::Table(settings);
         Table.id = "eredivisie";
 
-        std::string title = "Eredivisie";
+        std::string title = tr("nl.competition.eredivisie");
         for (const auto& row : remarks_this_season)
         {
             if (row[0] == "title")
@@ -195,12 +201,12 @@ namespace shob::pages
         auto prepTable = table.prepareTable(teams, settings);
         if (table.isFinished())
         {
-            prepTable.title = std::format("Stand {} {}", title, season.toString());
+            prepTable.title = std::format("{} {} {}", tr("nl.standings.title"), title, season.toString());
         }
         else
         {
             const auto date = competition.lastDate().toString();
-            prepTable.title = std::format("Stand {} (per {})", title, date);
+            prepTable.title = std::format("{} {} ({} {})", tr("nl.standings.title"), title, tr("nl.standings.asOf"), date);
         }
 
         auto content = Table.buildTable(prepTable);
@@ -220,7 +226,7 @@ namespace shob::pages
         }
 
         retval.linkName = "eredivisie";
-        retval.description = retval.linkName;
+        retval.description = tr("nl.competition.eredivisie");
         return retval;
     }
 
@@ -234,7 +240,7 @@ namespace shob::pages
             remarks_1e_div.init(sportDataFolder + "/eerste_divisie/eerste_divisie_remarks.csv");
             const auto currentRemarks = remarks_1e_div.getSeason(season);
 
-            std::string title = "Eerste Divisie";
+            std::string title = tr("nl.competition.firstDivision");
             for (const auto& row : currentRemarks)
             {
                 if (row[0] == "title")
@@ -256,7 +262,7 @@ namespace shob::pages
             retval.data.addContent("<p> </p>");
             retval.data.addContent(content);
             retval.linkName = "1ste_div";
-            retval.description = "eerste divisie";
+            retval.description = tr("nl.competition.firstDivision");
         }
         return retval;
     }
@@ -272,8 +278,8 @@ namespace shob::pages
             const std::string filename = sportDataFolder + "/voetballers.csv";
             players.initFromFile(filename);
 
-            auto tpL = getTopScorers(file_tp_eredivisie, "Eredivisie", season, players);
-            auto tpR = getTopScorers(file_tp_eerste_divisie, "Eerste Divisie", season, players);
+            auto tpL = getTopScorers(file_tp_eredivisie, tr("nl.competition.eredivisie"), season, players);
+            auto tpR = getTopScorers(file_tp_eerste_divisie, tr("nl.competition.firstDivision"), season, players);
             if (tpL.data.empty() && tpR.data.empty())
             {
                 return retval;
@@ -293,8 +299,8 @@ namespace shob::pages
                 retval.data.addContent(tpR);
                 retval.data.addContent("</div> </div>");
             }
-            retval.description = "topscorers";
-            retval.linkName = retval.description;
+            retval.description = tr("nl.block.topscorers");
+            retval.linkName = "topscorers";
         }
         return retval;
     }
@@ -332,12 +338,12 @@ namespace shob::pages
             if (!r2f.empty())
             {
                 auto prepTable = r2f.prepareTable(teams, settings);
-                prepTable[0].header.addContent("KNVB Beker: de laatste 16");
+                prepTable[0].header.addContent(tr("nl.cup.last16Title"));
                 auto content = Table.buildTable(prepTable);
                 retval.data.addContent("<p id=\"beker\"> </p>");
                 retval.data.addContent(content);
                 retval.linkName = "beker";
-                retval.description = "beker-tournooi";
+                retval.description = tr("nl.block.cupTournament");
                 dd = std::max(dd, r2f.lastDate().toInt());
             }
         }
@@ -352,8 +358,6 @@ namespace shob::pages
 
         auto mapEcClubs = std::map<std::string, std::vector<std::string>, std::less<>>();
         const std::vector<std::string> tournements = { "CL", "vCL", "EL", "vEL", "vCF", "UEFA", "EC2" };
-        const std::vector<std::string> full_names = { "Champions League", "voorronde Champions League", "Europa League",
-            "voorronde Europa League", "voorronde Conference League", "UEFA cup", "Europacup II" };
 
         for (const auto& row : extraU2s)
         {
@@ -381,13 +385,16 @@ namespace shob::pages
             }
         }
 
-        retval.data.addContent("<h2 id=\"ec\"> Geplaatst voor de Europacup </h2>");
+        retval.data.addContent(std::format("<h2 id=\"ec\"> {} </h2>", tr("nl.europaCup.qualifiedTitle")));
         retval.linkName = "ec";
-        retval.description = "Europa in";
+        retval.description = tr("nl.europaCup.link");
+        const auto tournamentKeys = std::array<std::string, 7>{ "nl.europaCup.championsLeague", "nl.europaCup.championsLeagueQualifying",
+            "nl.europaCup.europaLeague", "nl.europaCup.europaLeagueQualifying", "nl.europaCup.conferenceLeagueQualifying",
+            "nl.europaCup.uefaCup", "nl.europaCup.cupWinnersCup" };
         for (size_t i = 0; i < tournements.size(); i++)
         {
             const auto& t = tournements[i];
-            const auto& f = full_names[i];
+            const auto f = tr(tournamentKeys[i]);
             if (mapEcClubs.contains(t))
             {
                 std::string clubs;
