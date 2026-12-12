@@ -8,6 +8,7 @@
 #include "../shob.football/Standings.h"
 #include "../shob.teams/Footballer.h"
 #include "../shob.readers/XmlReader.h"
+#include "../shob.general/Translations.h"
 
 #include <string>
 #include <vector>
@@ -36,7 +37,8 @@ namespace shob::pages
             football::RouteToFinal r2f,
             groupList groups,
             football::FootballCompetition round2,
-            readers::XmlReader reader
+            readers::XmlReader reader,
+            general::Translations translations
             );
         std::vector<PageBlock> getAllPageBlocks(int& dd);
 
@@ -52,7 +54,9 @@ namespace shob::pages
         groupList groups;
         football::FootballCompetition round2;
         readers::XmlReader reader;
+        general::Translations translations;
 
+        std::string tr(const std::string& key) const;
         general::UniqueStrings getGroups() const;
         PageBlock getRound2(int& dd) const;
         PageBlock getLast16(int& dd) const;

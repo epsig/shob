@@ -13,10 +13,18 @@ namespace shob::pages
     EkWkOneYear::EkWkOneYear(const EkWkDate ekwk, const html::Settings settings, const teams::ClubTeams& teams,
         const readers::CsvAllSeasonsReader& top_scorers, const teams::Footballers& players,
         const std::vector<std::vector<std::string>>& current_remarks,
-        football::RouteToFinal r2f, groupList groups, football::FootballCompetition round2, readers::XmlReader reader)
+        football::RouteToFinal r2f, groupList groups, football::FootballCompetition round2, readers::XmlReader reader,
+        general::Translations translations)
         : ekwk(ekwk), settings(settings), teams(teams), top_scorers(top_scorers), players(players), current_remarks(current_remarks),
-        r2f(std::move(r2f)), groups(std::move(groups)), round2(std::move(round2)), reader(std::move(reader))
+        r2f(std::move(r2f)), groups(std::move(groups)), round2(std::move(round2)), reader(std::move(reader)),
+        translations(std::move(translations))
     {
+    }
+
+    std::string EkWkOneYear::tr(const std::string& key) const
+    {
+        const auto locale = settings.lang == html::Language::English ? "en" : "nl";
+        return translations.translate(locale, key);
     }
 
     std::vector<PageBlock> EkWkOneYear::getAllPageBlocks(int& dd)
@@ -39,14 +47,14 @@ namespace shob::pages
         PageBlock ret_val;
 
         auto prepTable = round2.prepareTable(teams, settings);
-        prepTable.title = "Tussenronde";
+        prepTable.title = tr("ekwk.round.intermediate");
         dd = std::max(dd, round2.lastDate().toInt());
 
         auto Table = html::Table(settings);
         auto content = Table.buildTable(prepTable);
         ret_val.data.addContent(content);
         ret_val.linkName = "round2";
-        ret_val.description = "tussenronde";
+        ret_val.description = tr("ekwk.round.intermediateLower");
         return ret_val;
     }
 
@@ -58,7 +66,7 @@ namespace shob::pages
         if (!r2f.empty())
         {
             auto prepTable = r2f.prepareTable(teams, settings);
-            const std::string title = (r2f.has_round("last16") ? "de laatste 16" : "de laatste 8");
+            const std::string title = r2f.has_round("last16") ? tr("ekwk.round.title.last16") : tr("ekwk.round.title.last8");
             prepTable[0].header.addContent(title);
             auto content = Table.buildTable(prepTable);
             return_value.data.addContent("<p id=\"r2f\"> </p>");
@@ -78,7 +86,7 @@ namespace shob::pages
         {
             auto group = g.name;
             auto prepTable = g.standings.prepareTable(teams, settings);
-            prepTable.title = std::format("Groep {}", group.back());
+            prepTable.title = std::format("{} {}", tr("ekwk.group"), group.back());
             const auto prepTable2 = g.matches.prepareTable(teams, settings);
             tables.push_back(prepTable);
             tables.push_back(prepTable2);
@@ -108,7 +116,7 @@ namespace shob::pages
 
         ret_val.data.addContent(content);
         ret_val.linkName = "groepsfase";
-        ret_val.description = "de groepswedstrijden";
+        ret_val.description = tr("ekwk.block.groupMatches");
         return ret_val;
     }
 
@@ -131,7 +139,7 @@ namespace shob::pages
 
         const auto [total, matches] = all_matches.getStatsSpectators();
 
-        ret_val.data.addContent("<h2 id=\"stats\"> Statistieken </h2>");
+        ret_val.data.addContent(std::format("<h2 id=\"stats\"> {} </h2>", tr("ekwk.stats.title")));
 
         const auto results = all_matches.getStrikingResults();
         auto lines = table3_to_html(results);
@@ -140,13 +148,15 @@ namespace shob::pages
         if (matches > 0)
         {
             const auto mean = MathSupport::divide(total, matches);
-            const auto spectators = std::format("<p> Na {} wedstrijden: {:.2f} miljoen toeschouwers; gemiddeld = {:.0f} duizend.</p>",
-                matches, 1e-6 * static_cast<double>(total), 1e-3 * mean);
+            const auto spectators = std::format("<p> {} {} {}: {:.2f} {} {}; {} = {:.0f} {}.</p>",
+                tr("ekwk.stats.after"), matches, tr("ekwk.stats.matches"), 1e-6 * static_cast<double>(total),
+                tr("ekwk.stats.million"), tr("ekwk.stats.spectators"), tr("ekwk.stats.average"),
+                1e-3 * mean, tr("ekwk.stats.thousand"));
             ret_val.data.addContent(spectators);
         }
 
         ret_val.linkName = "stats";
-        ret_val.description = "statistieken";
+        ret_val.description = tr("ekwk.stats.titleLower");
 
         return ret_val;
     }
@@ -172,14 +182,8 @@ namespace shob::pages
     {   // based on table3_to_html in FormatStatsEredivisie
         html::TableContent content1;
 
-        if (settings.lang == html::Language::English)
-        {
-            content1.header.data = { "biggest victory", "most goals per team", "most goals per match" };
-        }
-        else
-        {
-            content1.header.data = { "ruimste zege", "&nbsp;meeste treffers (&eacute;&eacute;n van beide)&nbsp;", "hoogste totaal" };
-        }
+        content1.header.data = { tr("ekwk.stats.biggestVictory"), tr("ekwk.stats.mostGoalsPerTeam"),
+            tr("ekwk.stats.mostGoalsPerMatch") };
 
         content1.colWidths = { 2, 2, 2 };
 
@@ -208,13 +212,13 @@ namespace shob::pages
         if (tp.getSizeList() > 0)
         {
             auto table = tp.prepareTable(teams, players, settings);
-            table.title = "Topscorers";
+            table.title = tr("ekwk.topscorers.title");
             auto Table = html::Table(settings);
             auto out = Table.buildTable(table);
             return_value.data.addContent("<p id=\"topscorers\"> </p>");
             return_value.data.addContent(out);
-            return_value.description = "topscorers";
-            return_value.linkName = return_value.description;
+            return_value.description = tr("ekwk.topscorers.titleLower");
+            return_value.linkName = "topscorers";
         }
         return return_value;
     }
@@ -227,12 +231,15 @@ namespace shob::pages
         std::string base_path;
         if (ko_phase.empty())
         {
-            return_value.addContent(std::format("Groep {}: {}<br>", g.name.back(), link.match_name));
+            return_value.addContent(std::format("{} {}: {}<br>", tr("ekwk.group"), g.name.back(), link.match_name));
             base_path = "games.group_phase." + g.long_name + "." + link.link_name;
         }
         else
         {
-            return_value.addContent(std::format("{}: {}<br>", ko_phase, link.match_name));
+            const auto phaseKey = "ekwk.round." + ko_phase;
+            const auto translatedPhase = tr(phaseKey);
+            const auto phase = translatedPhase == phaseKey ? ko_phase : translatedPhase;
+            return_value.addContent(std::format("{}: {}<br>", phase, link.match_name));
             base_path = "games.ko." + ko_phase + "." + link.link_name;
         }
         std::string path = base_path + ".stats.stadium";
@@ -248,12 +255,13 @@ namespace shob::pages
         {
             stadium = StringUtils::trim(stadium, " ");
             spectators = StringUtils::trim(spectators, " ");
-            return_value.addContent(std::format("Gespeeld te {} voor {} toeschouwers. <br>", stadium, spectators));
+            return_value.addContent(std::format("{} {} {} {} {}. <br>", tr("ekwk.extra.playedAt"), stadium,
+                tr("ekwk.extra.for"), spectators, tr("ekwk.extra.spectators")));
         }
         if (!arbiter.empty())
         {
             arbiter = StringUtils::trim(arbiter, " ");
-            return_value.addContent(std::format("Scheidsrechter: {}. <br>", arbiter));
+            return_value.addContent(std::format("{}: {}. <br>", tr("ekwk.extra.referee"), arbiter));
         }
 
         path = base_path + ".stats.chronological";
@@ -294,7 +302,7 @@ namespace shob::pages
 
         if ( ! red_cards.data.empty())
         {
-            return_value.addContent("<font color=\"red\">rood:</font> <br>");
+            return_value.addContent(std::format("<font color=\"red\">{}:</font> <br>", tr("ekwk.extra.red")));
             return_value.addContent(red_cards);
         }
 
@@ -302,7 +310,7 @@ namespace shob::pages
         const auto wns_short = reader.loadSingleValue(path);
         if ( !wns_short.empty())
         {
-            return_value.addContent("Strafschoppenserie:" + wns_short);
+            return_value.addContent(tr("ekwk.extra.penaltyShootout") + ":" + wns_short);
         }
 
         return_value.addContent("</p>");
@@ -337,9 +345,9 @@ namespace shob::pages
         if (sub_blocks.empty()) return {};
 
         auto retval = PageBlock();
-        retval.description = "details enkele wedstrijden";
+        retval.description = tr("ekwk.block.details");
         retval.linkName = "details";
-        retval.data.addContent("<h2 id=\"details\"> Details enkele wedstrijden </h2> <hr>");
+        retval.data.addContent(std::format("<h2 id=\"details\"> {} </h2> <hr>", tr("ekwk.block.detailsTitle")));
         for (auto& subBlock : sub_blocks)
         {
             retval.data.addContent(subBlock);
