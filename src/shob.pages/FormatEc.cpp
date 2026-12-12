@@ -391,17 +391,8 @@ namespace shob::pages
         int sortRule = 0;
         readSortRule(sortRule, extraU2s);
 
-        std::string title;
-        if (settings.lang == Language::Dutch)
-        {
-            title = tr("ec.page.title") + " " + season.toString();
-            menuOut.data[0] = "<hr> " + tr("ec.menu.otherSeasons") + ": | " + menuOut.data[0];
-        }
-        else
-        {
-            title = tr("ec.page.title") + " " + season.toString();
-            menuOut.data[0] = "<hr> " + tr("ec.menu.otherSeasons") + ": | " + menuOut.data[0];
-        }
+        std::string title = tr("ec.page.title") + " " + season.toString();
+        menuOut.data[0] = "<hr> " + tr("ec.menu.otherSeasons") + ": | " + menuOut.data[0];
 
         out.addContent(menuOut);
 
@@ -411,10 +402,7 @@ namespace shob::pages
 
         if ( ! summary.data.empty())
         {
-            if (settings.lang == Language::Dutch)
-                out.addContent("<h2>" + tr("ec.summary.title") + " " + season.toString() + "</h2>");
-            else
-                out.addContent("<h2>" + tr("ec.summary.title") + " " + season.toString() + "</h2>");
+            out.addContent("<h2>" + tr("ec.summary.title") + " " + season.toString() + "</h2>");
             out.addContent(summary);
             out.addContent("<hr>");
         }

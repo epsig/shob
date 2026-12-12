@@ -31,7 +31,7 @@ namespace shob::main
         auto fmt_semesters_and_year = FormatSemestersAndYearStandingsBuilder().build("sport/eredivisie/", settings);
         auto fmt_home_away = FormatHomeAndAwayStandingsBuilder::build("sport/eredivisie/", settings);
 
-        auto fmt_stats_eredivisie = FormatStatsEredivisieBuilder::build("data", settings);
+        auto fmt_stats_eredivisie = FormatStatsEredivisieBuilder::build("", settings);
         for (const auto& extra : { true, false })
         {
             fmt_stats_eredivisie.getPagesToFile(extra,
