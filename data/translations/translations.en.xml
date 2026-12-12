@@ -121,4 +121,15 @@
   <text key="ekwk.extra.penaltyShootout">Penalty shoot-out</text>
   <text key="ekwk.block.details">details of some matches</text>
   <text key="ekwk.block.detailsTitle">Details of some matches</text>
+  <text key="os.menu.otherWinterOlympics">other Winter Olympics</text>
+  <text key="os.table.distance">distance</text>
+  <text key="os.table.name">name</text>
+  <text key="os.table.time">time</text>
+  <text key="os.table.goldenMedalWinners">Golden medal winners</text>
+  <text key="os.table.rank">rank</text>
+  <text key="os.table.points">points</text>
+  <text key="os.gender.men">men</text>
+  <text key="os.gender.women">women</text>
+  <text key="os.time.minutes">min</text>
+  <text key="os.time.seconds">s</text>
 </translations>

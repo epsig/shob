@@ -121,4 +121,15 @@
   <text key="ekwk.extra.penaltyShootout">Strafschoppenserie</text>
   <text key="ekwk.block.details">details enkele wedstrijden</text>
   <text key="ekwk.block.detailsTitle">Details enkele wedstrijden</text>
+  <text key="os.menu.otherWinterOlympics">andere winterspelen</text>
+  <text key="os.table.distance">afstand</text>
+  <text key="os.table.name">naam</text>
+  <text key="os.table.time">tijd</text>
+  <text key="os.table.goldenMedalWinners">Gouden medaillewinnaars</text>
+  <text key="os.table.rank">rang</text>
+  <text key="os.table.points">punten</text>
+  <text key="os.gender.men">Heren</text>
+  <text key="os.gender.women">Dames</text>
+  <text key="os.time.minutes">min</text>
+  <text key="os.time.seconds">s</text>
 </translations>

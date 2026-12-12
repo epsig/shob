@@ -7,9 +7,17 @@
 namespace shob::pages
 {
     FormatOs::FormatOs(std::string folder, readers::CsvAllSeasonsReader reader, readers::CsvContent dames,
-        readers::CsvContent heren, TopMenu menu, teams::NationalTeams teams, html::Settings settings) :
+        readers::CsvContent heren, TopMenu menu, teams::NationalTeams teams, html::Settings settings,
+        general::Translations translations) :
         folder(std::move(folder)), seasons_reader(std::move(reader)),
-        dames(std::move(dames)), heren(std::move(heren)), menu(std::move(menu)), land_codes(std::move(teams)), settings(settings) {  }
+        dames(std::move(dames)), heren(std::move(heren)), menu(std::move(menu)), land_codes(std::move(teams)),
+        settings(settings), translations(std::move(translations)) {  }
+
+    std::string FormatOs::tr(const std::string& key) const
+    {
+        const auto locale = settings.lang == html::Language::English ? "en" : "nl";
+        return translations.translate(locale, key);
+    }
 
     bool FormatOs::isValidYear(const int year) const
     {
@@ -34,14 +42,7 @@ namespace shob::pages
     general::MultipleStrings FormatOs::getPages(const int year) const
     {
         auto return_value = general::MultipleStrings();
-        if (settings.lang == html::Language::English)
-        {
-            return_value.addContent("<hr> other Winter Olympics: |");
-        }
-        else
-        {
-            return_value.addContent("<hr> andere winterspelen: |");
-        }
+        return_value.addContent("<hr> " + tr("os.menu.otherWinterOlympics") + ": |");
         auto topMenu = menu.getMenu(std::to_string(year));
         return_value.addContent(topMenu);
         return_value.addContent("<hr>");
@@ -78,16 +79,8 @@ namespace shob::pages
     {
         auto return_value = general::MultipleStrings();
         html::TableContent content;
-        if (settings.lang == html::Language::English)
-        {
-            content.header.data = { "distance", "name", "time" };
-            content.title = "Golden medal winners";
-        }
-        else
-        {
-            content.header.data = { "afstand", "naam", "tijd" };
-            content.title = "Gouden medaille winnaars";
-        }
+        content.header.data = { tr("os.table.distance"), tr("os.table.name"), tr("os.table.time") };
+        content.title = tr("os.table.goldenMedalWinners");
 
         const auto gender_column = all_data.findColumn("DH");
         const auto distance_column = all_data.findColumn("distance");
@@ -124,7 +117,7 @@ namespace shob::pages
                 const auto link = "<a href=\"#" + linkName + "\">" + description + "</a>";
                 general::MultipleStrings body;
                 const auto remark = (remark_column < row.column.size() ? row.column[remark_column] : "");
-                body.data = { link, name_with_country, printResult(time, remark)};
+                body.data = { link, name_with_country, formatResult(time, remark, tr("os.time.minutes"), tr("os.time.seconds"))};
                 content.body.push_back(body);
             }
         }
@@ -175,21 +168,14 @@ namespace shob::pages
                 general::MultipleStrings body;
                 if (rank == "-1") { rank = ""; }
                 const auto remark = (remark_column < row.column.size() ? row.column[remark_column] : "");
-                body.data = { rank, name_with_country, printResult(time, remark) };
+                body.data = { rank, name_with_country, formatResult(time, remark, tr("os.time.minutes"), tr("os.time.seconds")) };
                 content.body.push_back(body);
             }
         }
 
-        if (settings.lang == html::Language::English)
-        {
-            content.header.data = { "rank", "name", found_points ? "points" : "time" };
-            content.title = distance + " " + (gender == 'H' ? "men" : "woman");
-        }
-        else
-        {
-            content.header.data = { "rank", "naam", found_points ? "punten" : "tijd" };
-            content.title = distance + " " + (gender == 'H' ? "Heren" : "Dames");
-        }
+        content.header.data = { tr("os.table.rank"), tr("os.table.name"),
+            tr(found_points ? "os.table.points" : "os.table.time") };
+        content.title = distance + " " + tr(gender == 'H' ? "os.gender.men" : "os.gender.women");
 
         const auto Table = html::Table(settings);
         auto table = Table.buildTable(content);
@@ -256,6 +242,12 @@ namespace shob::pages
 
     std::string FormatOs::printResult(const std::string& time_as_string, const std::string& remark)
     {
+        return formatResult(time_as_string, remark, "min", "s");
+    }
+
+    std::string FormatOs::formatResult(const std::string& time_as_string, const std::string& remark,
+        const std::string& minutes, const std::string& seconds)
+    {
         const auto remark_with_par = remark.empty() ? "" : " (" + remark + ")";
         const auto pos_colon = time_as_string.find(':');
         if (time_as_string.ends_with(" p"))
@@ -264,9 +256,9 @@ namespace shob::pages
         }
         else if (pos_colon != std::string::npos)
         {
-            auto minutes = time_as_string.substr(0, pos_colon);
-            auto seconds = time_as_string.substr(1+pos_colon, 5);
-            return std::format("{} min {} s{}", minutes, seconds, remark_with_par);
+            const auto time_minutes = time_as_string.substr(0, pos_colon);
+            const auto time_seconds = time_as_string.substr(1+pos_colon, 5);
+            return std::format("{} {} {} {}{}", time_minutes, minutes, time_seconds, seconds, remark_with_par);
         }
         else if (time_as_string.find(';') != std::string::npos)
         {
@@ -280,7 +272,8 @@ namespace shob::pages
             try
             {
                 const auto sum = std::stod(parts1.column[0]) + std::stod(parts2.column[0]);
-                return std::format("{} s{} + {} s{} = {:.2f} s{}", parts1.column[0], remark1, parts2.column[0], remark2, sum, remark_with_par);
+                return std::format("{} {}{} + {} {}{} = {:.2f} {}{}", parts1.column[0], seconds, remark1,
+                    parts2.column[0], seconds, remark2, sum, seconds, remark_with_par);
             }
             catch (const std::exception&)
             {
@@ -290,15 +283,15 @@ namespace shob::pages
         try
         {
             const auto time = std::stod(time_as_string);
-            const auto minutes = static_cast<int>(time) / 60;
-            const auto seconds = time - 60.0 * static_cast<double>(minutes);
-            if (minutes > 0)
+            const auto number_minutes = static_cast<int>(time) / 60;
+            const auto number_seconds = time - 60.0 * static_cast<double>(number_minutes);
+            if (number_minutes > 0)
             {
-                return std::format("{} min {:05.2f} s{}", minutes, seconds, remark_with_par);
+                return std::format("{} {} {:05.2f} {}{}", number_minutes, minutes, number_seconds, seconds, remark_with_par);
             }
             else
             {
-                return std::format("{} s{}", time_as_string, remark_with_par);
+                return std::format("{} {}{}", time_as_string, seconds, remark_with_par);
             }
         }
         catch (const std::exception&)
