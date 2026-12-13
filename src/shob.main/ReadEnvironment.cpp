@@ -12,9 +12,9 @@ namespace shob::main
         auto env_p = std::getenv("SHOB_STATS_FOLDER");
         if (env_p != nullptr)
         {
-            if (fs::exists(env_p))
+            if (fs::is_directory(env_p))
             {
-                return fs::path(env_p).lexically_normal().string();
+                return fs::canonical(env_p).string();
             }
             else
             {
