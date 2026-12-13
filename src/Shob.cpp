@@ -36,7 +36,7 @@ int main(int argc, char* argv[])
         Settings settings;
         HandleKlaverjasPages::buildAllKJ(part, skip_kj, settings);
 
-        HandleRemainingPages::buildAllRemaining(part, dd, stats_folder);
+        HandleRemainingPages::buildAllRemaining(part, dd, stats_folder, settings);
 
         part = "copy style sheets";
         UpdateIfDifferent::update("../code/test/epsig.css", "../pages/epsig.css");

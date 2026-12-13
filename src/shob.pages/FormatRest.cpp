@@ -60,7 +60,15 @@ namespace shob::pages
     {
         auto hb = HeadBottomInput(20261023);
         hb.title = "Te bekijken met elke browser";
-        auto content = FileIO::readFile(data_folder + "/include/anybrowser_nl.html");
+        MultipleStrings content;
+        if (settings.lang == html::Language::English)
+        {
+            content = FileIO::readFile(data_folder + "/include/anybrowser_en.html");
+        }
+        else
+        {
+            content = FileIO::readFile(data_folder + "/include/anybrowser_nl.html");
+        }
         hb.body.addContent(content);
 
         const std::array<std::string, 6> accents = { "acute", "circ", "grave", "tilde", "uml", "slash" };
@@ -141,7 +149,15 @@ namespace shob::pages
 
     general::MultipleStrings FormatRest::getEpsig(const int dd) const
     {
-        auto content = FileIO::readFile(data_folder + "/include/epsig_nl.html");
+        MultipleStrings content;
+        if (settings.lang == html::Language::English)
+        {
+            content = FileIO::readFile(data_folder + "/include/epsig_en.html");
+        }
+        else
+        {
+            content = FileIO::readFile(data_folder + "/include/epsig_nl.html");
+        }
 
         auto hb = HeadBottomInput(dd);
         hb.title = "Hoezo, epsig?";
