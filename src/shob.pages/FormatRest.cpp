@@ -141,23 +141,7 @@ namespace shob::pages
 
     general::MultipleStrings FormatRest::getEpsig(const int dd) const
     {
-        auto content = general::MultipleStrings();
-        content.addContent(R"(
-epsig = eps + sig (zonder dubbele s)
-<br> eps = epsilon = Griekse e; e = eerste letter van Edwin
-<br> sig = sigma = Griekse s; s = eerste letter van Spee
-<p>
-Het was in 2005 &eacute;&eacute;n van de weinige vrije domeinnamen met weinig letters
-en nog uit te spreken ook.
-<p>
-Verder worden epsilon en sigma veel gebruikt in <a href="cv.html">mijn vakgebied</a>.
-<p>
-Geinig, toch?
-<p>
-Edwin Spee
-<br>webmaster www.epsig.nl.
-<p> &nbsp;
-)");
+        auto content = FileIO::readFile(data_folder + "/include/epsig_nl.html");
 
         auto hb = HeadBottomInput(dd);
         hb.title = "Hoezo, epsig?";
