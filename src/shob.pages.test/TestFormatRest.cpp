@@ -5,9 +5,12 @@
 #include <filesystem>
 #include <fstream>
 #include <gtest/gtest.h>
+#include "../shob.test.utils/TestUtils.h"
 
 namespace shob::pages::test
 {
+    using namespace readers::test;
+
     namespace
     {
         class FormatRestStats : public ::testing::Test
@@ -58,7 +61,8 @@ namespace shob::pages::test
     TEST_F(FormatRestStats, FullMonthAndFilters)
     {
         writeStats(std::filesystem::path("2003") / "stats_epsig_Jan2003.txt", 20);
-        const auto page = FormatRest(folder.string()).getStats(20031231);
+        html::Settings settings;
+        const auto page = FormatRest(folder.string(), settings).getStats(20031231);
         EXPECT_GE(page.findString("<title>stats www.epsig.nl</title>"), 0);
         EXPECT_GE(page.findString("20 jan 2003"), 0);
         EXPECT_GE(page.findString("<tr><td>Jan 2003</td><td>1.00 Gb</td><td>0.27</td>"
@@ -82,7 +86,8 @@ namespace shob::pages::test
         writeStats("stats_Mar2003.txt", 20, "Mar");
         writeStats("stats_Apr2003.txt", 1, "Apr");
         writeStats(std::filesystem::path("2004") / "stats_epsig_Jan2004.txt", 20, "Jan", 2004);
-        const auto page = FormatRest(folder.string()).getStats(20030101);
+        html::Settings settings;
+        const auto page = FormatRest(folder.string(), settings).getStats(20030101);
         const auto january = page.findString("<tr><td>Jan 2003</td><td>1.00 Gb</td><td>0.27</td>");
         const auto february = page.findString("<tr><td>Feb 2003</td><td>3.00 Gb</td><td>0.81</td>"
             "<td><i>450000</i></td><td><i>210000</i></td><td><i>60000</i></td></tr>");
@@ -99,7 +104,8 @@ namespace shob::pages::test
 
     TEST_F(FormatRestStats, MissingMonths)
     {
-        const auto page = FormatRest(folder.string()).getStats(20031231);
+        html::Settings settings;
+        const auto page = FormatRest(folder.string(), settings).getStats(20031231);
         EXPECT_GE(page.findString("pageviews total"), 0);
         EXPECT_EQ(page.findString("<tr><td>Jan 2003"), -1);
         EXPECT_GE(page.findString("</body></html>"), 0);
@@ -108,18 +114,21 @@ namespace shob::pages::test
     TEST_F(FormatRestStats, RejectsFilesWithoutDailyDates)
     {
         writeStats("stats_Jan2003.txt", 0);
-        EXPECT_THROW(FormatRest(folder.string()).getStats(20031231), general::ShobException);
+        html::Settings settings;
+        EXPECT_THROW(FormatRest(folder.string(), settings).getStats(20031231), general::ShobException);
     }
 
     TEST_F(FormatRestStats, RejectsInvalidDates)
     {
         writeStats("stats_Feb2003.txt", 30, "Feb");
-        EXPECT_THROW(FormatRest(folder.string()).getStats(20031231), general::ShobException);
+        html::Settings settings;
+        EXPECT_THROW(FormatRest(folder.string(), settings).getStats(20031231), general::ShobException);
     }
 
     void TestFormatRest::testAsciiCodes()
     {
-        const auto page = FormatRest("").getAsciiCodes();
+        html::Settings settings;
+        const auto page = FormatRest("", settings).getAsciiCodes();
         EXPECT_GE(page.findString("<title>Ascii codes in HTML</title>"), 0);
         EXPECT_GE(page.findString("<h1>Ascii codes in HTML</h1>"), 0);
         EXPECT_GE(page.findString("23 okt 2026"), 0);
@@ -158,7 +167,11 @@ namespace shob::pages::test
 
     void TestFormatRest::testLettersPage()
     {
-        const auto page = shob::pages::FormatRest("").getLetters();
+        const std::string dataMap = "../../data/";
+        const std::string dataFolder = TestUtils::refFileWithPath(__FILE__, dataMap);
+
+        html::Settings settings;
+        const auto page = shob::pages::FormatRest(dataFolder, settings).getLetters();
         EXPECT_GE(page.findString("<title>Te bekijken met elke browser</title>"), 0);
         EXPECT_GE(page.findString("<h1>Te bekijken met elke browser</h1>"), 0);
         EXPECT_GE(page.findString("23 okt 2026"), 0);
@@ -179,7 +192,8 @@ namespace shob::pages::test
 
     void TestFormatRest::testLettersEntityRows()
     {
-        const auto page = shob::pages::FormatRest("").getLetters().toString();
+        html::Settings settings;
+        const auto page = shob::pages::FormatRest("", settings).getLetters().toString();
         const std::vector<std::vector<std::string>> expected = {
             { "Aacute", "Acirc", "Agrave", "Atilde", "Auml", "Aring" },
             { "aacute", "acirc", "agrave", "atilde", "auml", "aring" },

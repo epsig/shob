@@ -5,19 +5,23 @@ namespace shob::main
 {
     using namespace shob::pages;
 
-    void HandleRemainingPages::buildAllRemaining(std::string& part, int dd, const std::string& stats_folder)
+    void HandleRemainingPages::buildAllRemaining(std::string& part, int dd, const std::string& stats_folder, html::Settings settings)
     {
         part = "rest";
-        auto fmt_rest = FormatRest("doc/");
-        fmt_rest.rebuildTechDoc(TechDocType::Klaverjas, 20261023);
-        fmt_rest.rebuildTechDoc(TechDocType::Shob, 20261023);
+
+        auto fmt_rest_kj = FormatRest("doc/", settings);
+        fmt_rest_kj.rebuildTechDoc(TechDocType::Klaverjas, 20261023);
+        fmt_rest_kj.rebuildTechDoc(TechDocType::Shob, 20261023);
+
+        auto fmt_rest = FormatRest("./", settings);
+        fmt_rest.rebuildEpsig(20261023);
         fmt_rest.rebuildLetters();
         fmt_rest.rebuildAsciiCodes();
-        fmt_rest.rebuildEpsig(20261023);
+
         if (!stats_folder.empty())
         {
-            fmt_rest = FormatRest(stats_folder);
-            fmt_rest.rebuildStats(dd);
+            auto fmt_rest_stats = FormatRest(stats_folder, settings);
+            fmt_rest_stats.rebuildStats(dd);
         }
     }
 }

@@ -1,5 +1,6 @@
 #pragma once
 #include "../shob.general/MultipleStrings.h"
+#include "../shob.html/Settings.h"
 
 namespace shob::pages
 {
@@ -12,7 +13,9 @@ namespace shob::pages
     class FormatRest
     {
     public:
-        FormatRest(const std::string& data_folder) : data_folder(data_folder) {}
+        explicit FormatRest(const std::string& data_folder, const html::Settings& settings)
+            : data_folder(data_folder), settings(settings) {}
+
         void rebuildTechDoc(const TechDocType type, const int dd) const;
         general::MultipleStrings getTechDoc(const std::string& type_str, const TechDocType type, const int dd) const;
         /// <summary>
@@ -35,5 +38,6 @@ namespace shob::pages
 
     private:
         std::string data_folder;
+        html::Settings settings;
     };
 }

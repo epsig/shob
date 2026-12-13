@@ -9,11 +9,13 @@
 #include "shob.main/CommandLine.h"
 #include "shob.main/ReadEnvironment.h"
 #include "shob.html/UpdateIfNewer.h"
+#include "shob.html/Settings.h"
 
 int main(int argc, char* argv[])
 {
     using namespace shob::general;
     using namespace shob::main;
+    using namespace shob::html;
 
     std::string part;
     try
@@ -31,12 +33,13 @@ int main(int argc, char* argv[])
 
         HandleBookmarksPages::buildAllBookmarks(part, dd);
 
-        HandleKlaverjasPages::buildAllKJ(part, skip_kj);
+        Settings settings;
+        HandleKlaverjasPages::buildAllKJ(part, skip_kj, settings);
 
-        HandleRemainingPages::buildAllRemaining(part, dd, stats_folder);
+        HandleRemainingPages::buildAllRemaining(part, dd, stats_folder, settings);
 
         part = "copy style sheets";
-        shob::html::UpdateIfDifferent::update("../code/test/epsig.css", "../pages/epsig.css");
+        UpdateIfDifferent::update("../code/test/epsig.css", "../pages/epsig.css");
     }
     catch (const std::exception& e)
     {
