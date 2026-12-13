@@ -5,7 +5,7 @@ namespace shob::main
 {
     using namespace shob::pages;
 
-    void HandleRemainingPages::buildAllRemaining(std::string& part, int dd)
+    void HandleRemainingPages::buildAllRemaining(std::string& part, int dd, const std::string& stats_folder)
     {
         part = "rest";
         auto fmt_rest = FormatRest("doc/");
@@ -14,7 +14,10 @@ namespace shob::main
         fmt_rest.rebuildLetters();
         fmt_rest.rebuildAsciiCodes();
         fmt_rest.rebuildEpsig(20261023);
-        fmt_rest = FormatRest("./Data_stats_website/");
-        fmt_rest.rebuildStats(dd);
+        if (!stats_folder.empty())
+        {
+            fmt_rest = FormatRest(stats_folder);
+            fmt_rest.rebuildStats(dd);
+        }
     }
 }

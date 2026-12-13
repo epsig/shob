@@ -7,6 +7,7 @@
 #include "shob.main/HandleBookmarksPages.h"
 #include "shob.main/HandleRemainingPages.h"
 #include "shob.main/CommandLine.h"
+#include "shob.main/ReadEnvironment.h"
 #include "shob.html/UpdateIfNewer.h"
 
 int main(int argc, char* argv[])
@@ -23,6 +24,7 @@ int main(int argc, char* argv[])
         bool skip_kj = true;
 
         CommandLine::readCommandLine(argc, argv, first_year, last_year, skip_kj);
+        const auto stats_folder = ReadEnvironment::readStatsFolder();
 
         int dd = 0;
         HandleAllSportPages::buildAllSport(first_year, last_year, dd, part);
@@ -31,7 +33,7 @@ int main(int argc, char* argv[])
 
         HandleKlaverjasPages::buildAllKJ(part, skip_kj);
 
-        HandleRemainingPages::buildAllRemaining(part, dd);
+        HandleRemainingPages::buildAllRemaining(part, dd, stats_folder);
 
         part = "copy style sheets";
         shob::html::UpdateIfDifferent::update("../code/test/epsig.css", "../pages/epsig.css");
