@@ -82,7 +82,15 @@ namespace shob::pages
 
     general::MultipleStrings FormatKlaverjas::getFaq()
     {
-        auto content = FileIO::readFile("include/klaverjas_faq.html");
+        MultipleStrings content;
+        if (settings.lang == Language::Dutch)
+        {
+            content = FileIO::readFile("include/klaverjas_faq.html");
+        }
+        else
+        {
+            content = FileIO::readFile("include/klaverjas_faq_en.html");
+        }
 
         auto ml = MultipleStrings();
         ml.addContent(content);
@@ -93,6 +101,7 @@ namespace shob::pages
         hb.footerStyle = FooterStyle::New;
         hb.body = Table::yellowRed(ml, hb.title);
         hb.pageInFooter = "klaverjassen";
+        hb.lang = settings.lang;
         auto pageContent = HeadBottom::getPage(hb);
         return pageContent;
     }

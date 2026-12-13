@@ -7,9 +7,13 @@ namespace shob::main
     using namespace shob::klaverjas;
     using namespace shob::pages;
 
-    void  HandleKlaverjasPages::buildAllKJ(std::string& part, bool skip_kj)
+    void  HandleKlaverjasPages::buildAllKJ(std::string& part, bool skip_kj, shob::html::Settings settings)
     {
         part = "klaverjas";
+
+        auto fmt_klaverjas = FormatKlaverjas(settings);
+
+        fmt_klaverjas.rebuildFaq();
 
         if (skip_kj)
         {
@@ -18,7 +22,6 @@ namespace shob::main
 
         MergeJavaScript::mergeFiles("gfx");
         MergeJavaScript::mergeFiles("txt");
-        auto fmt_klaverjas = FormatKlaverjas();
         for (const auto& location : { "adam", "rdam" })
         {
             for (const auto& type : { "gfx", "txt", "klein" })
@@ -26,6 +29,5 @@ namespace shob::main
                 fmt_klaverjas.rebuildKlaverjas(type, location);
             }
         }
-        fmt_klaverjas.rebuildFaq();
     }
 }
