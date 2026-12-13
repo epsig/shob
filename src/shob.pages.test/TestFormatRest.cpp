@@ -5,9 +5,12 @@
 #include <filesystem>
 #include <fstream>
 #include <gtest/gtest.h>
+#include "../shob.test.utils/TestUtils.h"
 
 namespace shob::pages::test
 {
+    using namespace readers::test;
+
     namespace
     {
         class FormatRestStats : public ::testing::Test
@@ -158,7 +161,10 @@ namespace shob::pages::test
 
     void TestFormatRest::testLettersPage()
     {
-        const auto page = shob::pages::FormatRest("").getLetters();
+        const std::string dataMap = "../../data/";
+        const std::string dataFolder = TestUtils::refFileWithPath(__FILE__, dataMap);
+
+        const auto page = shob::pages::FormatRest(dataFolder).getLetters();
         EXPECT_GE(page.findString("<title>Te bekijken met elke browser</title>"), 0);
         EXPECT_GE(page.findString("<h1>Te bekijken met elke browser</h1>"), 0);
         EXPECT_GE(page.findString("23 okt 2026"), 0);

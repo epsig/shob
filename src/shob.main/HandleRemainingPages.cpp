@@ -11,9 +11,10 @@ namespace shob::main
         auto fmt_rest = FormatRest("doc/");
         fmt_rest.rebuildTechDoc(TechDocType::Klaverjas, 20261023);
         fmt_rest.rebuildTechDoc(TechDocType::Shob, 20261023);
+        fmt_rest.rebuildEpsig(20261023);
+        fmt_rest = FormatRest("./");
         fmt_rest.rebuildLetters();
         fmt_rest.rebuildAsciiCodes();
-        fmt_rest.rebuildEpsig(20261023);
         if (!stats_folder.empty())
         {
             fmt_rest = FormatRest(stats_folder);
