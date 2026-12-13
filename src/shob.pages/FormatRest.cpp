@@ -60,6 +60,7 @@ namespace shob::pages
     {
         auto hb = HeadBottomInput(20261023);
         hb.title = "Te bekijken met elke browser";
+        hb.lang = settings.lang;
         MultipleStrings content;
         if (settings.lang == html::Language::English)
         {
@@ -160,6 +161,7 @@ namespace shob::pages
         }
 
         auto hb = HeadBottomInput(dd);
+        hb.lang = settings.lang;
         hb.title = "Hoezo, epsig?";
         hb.css = StyleSheetType::SeparateFile;
 
