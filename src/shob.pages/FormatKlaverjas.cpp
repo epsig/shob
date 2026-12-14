@@ -6,6 +6,7 @@
 #include "../shob.general/FileIO.h"
 #include "../shob.general/StringUtils.h"
 #include "../shob.html/Table.h"
+#include <format>
 
 namespace shob::pages
 {
@@ -82,15 +83,7 @@ namespace shob::pages
 
     general::MultipleStrings FormatKlaverjas::getFaq()
     {
-        MultipleStrings content;
-        if (settings.lang == Language::Dutch)
-        {
-            content = FileIO::readFile("include/klaverjas_faq.html");
-        }
-        else
-        {
-            content = FileIO::readFile("include/klaverjas_faq_en.html");
-        }
+        auto content = FileIO::readFile(std::format("include/klaverjas_faq_{}.html", settings.langCode()));
 
         auto ml = MultipleStrings();
         ml.addContent(content);
