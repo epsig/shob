@@ -24,8 +24,7 @@ namespace shob::pages
 
     std::string FormatEc::tr(const std::string& key) const
     {
-        const auto locale = settings.lang == Language::English ? "en" : "nl";
-        return translations.translate(locale, key);
+        return translations.translate(settings.langCode(), key);
     }
 
     bool FormatEc::isValidSeason(const Season& season) const

@@ -24,8 +24,7 @@ namespace shob::pages
 
     std::string FormatStatsEredivisie::tr(const std::string& key) const
     {
-        const std::string locale = settings.lang == html::Language::English ? "en" : "nl";
-        return translations.translate(locale, key);
+        return translations.translate(settings.langCode(), key);
     }
 
     void FormatStatsEredivisie::getPagesToFile(const bool extraStats, const std::string& filename) const

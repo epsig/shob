@@ -27,8 +27,7 @@ namespace shob::pages
 
     std::string FormatRest::tr(const std::string& key) const
     {
-        const auto locale = settings.lang == html::Language::English ? "en" : "nl";
-        return translations.translate(locale, key);
+        return translations.translate(settings.langCode(), key);
     }
 
     void FormatRest::rebuildAsciiCodes() const

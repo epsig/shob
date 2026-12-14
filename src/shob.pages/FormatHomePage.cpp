@@ -17,8 +17,7 @@ namespace shob::pages
 
     std::string FormatHomePage::tr(const std::string& key) const
     {
-        const auto locale = settings.lang == html::Language::English ? "en" : "nl";
-        return translations.translate(locale, key);
+        return translations.translate(settings.langCode(), key);
     }
 
     void FormatHomePage::rebuildHomePage(const int dd) const
