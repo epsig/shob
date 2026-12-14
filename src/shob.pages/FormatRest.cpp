@@ -18,6 +18,51 @@ namespace shob::pages
 {
     using namespace shob::general;
     using namespace shob::html;
+    namespace fs = std::filesystem;
+
+    namespace
+    {
+        general::Translations loadTranslations(const std::string& dataFolder)
+        {
+            auto translations = general::Translations();
+            const auto base = fs::path(dataFolder);
+            const auto candidates = std::vector<fs::path>{
+                base / "../translations",
+                base / "../../translations",
+                fs::path("../data/translations"),
+                fs::path("../../data/translations"),
+                fs::path("../../../data/translations"),
+                fs::path("../../../../data/translations"),
+                fs::path("data/translations")
+            };
+
+            for (const auto& candidate : candidates)
+            {
+                const auto folder = candidate.lexically_normal();
+                const auto en = folder / "translations.en.xml";
+                const auto nl = folder / "translations.nl.xml";
+                if (fs::exists(en) && fs::exists(nl))
+                {
+                    translations.loadFile("en", en.string());
+                    translations.loadFile("nl", nl.string());
+                    break;
+                }
+            }
+
+            return translations;
+        }
+    }
+
+    FormatRest::FormatRest(const std::string& data_folder, const html::Settings& settings)
+        : data_folder(data_folder), settings(settings), translations(loadTranslations(data_folder))
+    {
+    }
+
+    std::string FormatRest::tr(const std::string& key) const
+    {
+        const auto locale = settings.lang == html::Language::English ? "en" : "nl";
+        return translations.translate(locale, key);
+    }
 
     void FormatRest::rebuildAsciiCodes() const
     {
@@ -28,7 +73,7 @@ namespace shob::pages
     general::MultipleStrings FormatRest::getAsciiCodes() const
     {
         html::TableContent content;
-        content.title = "escape codes";
+        content.title = tr("rest.ascii.title");
         for (int i = 3; i < 26; ++i)
         {
             general::MultipleStrings row;
@@ -44,7 +89,7 @@ namespace shob::pages
 
         auto settings = html::Settings();
         auto hb = HeadBottomInput(20261023);
-        hb.title = "Ascii codes in HTML";
+        hb.title = tr("rest.ascii.pageTitle");
         hb.css = StyleSheetType::SeparateFile;
         hb.body = html::Table(settings).buildTable(std::vector<html::TableContent>{ content });
         return HeadBottom::getPage(hb);
@@ -59,7 +104,7 @@ namespace shob::pages
     general::MultipleStrings FormatRest::getLetters() const
     {
         auto hb = HeadBottomInput(20261023);
-        hb.title = "Te bekijken met elke browser";
+        hb.title = tr("rest.letters.pageTitle");
         hb.lang = settings.lang;
         auto content = FileIO::readFile(std::format("{}/include/anybrowser_{}.html", data_folder, settings.langCode()));
         hb.body.addContent(content);
@@ -119,14 +164,14 @@ namespace shob::pages
     general::MultipleStrings FormatRest::getTechDoc(const std::string& type_str, const TechDocType type, const int dd) const
     {
         const auto title = std::map<TechDocType, std::string>{
-            { TechDocType::Klaverjas, "Klaverjassen" },
-            { TechDocType::Shob, "Shob" },
+            { TechDocType::Klaverjas, tr("rest.techDoc.klaverjas") },
+            { TechDocType::Shob, tr("rest.techDoc.shob") },
         } [type] ;
 
         auto content = general::FileIO::readFile("doc/" + type_str);
 
         auto hb = HeadBottomInput(dd);
-        hb.title = "Technische documentatie " + title;
+        hb.title = tr("rest.techDoc.title") + " " + title;
         hb.css = StyleSheetType::SeparateFile;
         std::swap(hb.body, content);
 
@@ -146,7 +191,7 @@ namespace shob::pages
 
         auto hb = HeadBottomInput(dd);
         hb.lang = settings.lang;
-        hb.title = "Hoezo, epsig?";
+        hb.title = tr("rest.epsig.pageTitle");
         hb.css = StyleSheetType::SeparateFile;
 
         hb.copyTitleToH1 = false;
@@ -169,6 +214,10 @@ namespace shob::pages
             "Jan", "Feb", "Mar", "Apr", "May", "Jun",
             "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
         };
+        const std::array<std::string, 12> monthNames = {
+            tr("rest.stats.monthJan"), tr("rest.stats.monthFeb"), tr("rest.stats.monthMar"), tr("rest.stats.monthApr"), tr("rest.stats.monthMay"), tr("rest.stats.monthJun"),
+            tr("rest.stats.monthJul"), tr("rest.stats.monthAug"), tr("rest.stats.monthSep"), tr("rest.stats.monthOct"), tr("rest.stats.monthNov"), tr("rest.stats.monthDec")
+        };
         const std::regex datePattern(R"(^ *(\d+) ([A-Za-z]{3}) (\d{4}))", std::regex::icase);
         const std::regex trafficPattern(R"(traffickb = (\d+\.\d);)", std::regex::icase);
         const std::regex hitPattern(R"((http\S*)\s+(\d+)\s*\((\d+.\d)Kb\))", std::regex::icase);
@@ -177,14 +226,15 @@ namespace shob::pages
         const std::regex klaverjasPattern("kj_code", std::regex::icase);
 
         TableContent stats;
-        stats.header.data = { "periode", "traffic", "M hits", "pageviews total",
-            "pageviews klaverjassen", "pageviews sport" };
+        stats.header.data = { tr("rest.stats.period"), tr("rest.stats.traffic"), tr("rest.stats.millionHits"), tr("rest.stats.pageviewsTotal"),
+            tr("rest.stats.pageviewsKlaverjas"), tr("rest.stats.pageviewsSport") };
         int lastDate = -1;
         const auto root = std::filesystem::path(data_folder);
         for (int year = 2003; year <= dd / 10000; ++year)
         {
-            for (const auto& month : months)
+            for (size_t monthIndex = 0; monthIndex < months.size(); ++monthIndex)
             {
+                const auto& month = months[monthIndex];
                 const auto suffix = month + std::to_string(year) + ".txt";
                 const std::array<std::filesystem::path, 4> paths = {
                     root / std::to_string(year) / ("stats_epsig_" + suffix),
@@ -272,7 +322,7 @@ namespace shob::pages
                 const bool estimated = days < 20;
                 const double scale = estimated ? 30.0 / days : 1.0;
                 MultipleStrings row;
-                row.data = { month + " " + std::to_string(year),
+                row.data = { monthNames[monthIndex] + " " + std::to_string(year),
                     std::format("{:.2f} Gb", traffic * scale), std::format("{:.2f}", hits * scale) };
                 for (const auto count : pageviews)
                 {
@@ -287,17 +337,15 @@ namespace shob::pages
         std::reverse(stats.body.begin(), stats.body.end());
 
         MultipleStrings content;
-        content.addContent(R"(De website www.epsig.nl <sup>*</sup>
-haalt de volgende hoeveelheid hits (dat is inclusief plaatjes) en pageviews:
-<p>&nbsp;)");
+        content.addContent(tr("rest.stats.intro") + R"(<p>&nbsp;)");
         auto settings = html::Settings();
         auto statsTable = Table(settings).buildTable(stats);
         content.addContent(statsTable);
-        content.addContent("*: en voorganger www.xs4all.nl/~spee t/m mei 2005.");
-        content.addContent("<p>italic: cijfers aangepast vanwege ontbrekende dagen.");
+        content.addContent(tr("rest.stats.predecessor"));
+        content.addContent(tr("rest.stats.estimatedNote"));
 
         auto hb = HeadBottomInput(lastDate);
-        hb.title = "stats www.epsig.nl";
+        hb.title = tr("rest.stats.pageTitle");
         hb.css = StyleSheetType::SeparateFile;
         hb.copyTitleToH1 = false;
         hb.footerStyle = FooterStyle::New;
