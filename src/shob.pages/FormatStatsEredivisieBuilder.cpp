@@ -1,5 +1,6 @@
 #include "FormatStatsEredivisieBuilder.h"
 #include "../shob.general/Glob.h"
+#include "../shob.general/Translations.h"
 #include <algorithm>
 #include <filesystem>
 
@@ -31,35 +32,6 @@ namespace shob::pages
             return (fs::path(sportDataFolder) / "../clubs.csv").lexically_normal().string();
         }
 
-        general::Translations loadTranslations(const std::string& dataFolder, const std::string& sportDataFolder)
-        {
-            auto translations = general::Translations();
-
-            const auto base = fs::path(dataFolder);
-            const auto sportBase = fs::path(sportDataFolder);
-            const auto candidates = std::vector<fs::path>{
-                base / "translations",
-                sportBase / "../translations",
-                sportBase / "../../translations",
-                fs::path("../data/translations"),
-                fs::path("data/translations")
-            };
-
-            for (const auto& candidate : candidates)
-            {
-                const auto folder = candidate.lexically_normal();
-                const auto en = folder / "translations.en.xml";
-                const auto nl = folder / "translations.nl.xml";
-                if (fs::exists(en) && fs::exists(nl))
-                {
-                    translations.loadFile("en", en.string());
-                    translations.loadFile("nl", nl.string());
-                    break;
-                }
-            }
-
-            return translations;
-        }
     }
 
     FormatStatsEredivisie FormatStatsEredivisieBuilder::build(const std::string& dataFolder, const html::Settings& settings)
@@ -88,7 +60,8 @@ namespace shob::pages
             fileSummary.first_year_standings = std::stoi(fileSummary.list_standings.front().substr(21, 4));
         }
 
-        auto translations = loadTranslations(dataFolder, sportDataFolder);
+        auto translations = general::TranslationLoader::loadForDataFolder(sportDataFolder,
+            { fs::path(dataFolder) / "translations" });
         auto fmt_stats_eredivisie = FormatStatsEredivisie(sportDataFolder, teams, fileSummary, settings, std::move(translations));
         return fmt_stats_eredivisie;
     }

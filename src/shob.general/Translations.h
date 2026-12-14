@@ -1,7 +1,9 @@
 #pragma once
 
+#include <filesystem>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 namespace shob::general
 {
@@ -16,5 +18,16 @@ namespace shob::general
 	private:
 		std::string fallbackLocale;
 		std::unordered_map<std::string, std::unordered_map<std::string, std::string>> values;
+	};
+
+	class TranslationLoader
+	{
+	public:
+		// Loads the first folder containing both locales; throws if none exists.
+		static Translations loadFromFolders(const std::vector<std::filesystem::path>& folders);
+		// Preferred folders precede data-relative paths; extra fallbacks precede the working-directory data folder.
+		static Translations loadForDataFolder(const std::filesystem::path& dataFolder,
+			const std::vector<std::filesystem::path>& preferredFolders = {},
+			const std::vector<std::filesystem::path>& extraFallbackFolders = {});
 	};
 }

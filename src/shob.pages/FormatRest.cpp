@@ -18,43 +18,10 @@ namespace shob::pages
 {
     using namespace shob::general;
     using namespace shob::html;
-    namespace fs = std::filesystem;
-
-    namespace
-    {
-        general::Translations loadTranslations(const std::string& dataFolder)
-        {
-            auto translations = general::Translations();
-            const auto base = fs::path(dataFolder);
-            const auto candidates = std::vector<fs::path>{
-                base / "../translations",
-                base / "../../translations",
-                fs::path("../data/translations"),
-                fs::path("../../data/translations"),
-                fs::path("../../../data/translations"),
-                fs::path("../../../../data/translations"),
-                fs::path("data/translations")
-            };
-
-            for (const auto& candidate : candidates)
-            {
-                const auto folder = candidate.lexically_normal();
-                const auto en = folder / "translations.en.xml";
-                const auto nl = folder / "translations.nl.xml";
-                if (fs::exists(en) && fs::exists(nl))
-                {
-                    translations.loadFile("en", en.string());
-                    translations.loadFile("nl", nl.string());
-                    break;
-                }
-            }
-
-            return translations;
-        }
-    }
-
     FormatRest::FormatRest(const std::string& data_folder, const html::Settings& settings)
-        : data_folder(data_folder), settings(settings), translations(loadTranslations(data_folder))
+        : data_folder(data_folder), settings(settings),
+          translations(TranslationLoader::loadForDataFolder(data_folder, {}, {
+              "../../data/translations", "../../../data/translations", "../../../../data/translations" }))
     {
     }
 

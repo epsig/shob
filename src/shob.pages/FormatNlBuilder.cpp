@@ -1,45 +1,13 @@
 #include "FormatNlBuilder.h"
 
 #include <algorithm>
-#include <filesystem>
 
 #include "../shob.general/Glob.h"
+#include "../shob.general/Translations.h"
 #include "TopMenu.h"
 
     namespace shob::pages
 {
-    namespace fs = std::filesystem;
-
-    namespace
-    {
-        general::Translations loadTranslations(const std::string& dataFolder)
-        {
-            auto translations = general::Translations();
-            const auto base = fs::path(dataFolder);
-            const auto candidates = std::vector<fs::path>{
-                base / "../translations",
-                base / "../../translations",
-                fs::path("../data/translations"),
-                fs::path("data/translations")
-            };
-
-            for (const auto& candidate : candidates)
-            {
-                const auto folder = candidate.lexically_normal();
-                const auto en = folder / "translations.en.xml";
-                const auto nl = folder / "translations.nl.xml";
-                if (fs::exists(en) && fs::exists(nl))
-                {
-                    translations.loadFile("en", en.string());
-                    translations.loadFile("nl", nl.string());
-                    break;
-                }
-            }
-
-            return translations;
-        }
-    }
-
     // TODO move to string utils
     void replace_first(
         std::string& s,
@@ -79,7 +47,7 @@
         auto file2 = dataFolder + "/clubs.csv";
         teams.InitFromFile(file2, teams::ClubsOrCountries::clubs);
 
-        auto translations = loadTranslations(dataFolder);
+        auto translations = general::TranslationLoader::loadForDataFolder(dataFolder);
         auto format = FormatNl(dataFolder, extras, remarks, menu, teams, settings, std::move(translations));
         return format;
     }

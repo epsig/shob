@@ -4,44 +4,12 @@
 #include "../shob.readers/CsvAllSeasonsReader.h"
 #include "../shob.general/Glob.h"
 #include "../shob.general/UniqueStrings.h"
+#include "../shob.general/Translations.h"
 
 #include <algorithm>
-#include <filesystem>
 
 namespace shob::pages
 {
-    namespace fs = std::filesystem;
-
-    namespace
-    {
-        general::Translations loadTranslations(const std::string& dataFolder)
-        {
-            auto translations = general::Translations();
-            const auto base = fs::path(dataFolder);
-            const auto candidates = std::vector<fs::path>{
-                base / "../translations",
-                base / "../../translations",
-                fs::path("../data/translations"),
-                fs::path("data/translations")
-            };
-
-            for (const auto& candidate : candidates)
-            {
-                const auto folder = candidate.lexically_normal();
-                const auto en = folder / "translations.en.xml";
-                const auto nl = folder / "translations.nl.xml";
-                if (fs::exists(en) && fs::exists(nl))
-                {
-                    translations.loadFile("en", en.string());
-                    translations.loadFile("nl", nl.string());
-                    break;
-                }
-            }
-
-            return translations;
-        }
-    }
-
     bool FormatEkWkQfBuilder::cmpFunc(const std::string& a, const std::string& b)
     {
         const auto num1 = a.substr(2, 4);
@@ -92,7 +60,7 @@ namespace shob::pages
         auto allFriendlies = football::FootballCompetition();
         allFriendlies.readFromCsv(csvInput);
 
-        auto translations = loadTranslations(dataFolder);
+        auto translations = general::TranslationLoader::loadForDataFolder(dataFolder);
 
         auto fmt = FormatEkWkQf(dataFolderEkWkQf, national_teams, remarks, settings, menu, organizingCountries, allFriendlies, std::move(translations));
 

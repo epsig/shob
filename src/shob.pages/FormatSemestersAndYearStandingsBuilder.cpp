@@ -1,45 +1,13 @@
 #include "FormatSemestersAndYearStandingsBuilder.h"
 #include "../shob.general/Glob.h"
+#include "../shob.general/Translations.h"
 #include "../shob.football/FootballCompetition.h"
 
 #include <algorithm>
-#include <filesystem>
 #include <format>
 
 namespace shob::pages
 {
-    namespace fs = std::filesystem;
-
-    namespace
-    {
-        general::Translations loadTranslations(const std::string& dataFolder)
-        {
-            auto translations = general::Translations();
-            const auto base = fs::path(dataFolder);
-            const auto candidates = std::vector<fs::path>{
-                base / "../translations",
-                base / "../../translations",
-                fs::path("../data/translations"),
-                fs::path("data/translations")
-            };
-
-            for (const auto& candidate : candidates)
-            {
-                const auto folder = candidate.lexically_normal();
-                const auto en = folder / "translations.en.xml";
-                const auto nl = folder / "translations.nl.xml";
-                if (fs::exists(en) && fs::exists(nl))
-                {
-                    translations.loadFile("en", en.string());
-                    translations.loadFile("nl", nl.string());
-                    break;
-                }
-            }
-
-            return translations;
-        }
-    }
-
     FormatSemestersAndYearStandings FormatSemestersAndYearStandingsBuilder::build(const std::string& folder, const html::Settings& settings)
     {
         getLastYear(folder);
@@ -51,7 +19,7 @@ namespace shob::pages
         auto remarks = readers::CsvAllSeasonsReader();
         remarks.init(folder + "eredivisie_remarks.csv");
 
-        auto translations = loadTranslations(folder);
+        auto translations = general::TranslationLoader::loadForDataFolder(folder);
         auto format = FormatSemestersAndYearStandings(folder, teams, menu, remarks, last_year, settings,
             std::move(translations));
         return format;
