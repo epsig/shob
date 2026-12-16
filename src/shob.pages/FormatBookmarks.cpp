@@ -103,7 +103,7 @@ namespace shob::pages
         auto events = currentEvents.printAll();
         if (events.length() == 0)
         {
-            events.addContent(CurrentEvents::getMessageEmpty());
+            events.addContent(tr("home.events.empty"));
         }
 
         return List::inUnorderedList(events);
