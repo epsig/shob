@@ -57,7 +57,7 @@ namespace shob::pages
     {
         const auto last_season = getLastSeason();
         int dd = 0;
-        getSeason(last_season, dd);        
+        getSeason(last_season, dd);
         return dd;
     }
 
