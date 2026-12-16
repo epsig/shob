@@ -25,13 +25,20 @@ namespace shob::pages::test
 
     void TestFormatBookmarks::test_2()
     {
-        const auto lines = FormatBookmarks::getOwnSportLinks();
+        const auto format_bookmarks = FormatBookmarks(data_folder, 20260913);
+        const auto lines = format_bookmarks.getOwnSportLinks();
         ASSERT_EQ(lines.data.size(), 126);
+
+        auto english_settings = html::Settings();
+        english_settings.lang = html::Language::English;
+        const auto english_lines = FormatBookmarks(data_folder, 20260913, english_settings).getOwnSportLinks();
+        EXPECT_GE(english_lines.findString("Matches of the Netherlands men's team"), 0);
     }
 
     void TestFormatBookmarks::test_3()
     {
-        const auto lines = FormatBookmarks::getOverzicht();
+        const auto format_bookmarks = FormatBookmarks(data_folder, 20260913);
+        const auto lines = format_bookmarks.getOverzicht();
         ASSERT_EQ(lines.data.size(), 139);
     }
 

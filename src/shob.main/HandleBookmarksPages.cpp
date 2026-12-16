@@ -19,7 +19,7 @@ namespace shob::main
         fmt_bookmarks.rebuildBookmarks("sport");
         fmt_bookmarks.rebuildBookmarks("science", true);
         fmt_bookmarks.rebuildBookmarks("milieu", true);
-        FormatBookmarks::rebuildOwnSportLinks();
-        FormatBookmarks::rebuildOverzicht();
+        fmt_bookmarks.rebuildOwnSportLinks();
+        fmt_bookmarks.rebuildOverzicht();
     }
 }

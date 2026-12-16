@@ -14,8 +14,14 @@ namespace shob::pages
     using namespace shob::general;
     using namespace shob::html;
 
-    FormatBookmarks::FormatBookmarks(const std::string& folder, const int dd) : bookmarks(folder), dd(dd), folder(folder)
+    FormatBookmarks::FormatBookmarks(const std::string& folder, const int dd, const html::Settings& settings)
+        : bookmarks(folder), dd(dd), folder(folder), settings(settings), translations(TranslationLoader::loadForDataFolder(folder))
     {
+    }
+
+    std::string FormatBookmarks::tr(const std::string& key) const
+    {
+        return translations.translate(settings.langCode(), key);
     }
 
     void FormatBookmarks::rebuildBookmarks(const std::string& page, const bool is_tmp) const
@@ -49,7 +55,7 @@ namespace shob::pages
             if (content[i].title == "reserved")
             {
                 left = currentEventsLinks();
-                content[i].title = "Actueel";
+                content[i].title = tr("bookmarks.current");
             }
             else
             {
@@ -73,6 +79,7 @@ namespace shob::pages
             dd_page = dd;
         }
         auto hb = HeadBottomInput(dd_page);
+        hb.lang = settings.lang;
         hb.title = props.title;
         hb.css = StyleSheetType::SeparateFile;
         hb.copyTitleToH1 = false;
@@ -102,7 +109,7 @@ namespace shob::pages
         return List::inUnorderedList(events);
     }
 
-    void FormatBookmarks::AddPunctuation(MultipleStrings& extra)
+    void FormatBookmarks::AddPunctuation(MultipleStrings& extra) const
     {
         if (extra.data.empty()) return;
 
@@ -112,12 +119,12 @@ namespace shob::pages
         }
         if (extra.data.size() > 1)
         {
-            extra.data[1] += " en ";
+            extra.data[1] += " " + tr("bookmarks.list.and") + " ";
         }
         extra.data[0] += ".";
     }
 
-    SportLinks FormatBookmarks::FillSportLinks()
+    SportLinks FormatBookmarks::FillSportLinks() const
     {
         const auto os = OwnSportPages::getOlympicIceSkating();
         const auto ekwk = OwnSportPages::getEkWkSoccer();
@@ -141,35 +148,36 @@ namespace shob::pages
         return links;
     }
 
-    void FormatBookmarks::rebuildOwnSportLinks()
+    void FormatBookmarks::rebuildOwnSportLinks() const
     {
         auto pageContent = getOwnSportLinks();
         UpdateIfDifferent::update("../pages/sport.html", pageContent);
     }
 
-    MultipleStrings FormatBookmarks::getOwnSportLinks()
+    MultipleStrings FormatBookmarks::getOwnSportLinks() const
     {
         auto links = FillSportLinks();
 
         MultipleStrings content;
-        content.addContent("<ul> <li> Wedstrijden Nederlands mannenelftal: <br> ");
+        content.addContent("<ul> <li> " + tr("bookmarks.sport.menMatches") + ": <br> ");
         content.addContentReversed(links.ekwk);
-        content.addContent("</li> <li> Wedstrijden Nederlands vrouwenelftal: <br> ");
+        content.addContent("</li> <li> " + tr("bookmarks.sport.womenMatches") + ": <br> ");
         content.addContentReversed(links.ekwk_D);
-        content.addContent("</li> <li> Eindstand eredivisie, KNVB-beker en nacompetitie; <br> seizoenen:");
+        content.addContent("</li> <li> " + tr("bookmarks.sport.dutchFootballStandings") + "; <br> " + tr("bookmarks.sport.seasons") + ":");
         content.addContentReversed(links.eredivisie);
-        content.addContent("</li> <li> Nederlandse clubteams in de Europacup voetbal; <br> seizoenen:");
+        content.addContent("</li> <li> " + tr("bookmarks.sport.dutchClubsEuropeanCup") + "; <br> " + tr("bookmarks.sport.seasons") + ":");
         content.addContentReversed(links.europacup);
-        content.addContent("</li> <li> <a href=\"sport_voetbal_nl_stats.html\">Statistieken Eredivisie vanaf 1993</a>");
-        content.addContent("en <a href=\"sport_voetbal_nl_stats_more.html\">nog meer stats</a>.");
-        content.addContent("</li> <li> <a href=\"sport_voetbal_nl_jaarstanden.html\">Winterkampioen en jaarstanden vanaf 1993</a> |");
-        content.addContent("<a href=\"sport_voetbal_nl_uit_thuis.html\">uit- en thuis standen vanaf 1993</a>.");
-        content.addContent("</li> <li> Uitslagen schaatsen OS:");
+        content.addContent("</li> <li> <a href=\"sport_voetbal_nl_stats.html\">" + tr("bookmarks.sport.eredivisieStats") + "</a>");
+        content.addContent(tr("bookmarks.list.and") + " <a href=\"sport_voetbal_nl_stats_more.html\">" + tr("bookmarks.sport.moreStats") + "</a>.");
+        content.addContent("</li> <li> <a href=\"sport_voetbal_nl_jaarstanden.html\">" + tr("bookmarks.sport.winterChampionAndYearStandings") + "</a> |");
+        content.addContent("<a href=\"sport_voetbal_nl_uit_thuis.html\">" + tr("bookmarks.sport.homeAwayStandings") + "</a>.");
+        content.addContent("</li> <li> " + tr("bookmarks.sport.olympicSkatingResults") + ":");
         content.addContentReversed(links.os);
-        content.addContent("</li> <li>Zie verder: <a href=\"bookmarks_sport.html\">sport links</a> </li> </ul>");
+        content.addContent("</li> <li>" + tr("bookmarks.sport.seeAlso") + ": <a href=\"bookmarks_sport.html\">" + tr("bookmarks.sport.links") + "</a> </li> </ul>");
 
         auto hb = HeadBottomInput(last_dd);
-        hb.title = "Sportpagina's op www.epsig.nl";
+        hb.lang = settings.lang;
+        hb.title = tr("bookmarks.sport.pageTitle");
         hb.css = StyleSheetType::SeparateFile;
         hb.copyTitleToH1 = false;
         hb.footerStyle = FooterStyle::New;
@@ -179,50 +187,51 @@ namespace shob::pages
         return pageContent;
     }
 
-    void FormatBookmarks::rebuildOverzicht()
+    void FormatBookmarks::rebuildOverzicht() const
     {
         auto pageContent = getOverzicht();
         UpdateIfDifferent::update("../pages/overzicht.html", pageContent);
     }
 
-    MultipleStrings FormatBookmarks::getOverzicht()
+    MultipleStrings FormatBookmarks::getOverzicht() const
     {
         auto links = FillSportLinks();
 
         MultipleStrings content;
-        content.addContent("<ol> <li>Algemeen: <a href=\"../pages//index.html\">Home page</a> </li>");
-        content.addContent("<ol> <li><a href=\"klaverjas_faq.html\">een JavaScript-spel: klaverjassen</a></li>");
-        content.addContent("<li><a href=\"anybrowser.html\">speciale characters in html</a> en <a href=\"tmp_ascii_codes.html\">ascii codes</a></li>");
-        content.addContent("<li><a href=\"cv.html\">mijn CV</a></li>");
-        content.addContent("<li><a href=\"samenvatting_proefschrift.html\">samenvatting van mijn proefschrift</a></li>");
-        content.addContent("<li><a href=\"reactie.html\">verzoek om reacties, opmerkingen op deze site</a></li>");
-        content.addContent("<li>Technische documentatie: <a href=\"tech_doc_kj.html\">klaverjassen</a> en <a href=\"tech_doc_shob.html\">shob</a>.</li> </ol>");
+        content.addContent("<ol> <li>" + tr("bookmarks.overview.general") + ": <a href=\"../pages//index.html\">" + tr("bookmarks.overview.homePage") + "</a> </li>");
+        content.addContent("<ol> <li><a href=\"klaverjas_faq.html\">" + tr("bookmarks.overview.klaverjasGame") + "</a></li>");
+        content.addContent("<li><a href=\"anybrowser.html\">" + tr("bookmarks.overview.specialCharacters") + "</a> " + tr("bookmarks.list.and") + " <a href=\"tmp_ascii_codes.html\">" + tr("bookmarks.overview.asciiCodes") + "</a></li>");
+        content.addContent("<li><a href=\"cv.html\">" + tr("bookmarks.overview.myCv") + "</a></li>");
+        content.addContent("<li><a href=\"samenvatting_proefschrift.html\">" + tr("bookmarks.overview.thesisSummary") + "</a></li>");
+        content.addContent("<li><a href=\"reactie.html\">" + tr("bookmarks.overview.feedbackRequest") + "</a></li>");
+        content.addContent("<li>" + tr("bookmarks.overview.technicalDocumentation") + ": <a href=\"tech_doc_kj.html\">" + tr("bookmarks.overview.klaverjas") + "</a> " + tr("bookmarks.list.and") + " <a href=\"tech_doc_shob.html\">shob</a>.</li> </ol>");
 
-        content.addContent("<li>Sport: <a href=\"sport.html\">sportpagina's</a></li> ");
-        content.addContent("<ol> <li>Voetbal: <a href=\"sport_voetbal_nl_stats.html\">statistieken eredivisie</a> en <a href=\"sport_voetbal_nl_stats_more.html\">nog meer stats</a> </li>");
-        content.addContent("<li>Nederlands betaald voetbal, seizoenen:<br> ");
+        content.addContent("<li>" + tr("bookmarks.overview.sport") + ": <a href=\"sport.html\">" + tr("bookmarks.overview.sportPages") + "</a></li> ");
+        content.addContent("<ol> <li>" + tr("bookmarks.overview.football") + ": <a href=\"sport_voetbal_nl_stats.html\">" + tr("bookmarks.overview.eredivisieStats") + "</a> " + tr("bookmarks.list.and") + " <a href=\"sport_voetbal_nl_stats_more.html\">" + tr("bookmarks.sport.moreStats") + "</a> </li>");
+        content.addContent("<li>" + tr("bookmarks.overview.dutchProfessionalFootballSeasons") + ":<br> ");
         content.addContentReversed(links.eredivisie);
         content.addContent("</li>");
-        content.addContent("<li>Europacup voetbal, seizoenen:<br>");
+        content.addContent("<li>" + tr("bookmarks.overview.europeanCupFootballSeasons") + ":<br>");
         content.addContentReversed(links.europacup);
         content.addContent("</li>");
-        content.addContent("<li>schaatsuitslagen Olympische Winterspelen:<br>");
+        content.addContent("<li>" + tr("bookmarks.overview.olympicSkatingResults") + ":<br>");
         content.addContentReversed(links.os);
         content.addContent("</li>");
-        content.addContent("<li>Wedstrijden Nederlands mannenelftal:<br>");
+        content.addContent("<li>" + tr("bookmarks.sport.menMatches") + ":<br>");
         content.addContentReversed(links.ekwk);
         content.addContent("</li>");
-        content.addContent("<li>Wedstrijden Nederlands vrouwenelftal:<br>");
+        content.addContent("<li>" + tr("bookmarks.sport.womenMatches") + ":<br>");
         content.addContentReversed(links.ekwk_D);
         content.addContent("</li> </ol>");
 
-        content.addContent("<li>Bookmarks: <ol> <li> <a href=\"bookmarks_sport.html\">sport</a>, ");
-        content.addContent("<a href=\"bookmarks_treinen.html\">treinen</a>, ");
-        content.addContent("<a href=\"bookmarks_media.html\">media</a> en ");
-        content.addContent("<a href=\"bookmarks_computers.html\">computers en internet</a>.</li> </ol> </ol>");
+        content.addContent("<li>" + tr("bookmarks.overview.bookmarks") + ": <ol> <li> <a href=\"bookmarks_sport.html\">" + tr("bookmarks.overview.sportCategory") + "</a>, ");
+        content.addContent("<a href=\"bookmarks_treinen.html\">" + tr("bookmarks.overview.trains") + "</a>, ");
+        content.addContent("<a href=\"bookmarks_media.html\">" + tr("bookmarks.overview.media") + "</a> " + tr("bookmarks.list.and") + " ");
+        content.addContent("<a href=\"bookmarks_computers.html\">" + tr("bookmarks.overview.computersAndInternet") + "</a>.</li> </ol> </ol>");
 
         auto hb = HeadBottomInput(last_dd);
-        hb.title = "Overzicht van de website van Edwin Spee";
+        hb.lang = settings.lang;
+        hb.title = tr("bookmarks.overview.pageTitle");
         hb.css = StyleSheetType::SeparateFile;
         hb.copyTitleToH1 = false;
         hb.footerStyle = FooterStyle::New;
