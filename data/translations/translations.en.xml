@@ -133,9 +133,9 @@
   <text key="os.time.minutes">min</text>
   <text key="os.time.seconds">s</text>
   <text key="nl.menu.otherSeasons">other seasons</text>
-  <text key="nl.menu.eredivisieStats">Eredivisie statistics since 1993</text>
-  <text key="nl.menu.yearStandings">Winter champions and calendar-year standings since 1993</text>
-  <text key="nl.menu.homeAwayStandings">Home and away standings since 1993</text>
+  <text key="nl.menu.eredivisieStats">Eredivisie statistics since {}</text>
+  <text key="nl.menu.yearStandings">Winter champions and calendar-year standings since {}</text>
+  <text key="nl.menu.homeAwayStandings">Home and away standings since {}</text>
   <text key="nl.page.title">Overview of professional football in the Netherlands, season</text>
   <text key="nl.supercup.title">Johan Cruyff Shield</text>
   <text key="nl.block.supercup">Super Cup</text>

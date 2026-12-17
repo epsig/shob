@@ -133,9 +133,9 @@
   <text key="os.time.minutes">min</text>
   <text key="os.time.seconds">s</text>
   <text key="nl.menu.otherSeasons">andere seizoenen</text>
-  <text key="nl.menu.eredivisieStats">Statistieken Eredivisie vanaf 1993</text>
-  <text key="nl.menu.yearStandings">Winterkampioen en jaarstanden vanaf 1993</text>
-  <text key="nl.menu.homeAwayStandings">uit - en thuis standen vanaf 1993</text>
+  <text key="nl.menu.eredivisieStats">Statistieken Eredivisie vanaf {}</text>
+  <text key="nl.menu.yearStandings">Winterkampioen en jaarstanden vanaf {}</text>
+  <text key="nl.menu.homeAwayStandings">uit - en thuis standen vanaf {}</text>
   <text key="nl.page.title">Overzicht betaald voetbal in Nederland, seizoen</text>
   <text key="nl.supercup.title">Johan Cruijff schaal</text>
   <text key="nl.block.supercup">supercup</text>
