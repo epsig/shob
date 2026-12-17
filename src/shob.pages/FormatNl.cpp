@@ -60,12 +60,6 @@ namespace shob::pages
         return getSeason(season, dd);
     }
 
-    template<typename T>
-    const T& unmove(T&& x)
-    {
-        return x;
-    }
-
     MultipleStrings FormatNl::getSeason(const Season& season, int& dd) const
     {
         auto file1 = sportDataFolder + "/eredivisie/eredivisie_" + season.toPartFilename() + ".csv";
@@ -118,9 +112,10 @@ namespace shob::pages
                 menuOut.addContent(" <a href=\"#" + block.linkName + "\">" + block.description + "</a> |");
             }
         }
-        std::string links = "<hr><a href=\"sport_voetbal_nl_stats.html\">" + std::vformat(tr("nl.menu.eredivisieStats"), std::make_format_args(unmove(1993))) + "</a> | ";
-        links += "<a href=\"sport_voetbal_nl_jaarstanden.html\">" + std::vformat(tr("nl.menu.yearStandings"), std::make_format_args(unmove(1993))) + "</a> | ";
-        links += "<a href=\"sport_voetbal_nl_uit_thuis.html\">" + std::vformat(tr("nl.menu.homeAwayStandings"), std::make_format_args(unmove(1993))) + "</a> <hr>";
+        constexpr int firstYear = 1993;
+        std::string links = "<hr><a href=\"sport_voetbal_nl_stats.html\">" + std::vformat(tr("nl.menu.eredivisieStats"), std::make_format_args(firstYear)) + "</a> | ";
+        links += "<a href=\"sport_voetbal_nl_jaarstanden.html\">" + std::vformat(tr("nl.menu.yearStandings"), std::make_format_args(firstYear)) + "</a> | ";
+        links += "<a href=\"sport_voetbal_nl_uit_thuis.html\">" + std::vformat(tr("nl.menu.homeAwayStandings"), std::make_format_args(firstYear)) + "</a> <hr>";
         menuOut.data.push_back(links);
         out.addContent(menuOut);
 
