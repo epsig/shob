@@ -340,13 +340,24 @@ namespace shob::pages
         return_value.addContent(std::format("<p id=\"extr_goals\">{}</p>", tr("stats.table.sortHint")));
         auto table = Table.buildTable({ content1, content });
         return_value.addContent(table);
+        const auto interruptedSeason = Season(2019).toString();
+        constexpr int interruptedMatches = 232;
+        constexpr int normalMatches = 306;
         if (data.back().first.getFirstYear() == 1956)
         {
-            return_value.addContent(std::format("<p>{}</p>", tr("stats.table1.matchesPerSeason.long")));
+            const auto firstShortSeason = Season(1962).toString();
+            const auto lastShortSeason = Season(1965).toString();
+            constexpr int shortSeasonMatches = 240;
+            const auto note = std::vformat(tr("stats.table1.matchesPerSeason.long"),
+                std::make_format_args(interruptedSeason, interruptedMatches, firstShortSeason, lastShortSeason,
+                    shortSeasonMatches, normalMatches));
+            return_value.addContent(std::format("<p>{}</p>", note));
         }
         else
         {
-            return_value.addContent(std::format("<p>{}</p>", tr("stats.table1.matchesPerSeason.short")));
+            const auto note = std::vformat(tr("stats.table1.matchesPerSeason.short"),
+                std::make_format_args(interruptedSeason, interruptedMatches, normalMatches));
+            return_value.addContent(std::format("<p>{}</p>", note));
         }
         return return_value;
     }

@@ -166,6 +166,11 @@ TEST(IntegrationTest, testStatsEredivisieExtraVirtualDataHalfSeason)
     TestFormatStatsEredivisie::test5();
 }
 
+TEST(IntegrationTest, testStatsEredivisieMatchesPerSeasonTranslations)
+{
+    TestFormatStatsEredivisie::test_matches_per_season_translations();
+}
+
 TEST(UnitTest, test_sorting_all_time_topscorers)
 {
     TestFormatStatsEredivisie::test_sorting_all_time_topscorers();

@@ -21,8 +21,8 @@
   <text key="stats.table1.leastGoalsAgainst">least goals against</text>
   <text key="stats.table1.highestGoalDifference">highest goal difference</text>
   <text key="stats.table1.lowestGoalDifference">lowest goal difference</text>
-  <text key="stats.table1.matchesPerSeason.long">season 2019-2020 has 232 matches; seasons 1962-1963 up to and including 1965-1966 have 240 matches and the other seasons have 306 matches.</text>
-  <text key="stats.table1.matchesPerSeason.short">season 2019-2020 has 232 matches; other seasons have 306.</text>
+  <text key="stats.table1.matchesPerSeason.long">season {} has {} matches; seasons {} up to and including {} have {} matches and the other seasons have {} matches.</text>
+  <text key="stats.table1.matchesPerSeason.short">season {} has {} matches; other seasons have {}.</text>
   <text key="stats.table2.goals">goals</text>
   <text key="stats.table2.average">average</text>
   <text key="stats.table2.nameTopscorer">name topscorer</text>

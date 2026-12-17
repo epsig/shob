@@ -21,8 +21,8 @@
   <text key="stats.table1.leastGoalsAgainst">minste tegengoals</text>
   <text key="stats.table1.highestGoalDifference">hoogste doelsaldo</text>
   <text key="stats.table1.lowestGoalDifference">laagste doelsaldo</text>
-  <text key="stats.table1.matchesPerSeason.long">seizoen 2019-2020 is over 232 wedstrijden; seizoenen 1962-1963 t/m 1965-1966 over 240 wedstrijden en de overige seizoenen over 306 wedstrijden.</text>
-  <text key="stats.table1.matchesPerSeason.short">seizoen 2019-2020 is over 232 wedstrijden; overige over 306.</text>
+  <text key="stats.table1.matchesPerSeason.long">seizoen {} is over {} wedstrijden; seizoenen {} t/m {} over {} wedstrijden en de overige seizoenen over {} wedstrijden.</text>
+  <text key="stats.table1.matchesPerSeason.short">seizoen {} is over {} wedstrijden; overige over {}.</text>
   <text key="stats.table2.goals">doelpunten</text>
   <text key="stats.table2.average">gemiddelde</text>
   <text key="stats.table2.nameTopscorer">naam topscorer</text>
