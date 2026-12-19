@@ -120,8 +120,8 @@ namespace shob::pages
     void FormatRest::rebuildTechDoc(const TechDocType type, const int dd) const
     {
         const auto type_str = std::map<TechDocType, std::string>{
-            { TechDocType::Klaverjas, "tech_doc_kj.html" },
-            { TechDocType::Shob, "tech_doc_shob.html" },
+            { TechDocType::Klaverjas, std::format("tech_doc_kj_{}.html", settings.langCode()) },
+            { TechDocType::Shob, std::format("tech_doc_shob_{}.html", settings.langCode()) },
         } [type] ;
 
         const auto page = getTechDoc(type_str, type, dd);

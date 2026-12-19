@@ -204,7 +204,7 @@ namespace shob::pages
         content.addContent("<li><a href=\"cv.html\">" + tr("bookmarks.overview.myCv") + "</a></li>");
         content.addContent("<li><a href=\"samenvatting_proefschrift.html\">" + tr("bookmarks.overview.thesisSummary") + "</a></li>");
         content.addContent("<li><a href=\"reactie.html\">" + tr("bookmarks.overview.feedbackRequest") + "</a></li>");
-        content.addContent("<li>" + tr("bookmarks.overview.technicalDocumentation") + ": <a href=\"tech_doc_kj.html\">" + tr("bookmarks.overview.klaverjas") + "</a> " + tr("bookmarks.list.and") + " <a href=\"tech_doc_shob.html\">shob</a>.</li> </ol>");
+        content.addContent("<li>" + tr("bookmarks.overview.technicalDocumentation") + ": <a href=\"tech_doc_kj_" + settings.langCode() + ".html\">" + tr("bookmarks.overview.klaverjas") + "</a> " + tr("bookmarks.list.and") + " <a href=\"tech_doc_shob_" + settings.langCode() + ".html\">shob</a>.</li> </ol>");
 
         content.addContent("<li>" + tr("bookmarks.overview.sport") + ": <a href=\"sport.html\">" + tr("bookmarks.overview.sportPages") + "</a></li> ");
         content.addContent("<ol> <li>" + tr("bookmarks.overview.football") + ": <a href=\"sport_voetbal_nl_stats.html\">" + tr("bookmarks.overview.eredivisieStats") + "</a> " + tr("bookmarks.list.and") + " <a href=\"sport_voetbal_nl_stats_more.html\">" + tr("bookmarks.sport.moreStats") + "</a> </li>");
