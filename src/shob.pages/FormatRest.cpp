@@ -138,6 +138,7 @@ namespace shob::pages
         auto content = general::FileIO::readFile("doc/" + type_str);
 
         auto hb = HeadBottomInput(dd);
+        hb.lang = settings.lang;
         hb.title = tr("rest.techDoc.title") + " " + title;
         hb.css = StyleSheetType::SeparateFile;
         std::swap(hb.body, content);
