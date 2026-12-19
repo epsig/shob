@@ -20,6 +20,10 @@
   <text key="standings.extra.championsQualifying">voorr. CL</text>
   <text key="standings.extra.conferenceQualifying">voorr. CF</text>
   <text key="standings.extra.cupWinnersCup">ECII</text>
+  <text key="topscorers.header.rank">positie</text>
+  <text key="topscorers.header.playerCountry">naam (land)</text>
+  <text key="topscorers.header.playerClub">naam (club)</text>
+  <text key="topscorers.header.goals">doelpunten</text>
   <text key="stats.pageTitle">Statistieken eredivisie</text>
   <text key="stats.menu.mostLeastGoals">meeste/minste goals</text>
   <text key="stats.menu.totalGoalsTopscorers">totaal goals/topscorers</text>

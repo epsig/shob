@@ -7,6 +7,7 @@
 #include "../shob.teams/Footballer.h"
 #include "../shob.html/Settings.h"
 #include "../shob.general/Season.h"
+#include "../shob.general/Translations.h"
 
 namespace shob::football
 {
@@ -30,7 +31,8 @@ namespace shob::football
         Topscorers(const readers::CsvAllSeasonsReader& reader) : reader(reader) {}
         void initFromFile(const general::Season& season);
         void initFromFile(const std::string& season);
-        html::TableContent prepareTable(const teams::ClubTeams& teams, const teams::Footballers& players, const html::Settings& settings) const;
+        html::TableContent prepareTable(const teams::ClubTeams& teams, const teams::Footballers& players,
+            const html::Settings& settings, const general::Translations& translations) const;
         Numbers1 getNumbers1(const teams::ClubTeams& teams, const teams::Footballers& players) const;
         size_t getSizeList() const { return list_tp.size(); }
     private:

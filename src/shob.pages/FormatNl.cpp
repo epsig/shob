@@ -315,7 +315,7 @@ namespace shob::pages
         tp.initFromFile(season);
         if (tp.getSizeList() > 0)
         {
-            auto table = tp.prepareTable(teams, players, settings);
+            auto table = tp.prepareTable(teams, players, settings, translations);
             table.title = "Topscorers " + name_competition;
             auto Table = html::Table(settings);
             auto out = Table.buildTable(table);

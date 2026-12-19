@@ -210,7 +210,7 @@ namespace shob::pages
         tp.initFromFile(ekwk.shortNameWithYear());
         if (tp.getSizeList() > 0)
         {
-            auto table = tp.prepareTable(teams, players, settings);
+            auto table = tp.prepareTable(teams, players, settings, translations);
             table.title = tr("ekwk.topscorers.title");
             auto Table = html::Table(settings);
             auto out = Table.buildTable(table);

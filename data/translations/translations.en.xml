@@ -20,6 +20,10 @@
   <text key="standings.extra.championsQualifying">Champions League qualifying</text>
   <text key="standings.extra.conferenceQualifying">Conference League qualifying</text>
   <text key="standings.extra.cupWinnersCup">Cup Winners' Cup</text>
+  <text key="topscorers.header.rank">rank</text>
+  <text key="topscorers.header.playerCountry">player (country)</text>
+  <text key="topscorers.header.playerClub">player (club)</text>
+  <text key="topscorers.header.goals">goals</text>
   <text key="stats.pageTitle">Eredivisie statistics</text>
   <text key="stats.menu.mostLeastGoals">most/least goals</text>
   <text key="stats.menu.totalGoalsTopscorers">total goals/topscorers</text>
