@@ -262,4 +262,7 @@
   <text key="footballCompetition.match.stadiumPrefix">te: </text>
   <text key="footballCompetition.match.extraTimeSuffix">&amp;nbsp;n.v.</text>
   <text key="footballCompetition.match.penaltiesSuffix">&amp;nbsp;n.s.</text>
+  <text key="routeToFinal.final">F I N A L E:</text>
+  <text key="routeToFinal.thirdPlace">3e/4e plaats:</text>
+  <text key="routeToFinal.remark">opm</text>
 </translations>

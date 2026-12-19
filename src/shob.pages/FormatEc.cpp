@@ -421,7 +421,7 @@ namespace shob::pages
                 if (hasFinal(part, csvData))
                 {
                     const auto r2f = RouteToFinalFactory::createEC(csvData, part);
-                    auto prepTable = r2f.prepareTable(teams, settings);
+                    auto prepTable = r2f.prepareTable(teams, settings, translations);
                     prepTable[0].header.addContent(leagueNames.getFullName(part) + tr("ec.final.lastEightSuffix"));
                     auto table = Table(settings);
                     table.withBorder = false;

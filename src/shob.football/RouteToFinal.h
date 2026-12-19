@@ -15,7 +15,8 @@ namespace shob::football
             FootballCompetition quarterFinal, FootballCompetition last16, FootballCompetition bronze = FootballCompetition()) :
             final(std::move(final)), semiFinal(std::move(semiFinal)), quarterFinal(std::move(quarterFinal)),
             last16(std::move(last16)), bronze(std::move(bronze)) {}
-        std::vector<html::TableContent> prepareTable(const teams::ClubTeams& teams, const html::Settings& settings) const;
+        std::vector<html::TableContent> prepareTable(const teams::ClubTeams& teams, const html::Settings& settings,
+            const general::Translations& translations) const;
         general::ItDate lastDate() const;
         bool empty() const;
         FootballCompetition getAllMatches() const;

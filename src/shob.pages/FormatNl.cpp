@@ -337,7 +337,7 @@ namespace shob::pages
             const auto r2f = football::RouteToFinalFactory::create(dataBekerAndSupercup);
             if (!r2f.empty())
             {
-                auto prepTable = r2f.prepareTable(teams, settings);
+                auto prepTable = r2f.prepareTable(teams, settings, translations);
                 prepTable[0].header.addContent(tr("nl.cup.last16Title"));
                 auto content = Table.buildTable(prepTable);
                 retval.data.addContent("<p id=\"beker\"> </p>");

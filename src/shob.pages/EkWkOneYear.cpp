@@ -64,7 +64,7 @@ namespace shob::pages
         Table.withBorder = false;
         if (!r2f.empty())
         {
-            auto prepTable = r2f.prepareTable(teams, settings);
+            auto prepTable = r2f.prepareTable(teams, settings, translations);
             const std::string title = r2f.has_round("last16") ? tr("ekwk.round.title.last16") : tr("ekwk.round.title.last8");
             prepTable[0].header.addContent(title);
             auto content = Table.buildTable(prepTable);

@@ -326,7 +326,7 @@ namespace shob::pages
         if (fs::exists(csvInput))
         {
             const auto finals = RouteToFinalFactory::create(csvInput);
-            auto prepTable = finals.prepareTable(teams, settings);
+            auto prepTable = finals.prepareTable(teams, settings, translations);
             prepTable[0].header.addContent(tr("qf.block.nationsLeagueFinals"));
             auto Table = html::Table(settings);
             Table.withBorder = false;

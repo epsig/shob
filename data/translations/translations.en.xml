@@ -262,4 +262,7 @@
   <text key="footballCompetition.match.stadiumPrefix">at </text>
   <text key="footballCompetition.match.extraTimeSuffix">&amp;nbsp;a.e.t.</text>
   <text key="footballCompetition.match.penaltiesSuffix">&amp;nbsp;pens.</text>
+  <text key="routeToFinal.final">F I N A L:</text>
+  <text key="routeToFinal.thirdPlace">3rd/4th place:</text>
+  <text key="routeToFinal.remark">remark</text>
 </translations>
