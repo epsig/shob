@@ -20,7 +20,8 @@ namespace shob::pages
     using namespace shob::html;
     FormatRest::FormatRest(const std::string& data_folder, const html::Settings& settings)
         : data_folder(data_folder), settings(settings),
-          translations(TranslationLoader::loadForDataFolder(data_folder, {}, {
+          translations(TranslationLoader::loadForDataFolder(data_folder,
+              { std::filesystem::path(data_folder) / "translations" }, {
               "../../data/translations", "../../../data/translations", "../../../../data/translations" }))
     {
     }
@@ -311,6 +312,7 @@ namespace shob::pages
         content.addContent(tr("rest.stats.estimatedNote"));
 
         auto hb = HeadBottomInput(lastDate);
+        hb.lang = this->settings.lang;
         hb.title = tr("rest.stats.pageTitle");
         hb.css = StyleSheetType::SeparateFile;
         hb.copyTitleToH1 = false;
