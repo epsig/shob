@@ -15,7 +15,8 @@ namespace shob::pages
         auto remarks = readers::CsvAllSeasonsReader();
         remarks.init(folder + "eredivisie_remarks.csv");
 
-        auto format = FormatHomeAndAwayStandings(folder, teams, menu, remarks, settings);
+        auto translations = general::TranslationLoader::loadForDataFolder(folder);
+        auto format = FormatHomeAndAwayStandings(folder, teams, menu, remarks, settings, std::move(translations));
         return format;
     }
 

@@ -5,6 +5,21 @@
   <text key="standings.noResult">Geen uitslag</text>
   <text key="standings.team">Team</text>
   <text key="standings.points">Punten</text>
+  <text key="standings.header.club">club</text>
+  <text key="standings.header.country">land</text>
+  <text key="standings.header.games">wedstrijden</text>
+  <text key="standings.header.points">punten</text>
+  <text key="standings.header.goalDifference">doelsaldo</text>
+  <text key="standings.pointsBreakdown">{} x w, {} x g en {} x v =&gt; {} pnt</text>
+  <text key="standings.extra.playoffsRelegated">NC;degr.</text>
+  <text key="standings.extra.playoffsPromoted">NC;prom.</text>
+  <text key="standings.extra.playoffs">NC</text>
+  <text key="standings.extra.promoted">prom.</text>
+  <text key="standings.extra.relegated">degr.</text>
+  <text key="standings.extra.europaQualifying">voorr. EL</text>
+  <text key="standings.extra.championsQualifying">voorr. CL</text>
+  <text key="standings.extra.conferenceQualifying">voorr. CF</text>
+  <text key="standings.extra.cupWinnersCup">ECII</text>
   <text key="stats.pageTitle">Statistieken eredivisie</text>
   <text key="stats.menu.mostLeastGoals">meeste/minste goals</text>
   <text key="stats.menu.totalGoalsTopscorers">totaal goals/topscorers</text>

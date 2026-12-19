@@ -84,7 +84,7 @@ namespace shob::pages
         for (const auto& g : groups.data)
         {
             auto group = g.name;
-            auto prepTable = g.standings.prepareTable(teams, settings);
+            auto prepTable = g.standings.prepareTable(teams, settings, translations);
             prepTable.title = std::format("{} {}", tr("ekwk.group"), group.back());
             const auto prepTable2 = g.matches.prepareTable(teams, settings, translations);
             tables.push_back(prepTable);

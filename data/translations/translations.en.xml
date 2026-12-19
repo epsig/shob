@@ -5,6 +5,21 @@
   <text key="standings.noResult">No result</text>
   <text key="standings.team">Team</text>
   <text key="standings.points">Points</text>
+  <text key="standings.header.club">club</text>
+  <text key="standings.header.country">country</text>
+  <text key="standings.header.games">games</text>
+  <text key="standings.header.points">points</text>
+  <text key="standings.header.goalDifference">goal difference</text>
+  <text key="standings.pointsBreakdown">{} wins, {} draws and {} losses =&gt; {} points</text>
+  <text key="standings.extra.playoffsRelegated">play-offs;relegated</text>
+  <text key="standings.extra.playoffsPromoted">play-offs;promoted</text>
+  <text key="standings.extra.playoffs">play-offs</text>
+  <text key="standings.extra.promoted">promoted</text>
+  <text key="standings.extra.relegated">relegated</text>
+  <text key="standings.extra.europaQualifying">Europa League qualifying</text>
+  <text key="standings.extra.championsQualifying">Champions League qualifying</text>
+  <text key="standings.extra.conferenceQualifying">Conference League qualifying</text>
+  <text key="standings.extra.cupWinnersCup">Cup Winners' Cup</text>
   <text key="stats.pageTitle">Eredivisie statistics</text>
   <text key="stats.menu.mostLeastGoals">most/least goals</text>
   <text key="stats.menu.totalGoalsTopscorers">total goals/topscorers</text>

@@ -74,11 +74,11 @@ namespace shob::pages
         const auto stand2 = football::ResultsToStandings::u2s(filtered2, scoring2);
         const auto stand3 = football::ResultsToStandings::u2s(filtered3, scoring2);
 
-        auto prep_table1 = stand1.prepareTable(teams, settings);
+        auto prep_table1 = stand1.prepareTable(teams, settings, translations);
         prep_table1.title = tr("yearStandings.firstHalf") + " " + std::to_string(year);
-        auto prep_table2 = stand2.prepareTable(teams, settings);
+        auto prep_table2 = stand2.prepareTable(teams, settings, translations);
         prep_table2.title = tr("yearStandings.secondHalf") + " " + std::to_string(year);
-        auto prep_table3 = stand3.prepareTable(teams, settings);
+        auto prep_table3 = stand3.prepareTable(teams, settings, translations);
         prep_table3.title = tr("yearStandings.calendarYear") + " " + std::to_string(year);
 
         const auto table = html::Table(settings);

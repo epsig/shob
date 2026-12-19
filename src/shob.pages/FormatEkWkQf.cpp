@@ -188,7 +188,7 @@ namespace shob::pages
     MultipleStrings FormatEkWkQf::print_splitted(const Standings& stand, const FootballCompetition& matches,
         const MultipleStrings& remarks, const std::string& title, const std::string& title2) const
     {
-        auto prepTableStandings = stand.prepareTable(teams, settings);
+        auto prepTableStandings = stand.prepareTable(teams, settings, translations);
         prepTableStandings.title = title;
 
         html::TableContent beslissend;
@@ -276,7 +276,7 @@ namespace shob::pages
             retVal.addContent("<p id=\"vstandings\"> </p>");
             auto standing = Standings();
             standing.initFromData(standings_data);
-            auto prepTableStandings = standing.prepareTable(teams, settings);
+            auto prepTableStandings = standing.prepareTable(teams, settings, translations);
             prepTableStandings.title = tr("qf.block.virtualStandings");
             auto table = html::Table(settings);
             auto lines = table.buildTable(prepTableStandings);
@@ -420,7 +420,7 @@ namespace shob::pages
                     }
                     auto standing = Standings();
                     standing.initFromData(csvStand);
-                    auto prepTableStandings = standing.prepareTable(teams, settings);
+                    auto prepTableStandings = standing.prepareTable(teams, settings, translations);
                     prepTableStandings.title = std::format("{} {}", tr("qf.table.group"), part[1]);
                     if (i % 2 == 0)
                     {

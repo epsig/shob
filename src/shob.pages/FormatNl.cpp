@@ -198,7 +198,7 @@ namespace shob::pages
 
         table.addExtras(extras, season);
 
-        auto prepTable = table.prepareTable(teams, settings);
+        auto prepTable = table.prepareTable(teams, settings, translations);
         if (table.isFinished())
         {
             prepTable.title = std::format("{} {} {}", tr("nl.standings.title"), title, season.toString());
@@ -252,7 +252,7 @@ namespace shob::pages
             auto standing_1e_div = football::Standings();
             standing_1e_div.initFromFile(filename);
 
-            auto prepTable = standing_1e_div.prepareTable(teams, settings);
+            auto prepTable = standing_1e_div.prepareTable(teams, settings, translations);
             prepTable.title = std::format("Stand {}", title);
 
             auto Table = html::Table(settings);

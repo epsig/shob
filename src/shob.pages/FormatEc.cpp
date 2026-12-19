@@ -241,7 +241,7 @@ namespace shob::pages
             const auto groupsPhase = FilterResults::readFromCsvData(data, filter);
             auto stand = ResultsToStandings::u2s(groupsPhase, wns_cl.scoring, sortRule);
             stand.wns_cl = wns_cl.getWns(part, group, groupsPhase);
-            auto prepTable = stand.prepareTable(teams, adjSettings);
+            auto prepTable = stand.prepareTable(teams, adjSettings, translations);
             if (group.find('2') == std::string::npos)
             {
                 prepTable.title = std::format("{}, {} {}", leagueNames.getFullName(part), tr("ec.group.group"), group.back());
