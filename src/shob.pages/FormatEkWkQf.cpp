@@ -201,18 +201,18 @@ namespace shob::pages
                 top3.insert(field);
             }
             const auto filtered = matches.filter(top3);
-            beslissend = filtered.prepareTable(teams, settings);
+            beslissend = filtered.prepareTable(teams, settings, translations);
             beslissend.title = tr("qf.table.decisiveMatches");
         }
 
         auto splitted = matches.split_matches("NL");
 
-        auto prepTableMatchesNL = splitted.first.prepareTable(teams, settings);
+        auto prepTableMatchesNL = splitted.first.prepareTable(teams, settings, translations);
         prepTableMatchesNL.title = tr("qf.table.resultsDutchTeam");
         const auto Table = html::Table(settings);
         auto leftPart = Table.buildTable({ prepTableStandings, beslissend, prepTableMatchesNL });
 
-        auto prepTableMatchesWithoutNL = splitted.second.prepareTable(teams, settings);
+        auto prepTableMatchesWithoutNL = splitted.second.prepareTable(teams, settings, translations);
         prepTableMatchesWithoutNL.title = title2;
         auto rightPart = Table.buildTable(prepTableMatchesWithoutNL);
 
@@ -307,7 +307,7 @@ namespace shob::pages
 
             dd = std::max(dd, matches.lastDate().toInt());
 
-            auto prepTableMatchesNL = matches.prepareTable(teams, settings);
+            auto prepTableMatchesNL = matches.prepareTable(teams, settings, translations);
             prepTableMatchesNL.title = tr("qf.block.toPlayoffs");
             const auto Table = html::Table(settings);
             auto playoffs = Table.buildTable(prepTableMatchesNL);
@@ -379,7 +379,7 @@ namespace shob::pages
         const auto date2 = ItDate(dd2kzb);
         const auto filtered = allFriendlies.filterDate(date1, date2);
 
-        auto prepTableMatchesNL = filtered.prepareTable(teams, settings);
+        auto prepTableMatchesNL = filtered.prepareTable(teams, settings, translations);
         if (!prepTableMatchesNL.empty())
         {
             dd = std::max(dd, filtered.lastDate().toInt());

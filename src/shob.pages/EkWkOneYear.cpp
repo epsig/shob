@@ -45,7 +45,7 @@ namespace shob::pages
     {
         PageBlock ret_val;
 
-        auto prepTable = round2.prepareTable(teams, settings);
+        auto prepTable = round2.prepareTable(teams, settings, translations);
         prepTable.title = tr("ekwk.round.intermediate");
         dd = std::max(dd, round2.lastDate().toInt());
 
@@ -86,7 +86,7 @@ namespace shob::pages
             auto group = g.name;
             auto prepTable = g.standings.prepareTable(teams, settings);
             prepTable.title = std::format("{} {}", tr("ekwk.group"), group.back());
-            const auto prepTable2 = g.matches.prepareTable(teams, settings);
+            const auto prepTable2 = g.matches.prepareTable(teams, settings, translations);
             tables.push_back(prepTable);
             tables.push_back(prepTable2);
             dd = std::max(dd, g.matches.lastDate().toInt());

@@ -147,7 +147,7 @@ namespace shob::pages
         const auto matches = football::FilterResults::readFromCsvData(dataBekerAndSupercup, filter);
         if (!matches.matches.empty())
         {
-            auto prepTable = matches.prepareTable(teams, settings);
+            auto prepTable = matches.prepareTable(teams, settings, translations);
             prepTable.title = std::format("{} {}", tr("nl.supercup.title"), season.getFirstYear());
             Table.id = "JC";
             retval.data = Table.buildTable(prepTable);
@@ -167,7 +167,7 @@ namespace shob::pages
         {
             auto Table = html::Table(settings);
             Table.id = "klassiekers";
-            auto prepTable = filtered.prepareTable(teams, settings);
+            auto prepTable = filtered.prepareTable(teams, settings, translations);
             prepTable.title = tr("nl.block.classics");
             auto content = Table.buildTable(prepTable);
             retval.data.addContent("<p> </p>");

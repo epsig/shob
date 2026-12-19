@@ -6,6 +6,7 @@
 #include "../shob.html/Settings.h"
 #include "../shob.readers/CsvReader.h"
 #include "../shob.general/ItDate.h"
+#include "../shob.general/Translations.h"
 #include <set>
 #include <map>
 #include <vector>
@@ -44,7 +45,8 @@ namespace shob::football
         FootballCompetition filterNL() const;
         std::pair<FootballCompetition, FootballCompetition> split_matches(const std::string& team) const;
         FootballCompetition filterDate(const general::ItDate& date1, const general::ItDate& date2) const;
-        html::TableContent prepareTable(const teams::ClubTeams& teams, const html::Settings& settings) const;
+        html::TableContent prepareTable(const teams::ClubTeams& teams, const html::Settings& settings,
+            const general::Translations& translations) const;
         bool onlyKO = false;
         general::ItDate lastDate(bool all=false) const;
         std::vector<linkInfo> getLinks(const teams::ClubTeams& teams) const;

@@ -168,7 +168,7 @@ namespace shob::pages
         dd = std::max(dd, matches.lastDate().toInt());
         auto adjSettings = settings;
         adjSettings.addCountry = AddCountryType::withAcronym;
-        auto prepTable = matches.prepareTable(teams, adjSettings);
+        auto prepTable = matches.prepareTable(teams, adjSettings, translations);
         prepTable.title = tr("ec.supercup.title");
         auto table = Table(settings);
         return table.buildTable(prepTable);
@@ -212,7 +212,7 @@ namespace shob::pages
             auto matches = FilterResults::readFromCsvData(data, filter);
             if (qf == "intertoto") matches = matches.filterNL();
             if (groups.empty()) matches.onlyKO = true;
-            auto prepTable = matches.prepareTable(teams, adjSettings);
+            auto prepTable = matches.prepareTable(teams, adjSettings, translations);
             if (qf == "po")
             {
                 prepTable.title = tr("ec.round.playoffs") + " " + leagueNames.getFullName(part);
@@ -251,7 +251,7 @@ namespace shob::pages
                 prepTable.title = std::format("{}, {} {}", tr("ec.round.secondRound"), tr("ec.group.pool"), group.back());
             }
             const auto matchesNL = groupsPhase.filterNL();
-            const auto prepTable2 = matchesNL.prepareTable(teams, settings);
+            const auto prepTable2 = matchesNL.prepareTable(teams, settings, translations);
             tables.push_back(prepTable);
             auto remarks = getRemarks(part, group, extraU2s);
             if ( ! remarks.empty())
@@ -278,7 +278,7 @@ namespace shob::pages
             if (groups.empty()) matches.onlyKO = true;
             if ( ! matches.matches.empty())
             {
-                auto prepTable = matches.prepareTable(teams, adjSettings);
+                auto prepTable = matches.prepareTable(teams, adjSettings, translations);
                 if (qf == "xr")
                 {
                     prepTable.title = tr("ec.round.intermediate") + " " + leagueNames.getFullName(part);

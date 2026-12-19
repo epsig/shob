@@ -254,4 +254,12 @@
   <text key="rest.stats.predecessor">*: en voorganger www.xs4all.nl/~spee t/m mei 2005.</text>
   <text key="rest.stats.estimatedNote">&lt;p&gt;italic: cijfers aangepast vanwege ontbrekende dagen.</text>
   <text key="rest.stats.pageTitle">stats www.epsig.nl</text>
+  <text key="footballCompetition.header.date">dd</text>
+  <text key="footballCompetition.header.teams">team1 - team2</text>
+  <text key="footballCompetition.header.countries">land1 - land2</text>
+  <text key="footballCompetition.header.result">uitslag</text>
+  <text key="footballCompetition.header.remark">opm</text>
+  <text key="footballCompetition.match.stadiumPrefix">te: </text>
+  <text key="footballCompetition.match.extraTimeSuffix">&amp;nbsp;n.v.</text>
+  <text key="footballCompetition.match.penaltiesSuffix">&amp;nbsp;n.s.</text>
 </translations>
