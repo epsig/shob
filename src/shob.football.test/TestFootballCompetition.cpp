@@ -4,6 +4,7 @@
 
 #include "../shob.football/FootballCompetition.h"
 #include "../shob.football/ResultsToStandings.h"
+#include "../shob.general/Translations.h"
 
 #include "../shob.test.utils/TestUtils.h"
 
@@ -61,8 +62,18 @@ namespace shob::football::test
         auto reader = teams::ClubTeams();
         reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs);
 
-        const auto table = filtered.prepareTable(reader, html::Settings());
+        auto translations = general::Translations();
+        translations.loadFile("en", readers::test::TestUtils::refFileWithPath(__FILE__, "../../data/translations/translations.en.xml"));
+        translations.loadFile("nl", readers::test::TestUtils::refFileWithPath(__FILE__, "../../data/translations/translations.nl.xml"));
+
+        const auto table = filtered.prepareTable(reader, html::Settings(), translations);
         EXPECT_EQ(6, table.body.size());
+        EXPECT_EQ((std::vector<std::string>{ "dd", "team1 - team2", "uitslag" }), table.header.data);
+
+        auto englishSettings = html::Settings();
+        englishSettings.lang = html::Language::English;
+        const auto englishTable = filtered.prepareTable(reader, englishSettings, translations);
+        EXPECT_EQ((std::vector<std::string>{ "date", "team (home) - team (away)", "result" }), englishTable.header.data);
     }
 
 }

@@ -20,8 +20,7 @@ namespace shob::pages
 
     std::string FormatNl::tr(const std::string& key) const
     {
-        const auto locale = settings.lang == html::Language::English ? "en" : "nl";
-        return translations.translate(locale, key);
+        return translations.translate(settings.langCode(), key);
     }
 
     bool FormatNl::isValidSeason(const Season& season) const
@@ -113,9 +112,10 @@ namespace shob::pages
                 menuOut.addContent(" <a href=\"#" + block.linkName + "\">" + block.description + "</a> |");
             }
         }
-        std::string links = "<hr><a href=\"sport_voetbal_nl_stats.html\">" + tr("nl.menu.eredivisieStats") + "</a> | ";
-        links += "<a href=\"sport_voetbal_nl_jaarstanden.html\">" + tr("nl.menu.yearStandings") + "</a> | ";
-        links += "<a href=\"sport_voetbal_nl_uit_thuis.html\">" + tr("nl.menu.homeAwayStandings") + "</a> <hr>";
+        constexpr int firstYear = 1993;
+        std::string links = "<hr><a href=\"sport_voetbal_nl_stats.html\">" + std::vformat(tr("nl.menu.eredivisieStats"), std::make_format_args(firstYear)) + "</a> | ";
+        links += "<a href=\"sport_voetbal_nl_jaarstanden.html\">" + std::vformat(tr("nl.menu.yearStandings"), std::make_format_args(firstYear)) + "</a> | ";
+        links += "<a href=\"sport_voetbal_nl_uit_thuis.html\">" + std::vformat(tr("nl.menu.homeAwayStandings"), std::make_format_args(firstYear)) + "</a> <hr>";
         menuOut.data.push_back(links);
         out.addContent(menuOut);
 
@@ -147,7 +147,7 @@ namespace shob::pages
         const auto matches = football::FilterResults::readFromCsvData(dataBekerAndSupercup, filter);
         if (!matches.matches.empty())
         {
-            auto prepTable = matches.prepareTable(teams, settings);
+            auto prepTable = matches.prepareTable(teams, settings, translations);
             prepTable.title = std::format("{} {}", tr("nl.supercup.title"), season.getFirstYear());
             Table.id = "JC";
             retval.data = Table.buildTable(prepTable);
@@ -167,7 +167,7 @@ namespace shob::pages
         {
             auto Table = html::Table(settings);
             Table.id = "klassiekers";
-            auto prepTable = filtered.prepareTable(teams, settings);
+            auto prepTable = filtered.prepareTable(teams, settings, translations);
             prepTable.title = tr("nl.block.classics");
             auto content = Table.buildTable(prepTable);
             retval.data.addContent("<p> </p>");
@@ -198,7 +198,7 @@ namespace shob::pages
 
         table.addExtras(extras, season);
 
-        auto prepTable = table.prepareTable(teams, settings);
+        auto prepTable = table.prepareTable(teams, settings, translations);
         if (table.isFinished())
         {
             prepTable.title = std::format("{} {} {}", tr("nl.standings.title"), title, season.toString());
@@ -252,7 +252,7 @@ namespace shob::pages
             auto standing_1e_div = football::Standings();
             standing_1e_div.initFromFile(filename);
 
-            auto prepTable = standing_1e_div.prepareTable(teams, settings);
+            auto prepTable = standing_1e_div.prepareTable(teams, settings, translations);
             prepTable.title = std::format("Stand {}", title);
 
             auto Table = html::Table(settings);
@@ -315,7 +315,7 @@ namespace shob::pages
         tp.initFromFile(season);
         if (tp.getSizeList() > 0)
         {
-            auto table = tp.prepareTable(teams, players, settings);
+            auto table = tp.prepareTable(teams, players, settings, translations);
             table.title = "Topscorers " + name_competition;
             auto Table = html::Table(settings);
             auto out = Table.buildTable(table);
@@ -337,7 +337,7 @@ namespace shob::pages
             const auto r2f = football::RouteToFinalFactory::create(dataBekerAndSupercup);
             if (!r2f.empty())
             {
-                auto prepTable = r2f.prepareTable(teams, settings);
+                auto prepTable = r2f.prepareTable(teams, settings, translations);
                 prepTable[0].header.addContent(tr("nl.cup.last16Title"));
                 auto content = Table.buildTable(prepTable);
                 retval.data.addContent("<p id=\"beker\"> </p>");

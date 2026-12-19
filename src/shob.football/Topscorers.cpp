@@ -32,23 +32,17 @@ namespace shob::football
         }
     }
 
-    html::TableContent Topscorers::prepareTable(const teams::ClubTeams& teams, const teams::Footballers& players, const html::Settings& settings) const
+    html::TableContent Topscorers::prepareTable(const teams::ClubTeams& teams, const teams::Footballers& players,
+        const html::Settings& settings, const general::Translations& translations) const
     {
+        const auto tr = [&settings, &translations](const std::string& key)
+        {
+            return translations.translate(settings.langCode(), key);
+        };
         auto table = html::TableContent();
-        if (settings.lang == html::Language::Dutch)
-        {
-            if (teams.getClubsOrCountries() == teams::ClubsOrCountries::countries)
-                table.header.data = { "positie", "naam (land)", "doelpunten" };
-            else
-                table.header.data = { "positie", "naam (club)", "doelpunten" };
-        }
-        else
-        {
-            if (teams.getClubsOrCountries() == teams::ClubsOrCountries::countries)
-                table.header.data = { "rank", "player (country)", "goals" };
-            else
-                table.header.data = { "rank", "player (club)", "goals" };
-        }
+        const auto playerKey = teams.getClubsOrCountries() == teams::ClubsOrCountries::countries
+            ? "topscorers.header.playerCountry" : "topscorers.header.playerClub";
+        table.header.data = { tr("topscorers.header.rank"), tr(playerKey), tr("topscorers.header.goals") };
         for (const auto& row : list_tp)
         {
             MultipleStrings data;

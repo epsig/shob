@@ -1,0 +1,97 @@
+<h1> 1. General introduction. </h1>
+The website www.epsig.nl offers a Klaverjassen (Dutch trick-taking card game) program
+that is free for everyone to use.
+The program is written in JavaScript
+and, in principle, runs on any computer, making it platform-independent.
+This document describes some technical aspects of the program.
+It has two purposes:
+on the one hand, the program is complex enough that even its (only) programmer
+occasionally loses track of how it works;
+on the other hand, it provides a good illustration of the impressive things
+that can be built with open-source software.
+<h1> 2. Platform dependencies. </h1>
+The Klaverjassen program was originally written
+for a Psion handheld computer running the Opera browser.
+That version of Opera was rather strict, so once the program worked there,
+it essentially worked everywhere.
+<h1> 3. Version control and creating runtime code. </h1>
+The software used to create the runtime code is part of
+<a href="tech_doc_shob_en.html">shob.pl</a>.
+This Perl script is managed using Git.
+The Git repository was hosted at XS4ALL and backed up there.
+One part of this script makes the JavaScript code
+unreadable to ordinary users.
+This was partly to save bandwidth
+and partly because the license terms had not yet been finalized.
+The original code is now available on
+<a href="https://github.com/epsig/shob/">GitHub</a>.
+<h1> 4. Basic design. </h1>
+The JavaScript event handlers are used extensively.
+Both the onclick and timeout handlers are fundamental to the design.
+-- diagram goes here --
+<h2> 4.1 Classes. </h2>
+Classes already implemented (in the test version):
+<ul>
+ <li> OKaart
+  <br> OKaart is the oldest class. It existed before classes were moved into separate JavaScript files.
+  <br> OKaart contains the per-card set administration.
+ </li>
+ <li> OScore
+  <br> OScore is the class that keeps track of the score, both during the tricks and for the total game.
+  <br> TODO: almost all properties can be read and written directly from outside the class.
+ </li>
+ <li> OBasicRules
+  <br> OBasicRules is the class containing the rules for scoring and following suit.
+ </li>
+ <li> OEnvironment
+  <br> OEnvironment handles cookies and settings that depend on the filename.
+  <br> It includes AmsRot, cookie-related settings, and the game level, among other things.
+ </li>
+ <li> OSetAnalyse
+  <br> OSetAnalyse is the class that monitors the kk array.
+ </li>
+ <li> OStrategy
+  <br> OStrategy is the class that implements intelligent leading and card play.
+  <p>Initial outline of the decision tree for playing the second and third cards:
+  <ol>
+   <li> Is trump or a non-trump suit being led (determined by the rules)? </li>
+   <li> Can I follow suit? If not, must I trump (determined by the rules)? </li>
+   <li> Probability that the player on my left or my partner has a higher card (partner considered only for the second card) </li>
+   <li> Probability that the player on my left or my partner can trump (partner considered only for the second card) </li>
+  </ol>
+ </li>
+ <li> OStack
+  <br> OStack replaces the SLMR array and includes functions for shuffling, etc.
+ </li>
+ <li> OSetAdmin
+  <br> OSetAdmin is the class that manages one set (a game of eight tricks).
+  <br> It includes SLMR, KaartOpTafel, LigtOpTafel,
+  slag_nr, g_troef, kleur_deze_slag, start_speler, and troef_kiezer, among other things.
+  <br> TODO: Add a reset function for the undo button.
+ </li>
+ <li> OMatchAdmin
+  <br> OMatchAdmin is the class that manages the complete game (n sets).
+  It initializes most of the other objects.
+ </li>
+ <li> OScreenAdmin
+  <br> OScreenAdmin is the class that manages the screen.
+  <br> It includes UpdateIndeHand, UpdateKaartKleur, MSGLijst, and alert, among other things.
+  <br> TODO: Specify which other parts belong here (for example, the function table).
+ </li>
+ <li> OHelp
+  <br> OHelp is the class containing the help functions.
+ </li>
+</ul>
+TODO: Start each class with its (final) interface. <br>
+Classes still to be implemented:
+<ul>
+ <li> OMessages
+  <br> OMessages will be the class containing all messages. It will eventually support multiple languages; specify the language in the constructor.
+ </li>
+</ul>
+<h1> 5. Cookies. </h1>
+A few cookies are used for the following purposes:
+<ul>
+ <li> preserving the game level between sessions </li>
+ <li> sharing settings between the FAQ/beta and game screens </li>
+</ul>

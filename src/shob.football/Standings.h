@@ -9,6 +9,7 @@
 #include "../shob.teams/ClubTeams.h"
 #include "../shob.readers/CsvAllSeasonsReader.h"
 #include "../shob.general/Season.h"
+#include "../shob.general/Translations.h"
 
 namespace shob::football
 {
@@ -63,7 +64,8 @@ namespace shob::football
         void initFromFile(const std::string& filename);
         void initFromData(const readers::CsvContent& stand);
         void handlePunishment(const std::string team, const int pnts);
-        html::TableContent prepareTable(const teams::ClubTeams & teams, const html::Settings & settings) const;
+        html::TableContent prepareTable(const teams::ClubTeams& teams, const html::Settings& settings,
+            const general::Translations& translations) const;
         int wns_cl = -1;
         int scoring = 3;
         void addNecessaryMutualResults(const std::vector<compactMatch>& matches);
@@ -74,9 +76,10 @@ namespace shob::football
         std::map<std::string, u2sExtra> extras;
         std::map<std::string, std::string> mapExtra;
         void addRow(const std::string& team1, const int goals1, const int goals2, const bool switched);
-        void updateTeamWithExtras(std::string& team, const std::vector<std::string>& extraData, const int punishment) const;
+        void updateTeamWithExtras(std::string& team, const std::vector<std::string>& extraData, const int punishment,
+            const html::Settings& settings, const general::Translations& translations) const;
         void updateTeamWithWnsCl(std::string& team, const size_t i) const;
-        void expandExtra(std::string& extra) const;
+        void expandExtra(std::string& extra, const html::Settings& settings, const general::Translations& translations) const;
         size_t findIndex(const std::string& team) const;
     };
 }

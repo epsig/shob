@@ -44,11 +44,11 @@ namespace shob::pages
         football::ResultsToStandings::u2s_home_away(matches, stand1, stand2, scoring);
         const auto stand3 = football::ResultsToStandings::u2s(matches, scoring);
 
-        auto prep_table1 = stand1.prepareTable(teams, settings);
+        auto prep_table1 = stand1.prepareTable(teams, settings, translations);
         prep_table1.title = "thuis " + season.toString();
-        auto prep_table2 = stand2.prepareTable(teams, settings);
+        auto prep_table2 = stand2.prepareTable(teams, settings, translations);
         prep_table2.title = "uit " + season.toString();
-        auto prep_table3 = stand3.prepareTable(teams, settings);
+        auto prep_table3 = stand3.prepareTable(teams, settings, translations);
         prep_table3.title = "uit + thuis " + season.toString();
 
         const auto table = html::Table(settings);

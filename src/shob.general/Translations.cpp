@@ -77,4 +77,44 @@ namespace shob::general
 	{
 		return values.contains(locale);
 	}
+
+	Translations TranslationLoader::loadFromFolders(const std::vector<std::filesystem::path>& folders)
+	{
+		for (const auto& candidate : folders)
+		{
+			const auto folder = candidate.lexically_normal();
+			const auto en = folder / "translations.en.xml";
+			const auto nl = folder / "translations.nl.xml";
+			if (std::filesystem::exists(en) && std::filesystem::exists(nl))
+			{
+				Translations translations;
+				translations.loadFile("en", en.string());
+				translations.loadFile("nl", nl.string());
+				return translations;
+			}
+		}
+
+		std::string message = "Cannot find both translation files in any of the searched folders:";
+		for (const auto& folder : folders)
+		{
+			message += " " + folder.lexically_normal().string();
+		}
+		throw ShobException(message);
+	}
+
+	Translations TranslationLoader::loadForDataFolder(const std::filesystem::path& dataFolder,
+		const std::vector<std::filesystem::path>& preferredFolders,
+		const std::vector<std::filesystem::path>& extraFallbackFolders)
+	{
+		auto folders = preferredFolders;
+		folders.push_back(dataFolder / "../translations");
+		folders.push_back(dataFolder / "../../translations");
+		folders.emplace_back("../data/translations");
+		folders.insert(folders.end(), extraFallbackFolders.begin(), extraFallbackFolders.end());
+		folders.emplace_back("data/translations");
+		folders.emplace_back("../../data/translations");
+		folders.emplace_back("../../../data/translations");
+		folders.emplace_back("../../../../data/translations");
+		return loadFromFolders(folders);
+	}
 }

@@ -109,10 +109,16 @@ namespace shob::football
         return retVal;
     }
 
-    html::TableContent FootballCompetition::prepareTable(const teams::ClubTeams& teams, const html::Settings& settings) const
+    html::TableContent FootballCompetition::prepareTable(const teams::ClubTeams& teams, const html::Settings& settings,
+        const general::Translations& translations) const
     {
         auto table = html::TableContent();
         if ( matches.empty()) { return table; }
+
+        const auto tr = [&settings, &translations](const std::string& key)
+        {
+            return translations.translate(settings.langCode(), key);
+        };
 
         bool withRemarks = false;
         for (const auto& row : matches)
@@ -120,30 +126,17 @@ namespace shob::football
             if (!row.remark.empty()) withRemarks = true;
         }
 
-        if (settings.lang == html::Language::Dutch)
+        const auto dateHeader = tr("footballCompetition.header.date");
+        const auto resultHeader = tr("footballCompetition.header.result");
+        if (teams.getClubsOrCountries() == teams::ClubsOrCountries::clubs)
         {
-            if (teams.getClubsOrCountries() == teams::ClubsOrCountries::clubs)
-            {
-                table.header.data = { "dd", "team1 - team2", "uitslag" };
-            }
-            else
-            {
-                table.header.data = { "dd", "land1 - land2", "uitslag" };
-            }
-            if (withRemarks) table.header.data.emplace_back("opm");
+            table.header.data = { dateHeader, tr("footballCompetition.header.teams"), resultHeader };
         }
         else
         {
-            if (teams.getClubsOrCountries() == teams::ClubsOrCountries::clubs)
-            {
-                table.header.data = { "dd", "team (home) - team (away)", "result" };
-            }
-            else
-            {
-                table.header.data = { "dd", "land (home) - land (away)", "result" };
-            }
-            if (withRemarks) table.header.data.emplace_back("remark");
+            table.header.data = { dateHeader, tr("footballCompetition.header.countries"), resultHeader };
         }
+        if (withRemarks) table.header.data.emplace_back(tr("footballCompetition.header.remark"));
         if (onlyKO)
         {
             table.colWidths = { 1, 1, 1 };
@@ -167,7 +160,7 @@ namespace shob::football
             std::string dd = settings.dateFormatShort ? row.dd->toShortString() : row.dd->toString();
             if ( ! row.stadium.empty())
             {
-                dd = html::Funcs::acronym(dd, "te: " + row.stadium);
+                dd = html::Funcs::acronym(dd, tr("footballCompetition.match.stadiumPrefix") + row.stadium);
             }
             auto addCountry = settings.addCountry;
             std::vector<std::string> stars = { "", "" };
@@ -182,8 +175,8 @@ namespace shob::football
                 if (index >= 0) stars[index] = "&nbsp;*";
             }
             auto result = row.result;
-            if (row.star == StarEnum::homeWinsXt || row.star == StarEnum::awayWinsXt) result += "&nbsp;n.v.";
-            if (row.star == StarEnum::homeWinsPenalties || row.star == StarEnum::awayWinsPenalties) result += "&nbsp;n.s.";
+            if (row.star == StarEnum::homeWinsXt || row.star == StarEnum::awayWinsXt) result += tr("footballCompetition.match.extraTimeSuffix");
+            if (row.star == StarEnum::homeWinsPenalties || row.star == StarEnum::awayWinsPenalties) result += tr("footballCompetition.match.penaltiesSuffix");
             const auto match_name = teams.expand(row.team1, addCountry) + stars[0] + " - " + teams.expand(row.team2, addCountry) + stars[1];
             if (row.link_name.empty())
             {

@@ -46,8 +46,13 @@ namespace shob::football
         }
     }
 
-    std::vector<TableContent> RouteToFinal::prepareTable(const teams::ClubTeams& teams, const Settings& settings) const
+    std::vector<TableContent> RouteToFinal::prepareTable(const teams::ClubTeams& teams, const Settings& settings,
+        const general::Translations& translations) const
     {
+        const auto tr = [&settings, &translations](const std::string& key)
+        {
+            return translations.translate(settings.langCode(), key);
+        };
         const std::vector lineNrs16 = { 0, 2, 4, 6, 9, 11, 13, 15 };
         std::vector<int> lineNrs8;
         std::vector<int> lineNrs4;
@@ -85,21 +90,10 @@ namespace shob::football
             {
                 row.data.emplace_back("");
             }
-            if (settings.lang == Language::Dutch)
+            row.data.emplace_back("<b>" + tr("routeToFinal.final") + "</b>");
+            if ( ! bronze.matches.empty())
             {
-                row.data.emplace_back("<b>F I N A L E:</b>");
-                if ( ! bronze.matches.empty())
-                {
-                    row.data[1] = "<i>3e/4e plaats:</i>";
-                }
-            }
-            else
-            {
-                row.data.emplace_back("<b>F I N A L:</b>");
-                if ( ! bronze.matches.empty())
-                {
-                    row.data[1] = "<i>3rd/4th place:</i>";
-                }
+                row.data[1] = "<i>" + tr("routeToFinal.thirdPlace") + "</i>";
             }
             table.body[finalTextRow] = row;
         }
@@ -133,7 +127,7 @@ namespace shob::football
             {
                 auto table2 = TableContent();
                 general::MultipleStrings s;
-                auto remark = "(opm: " + final.matches[0].remark + ")";
+                auto remark = "(" + tr("routeToFinal.remark") + ": " + final.matches[0].remark + ")";
                 s.addContent(remark);
                 table2.body.push_back(s);
                 table2.colWidths = { static_cast<int>(maxCols) };

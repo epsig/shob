@@ -23,8 +23,7 @@ namespace shob::pages
 
     std::string EkWkOneYear::tr(const std::string& key) const
     {
-        const auto locale = settings.lang == html::Language::English ? "en" : "nl";
-        return translations.translate(locale, key);
+        return translations.translate(settings.langCode(), key);
     }
 
     std::vector<PageBlock> EkWkOneYear::getAllPageBlocks(int& dd)
@@ -46,7 +45,7 @@ namespace shob::pages
     {
         PageBlock ret_val;
 
-        auto prepTable = round2.prepareTable(teams, settings);
+        auto prepTable = round2.prepareTable(teams, settings, translations);
         prepTable.title = tr("ekwk.round.intermediate");
         dd = std::max(dd, round2.lastDate().toInt());
 
@@ -65,7 +64,7 @@ namespace shob::pages
         Table.withBorder = false;
         if (!r2f.empty())
         {
-            auto prepTable = r2f.prepareTable(teams, settings);
+            auto prepTable = r2f.prepareTable(teams, settings, translations);
             const std::string title = r2f.has_round("last16") ? tr("ekwk.round.title.last16") : tr("ekwk.round.title.last8");
             prepTable[0].header.addContent(title);
             auto content = Table.buildTable(prepTable);
@@ -85,9 +84,9 @@ namespace shob::pages
         for (const auto& g : groups.data)
         {
             auto group = g.name;
-            auto prepTable = g.standings.prepareTable(teams, settings);
+            auto prepTable = g.standings.prepareTable(teams, settings, translations);
             prepTable.title = std::format("{} {}", tr("ekwk.group"), group.back());
-            const auto prepTable2 = g.matches.prepareTable(teams, settings);
+            const auto prepTable2 = g.matches.prepareTable(teams, settings, translations);
             tables.push_back(prepTable);
             tables.push_back(prepTable2);
             dd = std::max(dd, g.matches.lastDate().toInt());
@@ -211,7 +210,7 @@ namespace shob::pages
         tp.initFromFile(ekwk.shortNameWithYear());
         if (tp.getSizeList() > 0)
         {
-            auto table = tp.prepareTable(teams, players, settings);
+            auto table = tp.prepareTable(teams, players, settings, translations);
             table.title = tr("ekwk.topscorers.title");
             auto Table = html::Table(settings);
             auto out = Table.buildTable(table);

@@ -1,45 +1,13 @@
 #include "FormatEcBuilder.h"
 
 #include <algorithm>
-#include <filesystem>
 
 #include "TopMenu.h"
 #include "../shob.general/Glob.h"
+#include "../shob.general/Translations.h"
 
 namespace shob::pages
 {
-    namespace fs = std::filesystem;
-
-    namespace
-    {
-        general::Translations loadTranslations(const std::string& dataFolder)
-        {
-            auto translations = general::Translations();
-            const auto base = fs::path(dataFolder);
-            const auto candidates = std::vector<fs::path>{
-                base / "../translations",
-                base / "../../translations",
-                fs::path("../data/translations"),
-                fs::path("data/translations")
-            };
-
-            for (const auto& candidate : candidates)
-            {
-                const auto folder = candidate.lexically_normal();
-                const auto en = folder / "translations.en.xml";
-                const auto nl = folder / "translations.nl.xml";
-                if (fs::exists(en) && fs::exists(nl))
-                {
-                    translations.loadFile("en", en.string());
-                    translations.loadFile("nl", nl.string());
-                    break;
-                }
-            }
-
-            return translations;
-        }
-    }
-
     bool FormatEcBuilder::cmpFunc(const std::string& a, const std::string& b)
     {
         const auto num1 = a.substr(10, 4);
@@ -66,7 +34,7 @@ namespace shob::pages
 
         auto leagueNames = football::LeagueNames(dataFolder + "/europacup/league_names.csv");
 
-        auto translations = loadTranslations(dataFolder);
+        auto translations = general::TranslationLoader::loadForDataFolder(dataFolder);
         auto format = FormatEc(dataFolder, remarks, teams, settings, menu, leagueNames, std::move(translations));
         return format;
     }

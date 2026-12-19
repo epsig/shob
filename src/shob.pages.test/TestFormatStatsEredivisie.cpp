@@ -63,6 +63,29 @@ namespace shob::pages::test
         EXPECT_EQ(lines.data.size(), 92);
     }
 
+    void TestFormatStatsEredivisie::test_matches_per_season_translations()
+    {
+        const std::string dataFolder = TestUtils::refFileWithPath(__FILE__, "../../data");
+        auto settings = html::Settings();
+        for (const auto language : { html::Language::Dutch, html::Language::English })
+        {
+            settings.lang = language;
+            const auto formatter = FormatStatsEredivisieBuilder::build(dataFolder, settings);
+            const auto compact = formatter.getStats(false);
+            const auto extra = formatter.getStats(true);
+            if (language == html::Language::Dutch)
+            {
+                EXPECT_GE(compact.findString("<p>seizoen 2019-2020 is over 232 wedstrijden; overige over 306.</p>"), 0);
+                EXPECT_GE(extra.findString("<p>seizoen 2019-2020 is over 232 wedstrijden; seizoenen 1962-1963 t/m 1965-1966 over 240 wedstrijden en de overige seizoenen over 306 wedstrijden.</p>"), 0);
+            }
+            else
+            {
+                EXPECT_GE(compact.findString("<p>season 2019-2020 has 232 matches; other seasons have 306.</p>"), 0);
+                EXPECT_GE(extra.findString("<p>season 2019-2020 has 232 matches; seasons 1962-1963 up to and including 1965-1966 have 240 matches and the other seasons have 306 matches.</p>"), 0);
+            }
+        }
+    }
+
     /// <summary>
     /// check that tied number of goals falls back on season
     /// </summary>

@@ -24,8 +24,7 @@ namespace shob::pages
 
     std::string FormatEc::tr(const std::string& key) const
     {
-        const auto locale = settings.lang == Language::English ? "en" : "nl";
-        return translations.translate(locale, key);
+        return translations.translate(settings.langCode(), key);
     }
 
     bool FormatEc::isValidSeason(const Season& season) const
@@ -58,7 +57,7 @@ namespace shob::pages
     {
         const auto last_season = getLastSeason();
         int dd = 0;
-        getSeason(last_season, dd);        
+        getSeason(last_season, dd);
         return dd;
     }
 
@@ -169,7 +168,7 @@ namespace shob::pages
         dd = std::max(dd, matches.lastDate().toInt());
         auto adjSettings = settings;
         adjSettings.addCountry = AddCountryType::withAcronym;
-        auto prepTable = matches.prepareTable(teams, adjSettings);
+        auto prepTable = matches.prepareTable(teams, adjSettings, translations);
         prepTable.title = tr("ec.supercup.title");
         auto table = Table(settings);
         return table.buildTable(prepTable);
@@ -213,7 +212,7 @@ namespace shob::pages
             auto matches = FilterResults::readFromCsvData(data, filter);
             if (qf == "intertoto") matches = matches.filterNL();
             if (groups.empty()) matches.onlyKO = true;
-            auto prepTable = matches.prepareTable(teams, adjSettings);
+            auto prepTable = matches.prepareTable(teams, adjSettings, translations);
             if (qf == "po")
             {
                 prepTable.title = tr("ec.round.playoffs") + " " + leagueNames.getFullName(part);
@@ -242,7 +241,7 @@ namespace shob::pages
             const auto groupsPhase = FilterResults::readFromCsvData(data, filter);
             auto stand = ResultsToStandings::u2s(groupsPhase, wns_cl.scoring, sortRule);
             stand.wns_cl = wns_cl.getWns(part, group, groupsPhase);
-            auto prepTable = stand.prepareTable(teams, adjSettings);
+            auto prepTable = stand.prepareTable(teams, adjSettings, translations);
             if (group.find('2') == std::string::npos)
             {
                 prepTable.title = std::format("{}, {} {}", leagueNames.getFullName(part), tr("ec.group.group"), group.back());
@@ -252,7 +251,7 @@ namespace shob::pages
                 prepTable.title = std::format("{}, {} {}", tr("ec.round.secondRound"), tr("ec.group.pool"), group.back());
             }
             const auto matchesNL = groupsPhase.filterNL();
-            const auto prepTable2 = matchesNL.prepareTable(teams, settings);
+            const auto prepTable2 = matchesNL.prepareTable(teams, settings, translations);
             tables.push_back(prepTable);
             auto remarks = getRemarks(part, group, extraU2s);
             if ( ! remarks.empty())
@@ -279,7 +278,7 @@ namespace shob::pages
             if (groups.empty()) matches.onlyKO = true;
             if ( ! matches.matches.empty())
             {
-                auto prepTable = matches.prepareTable(teams, adjSettings);
+                auto prepTable = matches.prepareTable(teams, adjSettings, translations);
                 if (qf == "xr")
                 {
                     prepTable.title = tr("ec.round.intermediate") + " " + leagueNames.getFullName(part);
@@ -422,7 +421,7 @@ namespace shob::pages
                 if (hasFinal(part, csvData))
                 {
                     const auto r2f = RouteToFinalFactory::createEC(csvData, part);
-                    auto prepTable = r2f.prepareTable(teams, settings);
+                    auto prepTable = r2f.prepareTable(teams, settings, translations);
                     prepTable[0].header.addContent(leagueNames.getFullName(part) + tr("ec.final.lastEightSuffix"));
                     auto table = Table(settings);
                     table.withBorder = false;

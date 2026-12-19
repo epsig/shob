@@ -12,6 +12,17 @@ namespace shob::football::test
 {
     using namespace readers::test;
 
+    namespace
+    {
+        general::Translations loadTranslations()
+        {
+            general::Translations translations;
+            translations.loadFile("en", TestUtils::refFileWithPath(__FILE__, "../../data/translations/translations.en.xml"));
+            translations.loadFile("nl", TestUtils::refFileWithPath(__FILE__, "../../data/translations/translations.nl.xml"));
+            return translations;
+        }
+    }
+
     const std::string eredivisie_2023_2024 = "../../data/sport/eredivisie/eredivisie_2023_2024.csv";
     const std::string eredivisie_2021_2022 = "../../data/sport/eredivisie/eredivisie_2021_2022.csv";
     const std::string u2s = "../../data/sport/eredivisie/eredivisie_u2s.csv";
@@ -42,7 +53,7 @@ namespace shob::football::test
         auto settings = html::Settings();
         auto reader = teams::ClubTeams();
         reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs);
-        auto table2 = table.prepareTable(reader, settings);
+        auto table2 = table.prepareTable(reader, settings, loadTranslations());
 
         EXPECT_EQ(table2.body.size(), 18);
         EXPECT_EQ(table2.body[16].data[0], "FC Volendam");
@@ -65,7 +76,7 @@ namespace shob::football::test
         auto settings = html::Settings();
         auto reader = teams::ClubTeams();
         reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs);
-        auto table2 = table.prepareTable(reader, settings);
+        auto table2 = table.prepareTable(reader, settings, loadTranslations());
 
         EXPECT_EQ(table2.body.size(), 18);
         EXPECT_EQ(table2.body[16].data[0], "FC Volendam (degr.)");
@@ -175,6 +186,60 @@ namespace shob::football::test
         }
     }
 
+    TEST(ResultsToStandings, LocalizesHeadersBreakdownAndExtras)
+    {
+        const auto translations = loadTranslations();
+        auto clubs = teams::ClubTeams();
+        clubs.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/clubs.csv"), teams::ClubsOrCountries::clubs);
+        auto countries = teams::ClubTeams();
+        countries.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/landcodes.csv"), teams::ClubsOrCountries::countries);
+
+        readers::CsvContent input;
+        input.header.column = { "club_id", "matches", "points", "goals_scored", "goals_against", "wins", "draws", "losses", "remark" };
+        input.body.push_back({ { "ajx", "3", "4", "3", "2", "1", "1", "1", "PDD" } });
+        auto stand = Standings();
+        stand.initFromData(input);
+
+        html::Settings settings;
+        auto table = stand.prepareTable(clubs, settings, translations);
+        EXPECT_EQ((std::vector<std::string>{ "club", "wedstrijden", "punten", "doelsaldo" }), table.header.data);
+        ASSERT_EQ(1, table.body.size());
+        EXPECT_EQ("Ajax (NC;degr.)", table.body[0].data[0]);
+        EXPECT_EQ("<acronym title=\"1 x w, 1 x g en 1 x v => 4 pnt\">4</acronym>", table.body[0].data[2]);
+
+        settings.lang = html::Language::English;
+        table = stand.prepareTable(clubs, settings, translations);
+        EXPECT_EQ((std::vector<std::string>{ "club", "games", "points", "goal difference" }), table.header.data);
+        EXPECT_EQ("Ajax (play-offs;relegated)", table.body[0].data[0]);
+        EXPECT_EQ("<acronym title=\"1 wins, 1 draws and 1 losses => 4 points\">4</acronym>", table.body[0].data[2]);
+        EXPECT_EQ("country", Standings().prepareTable(countries, settings, translations).header.data[0]);
+
+        const std::vector<std::vector<std::string>> extras = {
+            { "PDD", "NC;degr.", "play-offs;relegated" },
+            { "PDP", "NC;prom.", "play-offs;promoted" },
+            { "PD", "NC", "play-offs" },
+            { "RP", "prom.", "promoted" },
+            { "RD", "degr.", "relegated" },
+            { "vEL", "voorr. EL", "Europa League qualifying" },
+            { "vCL", "voorr. CL", "Champions League qualifying" },
+            { "vCF", "voorr. CF", "Conference League qualifying" },
+            { "EC2", "ECII", "Cup Winners' Cup" },
+            { "NP", "prom.", "promoted" },
+            { "ND", "degr.", "relegated" },
+            { "custom note", "custom note", "custom note" }
+        };
+        for (const auto& extra : extras)
+        {
+            input.body[0].column.back() = extra[0];
+            Standings withExtra;
+            withExtra.initFromData(input);
+            settings.lang = html::Language::Dutch;
+            EXPECT_EQ("Ajax (" + extra[1] + ")", withExtra.prepareTable(clubs, settings, translations).body[0].data[0]);
+            settings.lang = html::Language::English;
+            EXPECT_EQ("Ajax (" + extra[2] + ")", withExtra.prepareTable(clubs, settings, translations).body[0].data[0]);
+        }
+    }
+
     TEST(ResultsToStandings, NationsLeagueHeadToHeadBeforeOverallGoals)
     {
         auto competition = FootballCompetition();
@@ -194,7 +259,7 @@ namespace shob::football::test
         teams.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/landcodes.csv"),
             teams::ClubsOrCountries::countries);
         stand.wns_cl = 8;
-        const auto table = stand.prepareTable(teams, html::Settings());
+        const auto table = stand.prepareTable(teams, html::Settings(), loadTranslations());
         EXPECT_EQ(table.body[1].data[0], "Griekenland *");
         EXPECT_EQ(table.body[2].data[0], "Duitsland");
     }

@@ -16,18 +16,17 @@ namespace shob::football
 
     Standings::Standings()
     {
-        // TODO in cvs ; add full descriptions; add English ; remove NP and ND
-        mapExtra.insert({ "PDD", "NC;degr." });
-        mapExtra.insert({ "PDP", "NC;prom." });
-        mapExtra.insert({ "PD", "NC" });
-        mapExtra.insert({ "RP", "prom." });
-        mapExtra.insert({ "RD", "degr." });
-        mapExtra.insert({ "vEL", "voorr. EL" });
-        mapExtra.insert({ "vCL", "voorr. CL" });
-        mapExtra.insert({ "vCF", "voorr. CF" });
-        mapExtra.insert({ "EC2", "ECII" });
-        mapExtra.insert({ "NP", "prom." });
-        mapExtra.insert({ "ND", "degr." });
+        mapExtra.insert({ "PDD", "standings.extra.playoffsRelegated" });
+        mapExtra.insert({ "PDP", "standings.extra.playoffsPromoted" });
+        mapExtra.insert({ "PD", "standings.extra.playoffs" });
+        mapExtra.insert({ "RP", "standings.extra.promoted" });
+        mapExtra.insert({ "RD", "standings.extra.relegated" });
+        mapExtra.insert({ "vEL", "standings.extra.europaQualifying" });
+        mapExtra.insert({ "vCL", "standings.extra.championsQualifying" });
+        mapExtra.insert({ "vCF", "standings.extra.conferenceQualifying" });
+        mapExtra.insert({ "EC2", "standings.extra.cupWinnersCup" });
+        mapExtra.insert({ "NP", "standings.extra.promoted" });
+        mapExtra.insert({ "ND", "standings.extra.relegated" });
     }
 
     void Standings::initFromFile(const std::string& filename)
@@ -396,12 +395,13 @@ namespace shob::football
         return s1 + separator + s2;
     }
 
-    void Standings::expandExtra(std::string& extra) const
+    void Standings::expandExtra(std::string& extra, const html::Settings& settings, const general::Translations& translations) const
     {
-        if (mapExtra.contains(extra)) extra = mapExtra.at(extra);
+        if (mapExtra.contains(extra)) extra = translations.translate(settings.langCode(), mapExtra.at(extra));
     }
 
-    void Standings::updateTeamWithExtras(std::string& team, const std::vector<std::string>& extraData, const int punishment) const
+    void Standings::updateTeamWithExtras(std::string& team, const std::vector<std::string>& extraData, const int punishment,
+        const html::Settings& settings, const general::Translations& translations) const
     {
         bool useBold = false;
         std::string extra1;
@@ -424,7 +424,7 @@ namespace shob::football
             {
                 extra2 = extraData[0];
             }
-            expandExtra(extra2);
+            expandExtra(extra2, settings, translations);
         }
         if (useBold)
         {
@@ -483,21 +483,18 @@ namespace shob::football
         }
     }
 
-    html::TableContent Standings::prepareTable(const teams::ClubTeams& teams, const html::Settings& settings) const
+    html::TableContent Standings::prepareTable(const teams::ClubTeams& teams, const html::Settings& settings,
+        const general::Translations& translations) const
     {
+        const auto tr = [&settings, &translations](const std::string& key)
+        {
+            return translations.translate(settings.langCode(), key);
+        };
         auto table = html::TableContent();
-        if (settings.lang == html::Language::Dutch)
-        {
-            table.header.data = { "club", "wedstrijden", "punten", "doelsaldo" };
-        }
-        else
-        {
-            table.header.data = { "club", "games", "points", "goal difference" };
-        }
-        if (teams.getClubsOrCountries() == teams::ClubsOrCountries::countries)
-        {
-            table.header.data[0] = "land";
-        }
+        const auto teamKey = teams.getClubsOrCountries() == teams::ClubsOrCountries::countries
+            ? "standings.header.country" : "standings.header.club";
+        table.header.data = { tr(teamKey), tr("standings.header.games"), tr("standings.header.points"),
+            tr("standings.header.goalDifference") };
 
         for (size_t i = 0; i < list.size(); i++)
         {
@@ -512,7 +509,7 @@ namespace shob::football
             const auto punishmentPoints = row.punishmentPoints;
             if (punishmentPoints != 0 || !extraData.empty())
             {
-                updateTeamWithExtras(team, extraData, punishmentPoints);
+                updateTeamWithExtras(team, extraData, punishmentPoints, settings, translations);
             }
             updateTeamWithWnsCl(team, i);
 
@@ -520,7 +517,7 @@ namespace shob::football
             if (row.wins >= 0 && row.draws >= 0 && row.losses >= 0)
             {
                 points = html::Funcs::acronym(std::to_string(row.points),
-                    std::format("{:} x w, {:} x g en {:} x v => {:} pnt", row.wins, row.draws, row.losses, row.points));
+                    std::vformat(tr("standings.pointsBreakdown"), std::make_format_args(row.wins, row.draws, row.losses, row.points)));
             }
             else
             {

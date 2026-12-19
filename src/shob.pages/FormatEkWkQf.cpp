@@ -19,8 +19,7 @@ namespace shob::pages
 
     std::string FormatEkWkQf::tr(const std::string& key) const
     {
-        const auto locale = settings.lang == html::Language::English ? "en" : "nl";
-        return translations.translate(locale, key);
+        return translations.translate(settings.langCode(), key);
     }
 
     bool FormatEkWkQf::isValidYear(const int year) const
@@ -189,7 +188,7 @@ namespace shob::pages
     MultipleStrings FormatEkWkQf::print_splitted(const Standings& stand, const FootballCompetition& matches,
         const MultipleStrings& remarks, const std::string& title, const std::string& title2) const
     {
-        auto prepTableStandings = stand.prepareTable(teams, settings);
+        auto prepTableStandings = stand.prepareTable(teams, settings, translations);
         prepTableStandings.title = title;
 
         html::TableContent beslissend;
@@ -202,18 +201,18 @@ namespace shob::pages
                 top3.insert(field);
             }
             const auto filtered = matches.filter(top3);
-            beslissend = filtered.prepareTable(teams, settings);
+            beslissend = filtered.prepareTable(teams, settings, translations);
             beslissend.title = tr("qf.table.decisiveMatches");
         }
 
         auto splitted = matches.split_matches("NL");
 
-        auto prepTableMatchesNL = splitted.first.prepareTable(teams, settings);
+        auto prepTableMatchesNL = splitted.first.prepareTable(teams, settings, translations);
         prepTableMatchesNL.title = tr("qf.table.resultsDutchTeam");
         const auto Table = html::Table(settings);
         auto leftPart = Table.buildTable({ prepTableStandings, beslissend, prepTableMatchesNL });
 
-        auto prepTableMatchesWithoutNL = splitted.second.prepareTable(teams, settings);
+        auto prepTableMatchesWithoutNL = splitted.second.prepareTable(teams, settings, translations);
         prepTableMatchesWithoutNL.title = title2;
         auto rightPart = Table.buildTable(prepTableMatchesWithoutNL);
 
@@ -277,7 +276,7 @@ namespace shob::pages
             retVal.addContent("<p id=\"vstandings\"> </p>");
             auto standing = Standings();
             standing.initFromData(standings_data);
-            auto prepTableStandings = standing.prepareTable(teams, settings);
+            auto prepTableStandings = standing.prepareTable(teams, settings, translations);
             prepTableStandings.title = tr("qf.block.virtualStandings");
             auto table = html::Table(settings);
             auto lines = table.buildTable(prepTableStandings);
@@ -308,7 +307,7 @@ namespace shob::pages
 
             dd = std::max(dd, matches.lastDate().toInt());
 
-            auto prepTableMatchesNL = matches.prepareTable(teams, settings);
+            auto prepTableMatchesNL = matches.prepareTable(teams, settings, translations);
             prepTableMatchesNL.title = tr("qf.block.toPlayoffs");
             const auto Table = html::Table(settings);
             auto playoffs = Table.buildTable(prepTableMatchesNL);
@@ -327,7 +326,7 @@ namespace shob::pages
         if (fs::exists(csvInput))
         {
             const auto finals = RouteToFinalFactory::create(csvInput);
-            auto prepTable = finals.prepareTable(teams, settings);
+            auto prepTable = finals.prepareTable(teams, settings, translations);
             prepTable[0].header.addContent(tr("qf.block.nationsLeagueFinals"));
             auto Table = html::Table(settings);
             Table.withBorder = false;
@@ -380,7 +379,7 @@ namespace shob::pages
         const auto date2 = ItDate(dd2kzb);
         const auto filtered = allFriendlies.filterDate(date1, date2);
 
-        auto prepTableMatchesNL = filtered.prepareTable(teams, settings);
+        auto prepTableMatchesNL = filtered.prepareTable(teams, settings, translations);
         if (!prepTableMatchesNL.empty())
         {
             dd = std::max(dd, filtered.lastDate().toInt());
@@ -421,7 +420,7 @@ namespace shob::pages
                     }
                     auto standing = Standings();
                     standing.initFromData(csvStand);
-                    auto prepTableStandings = standing.prepareTable(teams, settings);
+                    auto prepTableStandings = standing.prepareTable(teams, settings, translations);
                     prepTableStandings.title = std::format("{} {}", tr("qf.table.group"), part[1]);
                     if (i % 2 == 0)
                     {
