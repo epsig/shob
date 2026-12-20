@@ -21,7 +21,7 @@ namespace shob::pages
         remarks.init(dataFolder + "/europacup/europacup_remarks.csv");
 
         auto national_teams = teams::NationalTeams();
-        national_teams.InitFromFile(dataFolder + "/landcodes.csv");
+        national_teams.InitFromFile(dataFolder + "/landcodes.csv", settings.lang);
 
         auto teams = teams::ClubTeams();
         auto file2 = dataFolder + "/clubs.csv";

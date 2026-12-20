@@ -3,12 +3,12 @@
 
 namespace shob::teams
 {
-    void NationalTeams::InitFromFile(const std::string& filename)
+    void NationalTeams::InitFromFile(const std::string& filename, const html::Language& lang)
     {
         using namespace shob::readers;
 
         auto data = CsvReader::readCsvFile(filename);
-        Init(data);
+        Init(data, lang);
     }
 
     std::string NationalTeams::expand(const std::string& landcode) const
@@ -16,11 +16,12 @@ namespace shob::teams
         return countries.at(landcode);
     }
 
-    void NationalTeams::Init(const readers::CsvContent& data)
+    void NationalTeams::Init(const readers::CsvContent& data, const html::Language& lang)
     {
+        const int row_number = (lang == html::Language::Dutch ? 2 : 3);
         for (const auto& row : data.body)
         {
-            countries.insert({ row.column[0], row.column[2] });
+            countries.insert({ row.column[0], row.column[row_number] });
         }
     }
 

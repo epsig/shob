@@ -40,7 +40,7 @@ namespace shob::pages
         const auto heren = CsvReader::readCsvFile(folder + "schaatsersH.csv");
 
         auto national_teams = teams::NationalTeams();
-        national_teams.InitFromFile(folder + "../landcodes.csv");
+        national_teams.InitFromFile(folder + "../landcodes.csv", settings.lang);
 
         auto menu = prepareTopMenu(folder);
         auto translations = general::TranslationLoader::loadForDataFolder(folder);
