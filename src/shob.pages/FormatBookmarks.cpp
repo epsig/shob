@@ -17,6 +17,7 @@ namespace shob::pages
     FormatBookmarks::FormatBookmarks(const std::string& folder, const int dd, const html::Settings& settings)
         : bookmarks(folder), dd(dd), folder(folder), settings(settings), translations(TranslationLoader::loadForDataFolder(folder))
     {
+        output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages_new/");
     }
 
     std::string FormatBookmarks::tr(const std::string& key) const
@@ -30,11 +31,11 @@ namespace shob::pages
 
         if (is_tmp)
         {
-            UpdateIfDifferent::update("../pages/tmp_bookmarks_" + page + ".html", pageContent);
+            UpdateIfDifferent::update(output_folder + "tmp_bookmarks_" + page + ".html", pageContent);
         }
         else
         {
-            UpdateIfDifferent::update("../pages/bookmarks_" + page + ".html", pageContent);
+            UpdateIfDifferent::update(output_folder + "bookmarks_" + page + ".html", pageContent);
         }
     }
 
@@ -151,7 +152,7 @@ namespace shob::pages
     void FormatBookmarks::rebuildOwnSportLinks() const
     {
         auto pageContent = getOwnSportLinks();
-        UpdateIfDifferent::update("../pages/sport.html", pageContent);
+        UpdateIfDifferent::update(output_folder + "sport.html", pageContent);
     }
 
     MultipleStrings FormatBookmarks::getOwnSportLinks() const
@@ -190,7 +191,7 @@ namespace shob::pages
     void FormatBookmarks::rebuildOverzicht() const
     {
         auto pageContent = getOverzicht();
-        UpdateIfDifferent::update("../pages/overzicht.html", pageContent);
+        UpdateIfDifferent::update(output_folder + "overzicht.html", pageContent);
     }
 
     MultipleStrings FormatBookmarks::getOverzicht() const

@@ -23,7 +23,8 @@ namespace shob::pages
     void FormatHomePage::rebuildHomePage(const int dd) const
     {
         const auto page = getHomePage(dd);
-        html::UpdateIfDifferent::update("../pages/index.html", page);
+        const std::string output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages_new/");
+        html::UpdateIfDifferent::update(output_folder + "index.html", page);
     }
 
     MultipleStrings FormatHomePage::getHomePage(const int dd) const

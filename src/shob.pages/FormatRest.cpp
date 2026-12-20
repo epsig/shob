@@ -24,6 +24,7 @@ namespace shob::pages
               { std::filesystem::path(data_folder) / "translations" }, {
               "../../data/translations", "../../../data/translations", "../../../../data/translations" }))
     {
+        output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages_new/");
     }
 
     std::string FormatRest::tr(const std::string& key) const
@@ -34,7 +35,7 @@ namespace shob::pages
     void FormatRest::rebuildAsciiCodes() const
     {
         const auto page = getAsciiCodes();
-        html::UpdateIfDifferent::update("../pages/tmp_ascii_codes.html", page);
+        html::UpdateIfDifferent::update(output_folder + "tmp_ascii_codes.html", page);
     }
 
     general::MultipleStrings FormatRest::getAsciiCodes() const
@@ -65,7 +66,7 @@ namespace shob::pages
     void FormatRest::rebuildLetters() const
     {
         const auto page = getLetters();
-        html::UpdateIfDifferent::update("../pages/anybrowser.html", page);
+        html::UpdateIfDifferent::update(output_folder + "anybrowser.html", page);
     }
 
     general::MultipleStrings FormatRest::getLetters() const
@@ -125,7 +126,7 @@ namespace shob::pages
         } [type] ;
 
         const auto page = getTechDoc(type_str, type, dd);
-        html::UpdateIfDifferent::update("../pages/" + type_str, page);
+        html::UpdateIfDifferent::update(output_folder + type_str, page);
     }
 
     general::MultipleStrings FormatRest::getTechDoc(const std::string& type_str, const TechDocType type, const int dd) const
@@ -150,7 +151,7 @@ namespace shob::pages
     void FormatRest::rebuildEpsig(const int dd) const
     {
         const auto page = getEpsig(dd);
-        html::UpdateIfDifferent::update("../pages/epsig.html", page);
+        html::UpdateIfDifferent::update(output_folder + "epsig.html", page);
     }
 
     general::MultipleStrings FormatRest::getEpsig(const int dd) const
@@ -173,7 +174,7 @@ namespace shob::pages
     void FormatRest::rebuildStats(const int dd) const
     {
         const auto page = getStats(dd);
-        html::UpdateIfDifferent::update("../pages/stats.html", page);
+        html::UpdateIfDifferent::update(output_folder + "stats.html", page);
     }
 
     general::MultipleStrings FormatRest::getStats(const int dd) const

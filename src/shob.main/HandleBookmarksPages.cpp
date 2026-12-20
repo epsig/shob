@@ -6,13 +6,13 @@ namespace shob::main
 {
     using namespace shob::pages;
 
-    void HandleBookmarksPages::buildAllBookmarks(std::string& part, int dd)
+    void HandleBookmarksPages::buildAllBookmarks(std::string& part, int dd, const html::Settings& settings)
     {
         part = "bookmarks";
-        auto fmt_home_page = FormatHomePage("bookmarks/");
+        auto fmt_home_page = FormatHomePage("bookmarks/", settings);
         fmt_home_page.rebuildHomePage(dd);
 
-        const auto fmt_bookmarks = FormatBookmarks("bookmarks/", dd);
+        const auto fmt_bookmarks = FormatBookmarks("bookmarks/", dd, settings);
         fmt_bookmarks.rebuildBookmarks("media");
         fmt_bookmarks.rebuildBookmarks("treinen");
         fmt_bookmarks.rebuildBookmarks("computers");

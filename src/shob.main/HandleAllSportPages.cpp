@@ -17,10 +17,9 @@ namespace shob::main
     using namespace shob::general;
     using namespace shob::pages;
 
-    void HandleAllSportPages::buildAllSport(const int first_year, const int last_year, int& dd, std::string& part)
+    void HandleAllSportPages::buildAllSport(const int first_year, const int last_year, int& dd, std::string& part, shob::html::Settings& settings)
     {
         part = "running builders";
-        auto settings = shob::html::Settings();
         settings.dateFormatShort = false;
         auto fmt_nl = FormatNlBuilder::build("sport", settings);
         auto fmt_ec = FormatEcBuilder::build("sport", settings);
@@ -31,11 +30,12 @@ namespace shob::main
         auto fmt_semesters_and_year = FormatSemestersAndYearStandingsBuilder().build("sport/eredivisie/", settings);
         auto fmt_home_away = FormatHomeAndAwayStandingsBuilder::build("sport/eredivisie/", settings);
 
+        const auto output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages_new/");
         auto fmt_stats_eredivisie = FormatStatsEredivisieBuilder::build("", settings);
         for (const auto& extra : { true, false })
         {
             fmt_stats_eredivisie.getPagesToFile(extra,
-                FormatStatsEredivisie::getOutputFilename("../pages/", extra));
+                FormatStatsEredivisie::getOutputFilename(output_folder, extra));
         }
 
         for (int year = first_year; year <= last_year; year++)
@@ -44,43 +44,43 @@ namespace shob::main
             const auto season = Season(year);
             if (fmt_nl.isValidSeason(season))
             {
-                fmt_nl.getPagesToFile(season, fmt_nl.getOutputFilename("../pages", season));
+                fmt_nl.getPagesToFile(season, fmt_nl.getOutputFilename(output_folder, season));
             }
             if (fmt_ec.isValidSeason(season))
             {
-                fmt_ec.getPagesToFile(season, fmt_ec.getOutputFilename("../pages", season));
+                fmt_ec.getPagesToFile(season, fmt_ec.getOutputFilename(output_folder, season));
             }
             if (fmt_semesters_and_year.isValidYear(year))
             {
-                fmt_semesters_and_year.getPagesToFile(year, fmt_semesters_and_year.getOutputFilename("../pages", year));
+                fmt_semesters_and_year.getPagesToFile(year, fmt_semesters_and_year.getOutputFilename(output_folder, year));
             }
             if (fmt_home_away.isValidSeason(season))
             {
-                fmt_home_away.getPagesToFile(season, fmt_home_away.getOutputFilename("../pages", season));
+                fmt_home_away.getPagesToFile(season, fmt_home_away.getOutputFilename(output_folder, season));
             }
             if (fmt_ekwk.isValidYear(year))
             {
-                fmt_ekwk.getPagesToFile(year, fmt_ekwk.getOutputFilename("../pages", year));
+                fmt_ekwk.getPagesToFile(year, fmt_ekwk.getOutputFilename(output_folder, year));
             }
             if (fmt_ekwkD.isValidYear(year))
             {
-                fmt_ekwkD.getPagesToFile(year, fmt_ekwkD.getOutputFilename("../pages", year));
+                fmt_ekwkD.getPagesToFile(year, fmt_ekwkD.getOutputFilename(output_folder, year));
             }
             if (fmt_ekwk_qf.isValidYear(year))
             {
-                fmt_ekwk_qf.getPagesToFile(year, fmt_ekwk_qf.getOutputFilename("../pages", year));
+                fmt_ekwk_qf.getPagesToFile(year, fmt_ekwk_qf.getOutputFilename(output_folder, year));
             }
             if (fmt_os.isValidYear(year))
             {
-                fmt_os.getPagesToFile(year, fmt_os.getOutputFilename("../pages", year));
+                fmt_os.getPagesToFile(year, fmt_os.getOutputFilename(output_folder, year));
             }
         }
 
         part = "last year/season unofficial standings";
         auto last_season = fmt_home_away.getLastSeason();
-        fmt_home_away.getPagesToFile(last_season, fmt_home_away.getOutputFilename("../pages"));
+        fmt_home_away.getPagesToFile(last_season, fmt_home_away.getOutputFilename(output_folder));
         auto file_based_last_year = fmt_semesters_and_year.getLastYear();
-        fmt_semesters_and_year.getPagesToFile(file_based_last_year, fmt_semesters_and_year.getOutputFilename("../pages"));
+        fmt_semesters_and_year.getPagesToFile(file_based_last_year, fmt_semesters_and_year.getOutputFilename(output_folder));
 
         dd = fmt_nl.get_dd();
         dd = std::max(dd, fmt_ec.get_dd());

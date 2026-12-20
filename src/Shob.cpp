@@ -28,18 +28,23 @@ int main(int argc, char* argv[])
         CommandLine::readCommandLine(argc, argv, first_year, last_year, skip_kj);
         const auto stats_folder = ReadEnvironment::readStatsFolder();
 
-        int dd = 0;
-        HandleAllSportPages::buildAllSport(first_year, last_year, dd, part);
-
-        HandleBookmarksPages::buildAllBookmarks(part, dd);
-
         Settings settings;
-        HandleKlaverjasPages::buildAllKJ(part, skip_kj, settings);
+        for (const auto language : { Language::Dutch, Language::English })
+        {
+            settings.lang = language;
+            int dd = 0;
+            HandleAllSportPages::buildAllSport(first_year, last_year, dd, part, settings);
 
-        HandleRemainingPages::buildAllRemaining(part, dd, stats_folder, settings);
+            HandleBookmarksPages::buildAllBookmarks(part, dd, settings);
+
+            HandleKlaverjasPages::buildAllKJ(part, skip_kj, settings);
+
+            HandleRemainingPages::buildAllRemaining(part, dd, stats_folder, settings);
+        }
 
         part = "copy style sheets";
         UpdateIfDifferent::update("../code/test/epsig.css", "../pages/epsig.css");
+        UpdateIfDifferent::update("../code/test/epsig.css", "../pages_new/epsig.css");
     }
     catch (const std::exception& e)
     {

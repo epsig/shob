@@ -41,6 +41,7 @@ namespace shob::pages
 
         std::string data_folder;
         html::Settings settings;
+        std::string output_folder;
         general::Translations translations;
     };
 }
