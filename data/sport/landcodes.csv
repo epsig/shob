@@ -1,101 +1,101 @@
 code2,code3,dutch_name,international_name
-AD,AND,Andorra,
-AF,AFG,Afghanistan,
-AG,ATG,Antigua,
-AI,AIA,Anguilla,
-AL,ALB,Albani&euml;,
-AM,ARM,Armeni&euml;,
+AD,AND,Andorra,Andorra
+AF,AFG,Afghanistan,Afghanistan
+AG,ATG,Antigua,Antigua and Barbuda
+AI,AIA,Anguilla,Anguilla
+AL,ALB,Albani&euml;,Albania
+AM,ARM,Armeni&euml;,Armenia
 AN,ANT,Nederlandse Antillen,Netherlands Antilles
-AO,AGO,Angola,
-AQ,aqq,Antartica,
-AR,ARG,Argentini&euml;,
-AS,ASM,Amerikaans Samoa,
+AO,AGO,Angola,Angola
+AQ,aqq,Antartica,Antarctica
+AR,ARG,Argentini&euml;,Argentina
+AS,ASM,Amerikaans Samoa,American Samoa
 AT,AUT,Oostenrijk,Austria
-AU,AUS,Australi&euml;,
-AW,ABW,Aruba,
-AZ,AZE,Azerbeidzjan,
+AU,AUS,Australi&euml;,Australia
+AW,ABW,Aruba,Aruba
+AZ,AZE,Azerbeidzjan,Azerbaijan
 BA,BIH,Bosni&euml;-Herzegovina,Bosnia and Herzegovina
-BB,BRB,Barbados,
-BD,BGD,Bangladesh,
+BB,BRB,Barbados,Barbados
+BD,BGD,Bangladesh,Bangladesh
 BE,BEL,Belgi&euml;,Belgium
-BF,BFA,Burkino Faso,
+BF,BFA,Burkino Faso,Burkina Faso
 BG,BGR,Bulgarije,Bulgaria;
-BH,BHR,Bahrein,
-BI,BDI,Burundi,
-BJ,BEN,Benin,
-BM,BMU,Bermuda,
+BH,BHR,Bahrein,Bahrain
+BI,BDI,Burundi,Burundi
+BJ,BEN,Benin,Benin
+BM,BMU,Bermuda,Bermuda
 BN,BRN,Brunei,Brunei Darussalam
-BO,BOL,Bolivia,
+BO,BOL,Bolivia,Bolivia
 BR,BRA,Brazili&euml;,Brazil
-BS,BHS,Bahama's,
-BT,BTN,Bhutan,
-BV,qqt,Bouvet eiland,
-BW,BWA,Botswana,
-BY,BLR,Belarus,
-BZ,BLZ,Belize,
-CA,CAN,Canada,
-CC,xxx,Cocos eilanden,
+BS,BHS,Bahama's,The Bahamas
+BT,BTN,Bhutan,Bhutan
+BV,qqt,Bouvet eiland,Bouvet Island
+BW,BWA,Botswana,Botswana
+BY,BLR,Belarus,Belarus
+BZ,BLZ,Belize,Belize
+CA,CAN,Canada,Canada
+CC,xxx,Cocos eilanden,Cocos (Keeling) Islands
 CD,COD,Congo,Democratic Republic of the Congo
 CF,CAF,Centraal-Afrika,Central African Republic
-CG,COG,Congo-Brazzaville,
+CG,COG,Congo-Brazzaville,Congo
 CH,CHE,Zwitserland,Switzerland
 CI,CIV,Ivoorkust,C&ocirc;te d'Ivoire
 CK,COK,Cook-eilanden,Cook Islands
 CL,CHL,Chili,Chile
 CM,CMR,Kameroen,Cameroon
-CN,CHN,China,
-CO,COL,Colombia,
-CR,CRI,Costa Rica,
+CN,CHN,China,China
+CO,COL,Colombia,Colombia
+CR,CRI,Costa Rica,Costa Rica
 CS,SCG,Servi&euml; en Montenegro,Serbia and Montenegro
-CU,CUB,Cuba,
+CU,CUB,Cuba,Cuba
 CV,CPV,Kaapverdi&euml;,Cape Verde
-CW,CUW,Cura&ccedil;ao,
-CX,xxx,Christmas eiland,
-CY,CYP,Cyprus,
+CW,CUW,Cura&ccedil;ao,Curaçao
+CX,xxx,Christmas eiland,Christmas Island
+CY,CYP,Cyprus,Cyprus
 CZ,CZE,Tsjechi&euml;,Czech Republic
 DE,DEU,Duitsland,Germany
-DJ,DJI,Djibouti,
+DJ,DJI,Djibouti,Djibouti
 DK,DNK,Denemarken,Denmark
-DM,DMA,Dominica,
+DM,DMA,Dominica,Dominica
 DO,DOM,Dominicaanse Republiek,Dominican Republic
-DZ,DZA,Algerije,
-EC,ECU,Ecuador,
+DZ,DZA,Algerije,Algeria
+EC,ECU,Ecuador,Ecuador
 EE,EST,Estland,Estonia
 EG,EGY,Egypte,Egypt
 EH,ESH,Sahara (Westelijke),Western Sahara
-ER,ERI,Eritrea,
+ER,ERI,Eritrea,Eritrea
 ES,ESP,Spanje,Spain
 ET,ETH,Ethiopi&euml;,Ethiopia
-FI,FIN,Finland,
-FJ,FJI,Fiji,
+FI,FIN,Finland,Finland
+FJ,FJI,Fiji,Fiji
 FK,FLK,Falkland eilanden,Falkland Islands (Malvinas)
 FM,FSM,Micronesi&euml;,Micronesia (Federated States of)
 FO,FRO,Faer&oslash;er eilanden,Faeroe Islands
 FR,FRA,Frankrijk,France
 G1,ENG,Engeland,England
 G2,SCT,Schotland,Scotland
-G3,WLS,Wales,
+G3,WLS,Wales,Wales
 G4,ULS,Noord-Ierland,North Ireland
-GA,GAB,Gabon,
+GA,GAB,Gabon,Gabon
 GB,GBR,Verenigd Koninkrijk,United Kingdom of Great Britain and Northern Ireland
-GD,GRD,Grenada,
+GD,GRD,Grenada,Grenada
 GE,GEO,Georgi&euml;,Georgia
 GF,GUF,Frans Guyana,French Guiana
-GG,qqy,Guernsey,
-GH,GHA,Ghana,
-GI,GIB,Gibraltar,
+GG,qqy,Guernsey,Guernsey
+GH,GHA,Ghana,Ghana
+GI,GIB,Gibraltar,Gibraltar
 GL,GRL,Groenland,Greenland
-GM,GMB,Gambia,
+GM,GMB,Gambia,Gambia
 GN,GIN,Guinee,Guinea
-GP,GLP,Guadeloupe,
+GP,GLP,Guadeloupe,Guadeloupe
 GQ,GNQ,Equatoriaal Guinee,Equatorial Guinea
 GR,GRC,Griekenland,Greece
-GT,GTM,Guatemala,
-GU,GUM,Guam,
+GT,GTM,Guatemala,Guatemala
+GU,GUM,Guam,Guam
 GW,GNB,Guinee-Bissau,Guinea-Bissau
-GY,GUY,Guyana,
-HK,HKG,Hong Kong,
-HN,HND,Honduras,
+GY,GUY,Guyana,Guyana
+HK,HKG,Hong Kong,Hong Kong
+HN,HND,Honduras,Honduras
 HR,HRV,Kroati&euml;,Croatia
 HT,HTI,Ha&iuml;ti,Haiti
 HU,HUN,Hongarije,Hungary
@@ -103,148 +103,148 @@ ID,IDN,Indonesi&euml;,Indonesia
 IE,IRL,Ierland,Ireland
 IL,ISR,Isra&euml;l,Israel
 IM,xxx,Man,Isle of Man
-IN,IND,India,
-IO,xxz,Brits gebied in de Indische Oceaan,
-IQ,IRQ,Irak,
-IR,IRN,Iran,
+IN,IND,India,India
+IO,xxz,Brits gebied in de Indische Oceaan,British Indian Ocean Territory
+IQ,IRQ,Irak,Iraq
+IR,IRN,Iran,Iran
 IS,ISL,IJsland,Iceland
 IT,ITA,Itali&euml;,Italy
-JE,xxq,Jersey,
-JM,JAM,Jamaica,
+JE,xxq,Jersey,Jersey
+JM,JAM,Jamaica,Jamaica
 JO,JOR,Jordani&euml;,Jordan
-JP,JPN,Japan,
+JP,JPN,Japan,Japan
 KE,KEN,Kenia,Kenya
 KG,KGZ,Kirgizi&euml;,Kyrgyzstan
 KH,KHM,Cambodja,Cambodia
-KI,KIR,Kiribati,
+KI,KIR,Kiribati,Kiribati
 KM,COM,Comoren,Comoros
-KN,KNA,St. Kitts &amp; Nevis,
+KN,KNA,St. Kitts &amp; Nevis,Saint Kitts and Nevis
 KP,PRK,Noord-Korea,Democratic People's Republic of Korea
 KR,KOR,Zuid-Korea,Republic of Korea
 KW,KWT,Koeweit,Kuwait
 KY,CYM,Cayman-eilanden,Cayman Islands
 KZ,KAZ,Kazachstan,Kazakhstan
-LA,LAO,Laos,
+LA,LAO,Laos,Laos
 LB,LBN,Libanon,Lebanon
-LC,LCA,St. Lucia,
-LI,LIE,Liechtenstein,
-LK,LKA,Sri Lanka,
-LR,LBR,Liberia,
-LS,LSO,Lesotho,
+LC,LCA,St. Lucia,Saint Lucia
+LI,LIE,Liechtenstein,Liechtenstein
+LK,LKA,Sri Lanka,Sri Lanka
+LR,LBR,Liberia,Liberia
+LS,LSO,Lesotho,Lesotho
 LT,LTU,Litouwen,Lithuania
 LU,LUX,Luxemburg,Luxembourg
 LV,LVA,Letland,Latvia
 LY,LBY,Libi&euml;,Libyan Arab Jamahiriya
 MA,MAR,Marokko,Morocco
-MC,MCO,Monaco,
+MC,MCO,Monaco,Monaco
 MD,MDA,Moldavi&euml;,Republic of Moldova
-ME,mon,Montenegro,
+ME,mon,Montenegro,Montenegro
 MG,MDG,Madagaskar,Madagascar
 MH,MHL,Marshall-eilanden,Marshall Islands
 MK,MKD,Noord Macedoni&euml;,North Macedonia
-ML,MLI,Mali,
-MM,MMR,Myanmar,
+ML,MLI,Mali,Mali
+MM,MMR,Myanmar,Myanmar
 MN,MNG,Mongoli&euml;,Mongolia
-MO,MAC,Macau,
+MO,MAC,Macau,Macau
 MP,MNP,Mariannen eilanden,Northern Mariana Islands
-MP,qqq,Saipan,
-MQ,MTQ,Martinique,
+MP,qqq,Saipan,Northern Mariana Islands
+MQ,MTQ,Martinique,Martinique
 MR,MRT,Mauritani&euml;,Mauritania
-MS,MSR,Montserrat,
-MT,MLT,Malta,
-MU,MUS,Mauritius,
+MS,MSR,Montserrat,Montserrat
+MT,MLT,Malta,Malta
+MU,MUS,Mauritius,Mauritius
 MV,MDV,Maldiven,Maldives
-MW,MWI,Malawi,
-MX,MEX,Mexico,
+MW,MWI,Malawi,Malawi
+MX,MEX,Mexico,Mexico
 MY,MYS,Maleisi&euml;,Malaysia
-MZ,MOZ,Mozambique,
+MZ,MOZ,Mozambique,Mozambique
 NA,NAM,Namibi&euml;,Namibia
 NC,NCL,Nieuw-Caledoni&euml;,New Caledonia
-NE,NER,Niger,
+NE,NER,Niger,Niger
 NF,NFK,Norfolk eiland,Norfolk Island
-NG,NGA,Nigeria,
-NI,NIC,Nicaragua,
+NG,NGA,Nigeria,Nigeria
+NI,NIC,Nicaragua,Nicaragua
 NL,NLD,Nederland,Netherlands
 NO,NOR,Noorwegen,Norway
-NP,NPL,Nepal,
-NR,NRU,Nauru,
+NP,NPL,Nepal,Nepal
+NR,NRU,Nauru,Nauru
 NU,NIU,Niu&eacute;,Niue
 NZ,NZL,Nieuw-Zeeland,New Zealand
-OM,OMN,Oman,
-PA,PAN,Panama,
-PE,PER,Peru,
+OM,OMN,Oman,Oman
+PA,PAN,Panama,Panama
+PE,PER,Peru,Peru
 PF,PYF,Frans Polynesi&euml;,French Polynesia
 PG,PNG,Papua Nieuw-Guinea,Papua New Guinea
 PH,PHL,Filipijnen,Philippines
-PK,PAK,Pakistan,
+PK,PAK,Pakistan,Pakistan
 PL,POL,Polen,Poland
-PM,SPM,Saint-Pierre-et-Miquelon,
-PN,PCN,Pitcairn,
-PR,PRI,Puerto Rico,
-PS,PSE,Palestina,
-PT,PRT,Portugal,
-PW,PLW,Palau,
-PY,PRY,Paraguay,
-PZ,PAN,Panama,
-QA,QAT,Qatar,
+PM,SPM,Saint-Pierre-et-Miquelon,Saint Pierre and Miquelon
+PN,PCN,Pitcairn,Pitcairn Islands
+PR,PRI,Puerto Rico,Puerto Rico
+PS,PSE,Palestina,Palestine
+PT,PRT,Portugal,Portugal
+PW,PLW,Palau,Palau
+PY,PRY,Paraguay,Paraguay
+PZ,PAN,Panama,Panama
+QA,QAT,Qatar,Qatar
 RE,REU,R&iacute;union,R&eacute;union
 RO,ROU,Roemeni&euml;,Romania
-RS,rsb,Servi&euml;,
+RS,rsb,Servi&euml;,Serbia
 RU,RUS,Rusland,Russian Federation
-RW,RWA,Rwanda,
+RW,RWA,Rwanda,Rwanda
 SA,SAU,Saudi-Arabi&euml;,Saudi-Arabia
 SB,SLB,Salomoneilanden,Solomon Islands
 SC,SYC,Seychellen,Seychelles
 SD,SDN,Soedan,Sudan
 SE,SWE,Zweden,Sweden
-SG,SGP,Singapore,
+SG,SGP,Singapore,Singapore
 SH,SHN,Sint-Helena,Saint Helena
 SI,SVN,Sloveni&euml;,Slovenia
 SJ,SJM,Svalbard &amp; Jan Mayen eilanden,Svalbard and Jan Mayen Islands
 SK,SVK,Slowakije,Slovakia
-SL,SLE,Sierra Leone,
-SM,SMR,San Marino,
-SN,SEN,Senegal,
-SO,SOM,Somalia,
-SR,SUR,Suriname,
+SL,SLE,Sierra Leone,Sierra Leone
+SM,SMR,San Marino,San Marino
+SN,SEN,Senegal,Senegal
+SO,SOM,Somalia,Somalia
+SR,SUR,Suriname,Suriname
 ST,STP,Sao Tom&eacute;-en-Principe,Sao Tome and Principe
-SV,SLV,El Salvador,
+SV,SLV,El Salvador,El Salvador
 SY,SYR,Syri&euml;,Syrian Arab Republic
-SZ,SWZ,Swaziland,
+SZ,SWZ,Swaziland,Eswatini
 TC,TCA,Turks &amp; Caicos-eil.,Turks and Caicos Islands
 TD,TCD,Tsjaad,Chad
-TG,TGO,Togo,
-TH,THA,Thailand,
+TG,TGO,Togo,Togo
+TH,THA,Thailand,Thailand
 TJ,TJK,Tadjzjikistan,Tajikistan
-TK,TKL,Tokelau,
-TM,TKM,Turkmenistan,
+TK,TKL,Tokelau,Tokelau
+TM,TKM,Turkmenistan,Turkmenistan
 TN,TUN,Tunesi&euml;,Tunisia
-TO,TON,Tonga,
+TO,TON,Tonga,Tonga
 TR,TUR,Turkije,Turkey
-TT,TTO,Trinidad &amp; Tobago,
-TV,TUV,Tuvalu,
-TW,TWN,Taiwan,
-TZ,TZA,Tanzania,
+TT,TTO,Trinidad &amp; Tobago,Trinidad and Tobago
+TV,TUV,Tuvalu,Tuvalu
+TW,TWN,Taiwan,Taiwan
+TZ,TZA,Tanzania,Tanzania
 UA,UKR,Oekra&iuml;ne,Ukraine
-UG,UGA,Uganda,
-UM,zzz,Verenigde Staten van Amerika,
+UG,UGA,Uganda,Uganda
+UM,zzz,Verenigde Staten van Amerika,United States Minor Outlying Islands
 US,USA,Verenigde Staten,United States of America
-UY,URY,Uruguay,
+UY,URY,Uruguay,Uruguay
 UZ,UZB,Oezbekistan,Uzbekistan
 VA,VAT,Vaticaanstad,Vatican City
 VC,VCT,Sint-Vincent en de Grenadines,Saint Vincent and the Grenadines
-VE,VEN,Venezuela,
+VE,VEN,Venezuela,Venezuela
 VG,VGB,Britse Maagden-eilanden,British Virgin Islands
 VI,VIR,Amerikaanse Maagdeneilanden,United States Virgin Islands
 VN,VNM,Vietnam,Viet Nam
-VU,VUT,Vanuatu,
+VU,VUT,Vanuatu,Vanuatu
 WF,WLF,Wallis &amp; Futuna-eilanden,Wallis and Futuna Islands
-WS,WSM,Samoa,
-XK,XXK,Kosovo,
+WS,WSM,Samoa,Samoa
+XK,XXK,Kosovo,Kosovo
 YE,YEM,Jemen,Yemen
-YT,MYT,Mayotte,
-YU,YUG,Joegoslavi&euml;,
+YT,MYT,Mayotte,Mayotte
+YU,YUG,Joegoslavi&euml;,Yugoslavia
 ZA,ZAF,Zuid-Afrika,South Africa
-ZM,ZMB,Zambia,
-ZR,yyy,Congo-Kinshasa,
-ZW,ZWE,Zimbabwe,
+ZM,ZMB,Zambia,Zambia
+ZR,yyy,Congo-Kinshasa,Democratic Republic of the Congo
+ZW,ZWE,Zimbabwe,Zimbabwe
