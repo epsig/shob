@@ -25,7 +25,7 @@ namespace shob::pages
 
         auto teams = teams::ClubTeams();
         auto file2 = dataFolder + "/clubs.csv";
-        teams.InitFromFile(file2, teams::ClubsOrCountries::clubs);
+        teams.InitFromFile(file2, teams::ClubsOrCountries::clubs, settings.lang);
         teams.AddLandCodes(national_teams);
 
         auto archive = general::Glob::list(dataFolder + "/europacup", "europacup_[0-9].*csv");

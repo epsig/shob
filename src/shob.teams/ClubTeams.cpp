@@ -6,11 +6,11 @@ namespace shob::teams
 {
     using namespace shob::readers;
 
-    void ClubTeams::InitFromFile(const std::string& filename, ClubsOrCountries team_type)
+    void ClubTeams::InitFromFile(const std::string& filename, ClubsOrCountries team_type, const html::Language& lang)
     {
         teamType = team_type;
         auto data = CsvReader::readCsvFile(filename);
-        Init(data);
+        Init(data, lang);
     }
 
     void ClubTeams::AddLandCodes(const NationalTeams& national_teams)
@@ -77,10 +77,11 @@ namespace shob::teams
         return club;
     }
 
-    void ClubTeams::Init(const readers::CsvContent& data)
+    void ClubTeams::Init(const readers::CsvContent& data, const html::Language& lang)
     {
         int col = 1;
         if (data.header.column[1].find("code") != std::string::npos) col = 2;
+        if (lang == html::Language::English && data.header.column.size() > 3) col = 3; // little hack, but works for now
         for (const auto& row : data.body)
         {
             clubs.insert({ row.column[0], row.column[col] });

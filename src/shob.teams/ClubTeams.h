@@ -17,7 +17,7 @@ namespace shob::teams
     class ClubTeams
     {
     public:
-        void InitFromFile(const std::string& filename, ClubsOrCountries team_type);
+        void InitFromFile(const std::string& filename, ClubsOrCountries team_type, const html::Language& lang);
         void AddLandCodes(const NationalTeams& national_teams);
         void MergeTeams(const ClubTeams& other);
         std::string expand(const std::string& club) const;
@@ -25,7 +25,7 @@ namespace shob::teams
         ClubsOrCountries getClubsOrCountries() const { return teamType; }
     private:
         ClubsOrCountries teamType = ClubsOrCountries::unknownYet;
-        void Init(const readers::CsvContent& data);
+        void Init(const readers::CsvContent& data, const html::Language& lang);
         std::map<std::string, std::string, std::less<>> clubs;
         NationalTeams landCodes;
     };

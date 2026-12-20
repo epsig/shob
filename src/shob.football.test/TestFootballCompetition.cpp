@@ -60,7 +60,7 @@ namespace shob::football::test
         const std::string clubs = "../../data/sport/clubs.csv";
         const std::string filename2 = readers::test::TestUtils::refFileWithPath(__FILE__, clubs);
         auto reader = teams::ClubTeams();
-        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs);
+        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs, html::Language::Dutch);
 
         auto translations = general::Translations();
         translations.loadFile("en", readers::test::TestUtils::refFileWithPath(__FILE__, "../../data/translations/translations.en.xml"));

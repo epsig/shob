@@ -31,7 +31,7 @@ namespace shob::football::test
         const std::string clubs = "../../data/sport/clubs.csv";
         const std::string filename2 = TestUtils::refFileWithPath(__FILE__, clubs);
         auto reader = teams::ClubTeams();
-        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs);
+        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs, html::Language::Dutch);
 
         const auto r2f = RouteToFinalFactory::create(filename);
         const auto prepTable = r2f.prepareTable(reader, html::Settings(), loadTranslations());
@@ -61,7 +61,7 @@ namespace shob::football::test
         const std::string clubs = "../../data/sport/clubs.csv";
         const std::string filename2 = TestUtils::refFileWithPath(__FILE__, clubs);
         auto reader = teams::ClubTeams();
-        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs);
+        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs, html::Language::Dutch);
 
         const auto data = CsvReader::readCsvFile(filename);
         const auto r2f = RouteToFinalFactory::createEC(data, "CL");
@@ -75,7 +75,7 @@ namespace shob::football::test
     TEST(RouteToFinal, LocalizesBracketLabelsAndFinalRemark)
     {
         auto teams = teams::ClubTeams();
-        teams.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/clubs.csv"), teams::ClubsOrCountries::clubs);
+        teams.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/clubs.csv"), teams::ClubsOrCountries::clubs, html::Language::Dutch);
         const auto translations = loadTranslations();
         const auto date = general::DateFactory::getDate("20250421");
         auto match = FootballMatch("ajx", "psv", date, "1-0", -1, StarEnum::homeWins, true);

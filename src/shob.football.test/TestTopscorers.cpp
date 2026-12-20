@@ -32,7 +32,7 @@ namespace shob::football::test
         auto reader = teams::ClubTeams();
         const std::string filename2 = TestUtils::refFileWithPath(__FILE__, clubs);
 
-        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs);
+        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs, html::Language::Dutch);
         general::Translations translations;
         translations.loadFile("en", TestUtils::refFileWithPath(__FILE__, "../../data/translations/translations.en.xml"));
         translations.loadFile("nl", TestUtils::refFileWithPath(__FILE__, "../../data/translations/translations.nl.xml"));
@@ -57,7 +57,7 @@ namespace shob::football::test
         }
 
         teams::ClubTeams countries;
-        countries.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/landcodes.csv"), teams::ClubsOrCountries::countries);
+        countries.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/landcodes.csv"), teams::ClubsOrCountries::countries, html::Language::Dutch);
         readers::CsvAllSeasonsReader tournamentData;
         tournamentData.init(TestUtils::refFileWithPath(__FILE__, "../../data/sport/ekwk/topscorers_ekwk.csv"));
         Topscorers tournament(tournamentData);

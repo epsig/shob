@@ -52,7 +52,7 @@ namespace shob::football::test
 
         auto settings = html::Settings();
         auto reader = teams::ClubTeams();
-        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs);
+        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs, html::Language::Dutch);
         auto table2 = table.prepareTable(reader, settings, loadTranslations());
 
         EXPECT_EQ(table2.body.size(), 18);
@@ -75,7 +75,7 @@ namespace shob::football::test
 
         auto settings = html::Settings();
         auto reader = teams::ClubTeams();
-        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs);
+        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs, html::Language::Dutch);
         auto table2 = table.prepareTable(reader, settings, loadTranslations());
 
         EXPECT_EQ(table2.body.size(), 18);
@@ -190,9 +190,9 @@ namespace shob::football::test
     {
         const auto translations = loadTranslations();
         auto clubs = teams::ClubTeams();
-        clubs.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/clubs.csv"), teams::ClubsOrCountries::clubs);
+        clubs.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/clubs.csv"), teams::ClubsOrCountries::clubs, html::Language::Dutch);
         auto countries = teams::ClubTeams();
-        countries.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/landcodes.csv"), teams::ClubsOrCountries::countries);
+        countries.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/landcodes.csv"), teams::ClubsOrCountries::countries, html::Language::Dutch);
 
         readers::CsvContent input;
         input.header.column = { "club_id", "matches", "points", "goals_scored", "goals_against", "wins", "draws", "losses", "remark" };
@@ -257,7 +257,7 @@ namespace shob::football::test
 
         auto teams = teams::ClubTeams();
         teams.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/landcodes.csv"),
-            teams::ClubsOrCountries::countries);
+            teams::ClubsOrCountries::countries, html::Language::Dutch);
         stand.wns_cl = 8;
         const auto table = stand.prepareTable(teams, html::Settings(), loadTranslations());
         EXPECT_EQ(table.body[1].data[0], "Griekenland *");

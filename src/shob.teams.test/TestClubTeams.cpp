@@ -14,7 +14,7 @@ namespace shob::teams::test
         const std::string clubs = "../../data/sport/clubs.csv";
         const std::string filename = TestUtils::refFileWithPath(__FILE__, clubs);
         auto teams = ClubTeams();
-        teams.InitFromFile(filename, ClubsOrCountries::clubs);
+        teams.InitFromFile(filename, ClubsOrCountries::clubs, html::Language::Dutch);
         const auto fullName = teams.expand("NLfyn");
         EXPECT_EQ(fullName, "Feyenoord");
     }

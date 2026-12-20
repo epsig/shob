@@ -45,7 +45,7 @@
 
         auto teams = teams::ClubTeams();
         auto file2 = dataFolder + "/clubs.csv";
-        teams.InitFromFile(file2, teams::ClubsOrCountries::clubs);
+        teams.InitFromFile(file2, teams::ClubsOrCountries::clubs, settings.lang);
 
         auto translations = general::TranslationLoader::loadForDataFolder(dataFolder);
         auto format = FormatNl(dataFolder, extras, remarks, menu, teams, settings, std::move(translations));

@@ -18,10 +18,10 @@ namespace shob::teams
 
     void NationalTeams::Init(const readers::CsvContent& data, const html::Language& lang)
     {
-        const int row_number = (lang == html::Language::Dutch ? 2 : 3);
+        const int col_number = (lang == html::Language::Dutch ? 2 : 3);
         for (const auto& row : data.body)
         {
-            countries.insert({ row.column[0], row.column[row_number] });
+            countries.insert({ row.column[0], row.column[col_number] });
         }
     }
 

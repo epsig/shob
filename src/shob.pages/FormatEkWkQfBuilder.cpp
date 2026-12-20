@@ -48,10 +48,10 @@ namespace shob::pages
         auto organizingCountries = remarksMainTournement.getAll("organising_country");
 
         auto national_teams = teams::ClubTeams();
-        national_teams.InitFromFile(dataFolder + "/landcodes.csv", teams::ClubsOrCountries::countries);
+        national_teams.InitFromFile(dataFolder + "/landcodes.csv", teams::ClubsOrCountries::countries, settings.lang);
 
         auto teams = teams::ClubTeams();
-        teams.InitFromFile(dataFolder + "/clubs.csv", teams::ClubsOrCountries::unknownYet);
+        teams.InitFromFile(dataFolder + "/clubs.csv", teams::ClubsOrCountries::unknownYet, settings.lang);
         national_teams.MergeTeams(teams);
 
         auto menu = prepareTopMenu(dataFolderEkWkQf);
