@@ -44,7 +44,7 @@ namespace shob::pages
         general::MultipleStrings getAllDistances(const char gender, const readers::CsvContent& all_data) const;
         general::MultipleStrings getOneDistance(const std::string& distance, const char gender, const readers::CsvContent& all_data) const;
         static int findDate(const std::vector<std::vector<std::string>>& remarks);
-        static std::string findTitle(const std::vector<std::vector<std::string>>& remarks);
+        std::string findTitle(const std::vector<std::vector<std::string>>& remarks) const;
         static std::string findName(const std::string& name, const readers::CsvContent& listNames);
         static std::vector<std::string> findDistances(const char gender, const readers::CsvContent& all_data);
         static std::string adjustTeam(const std::string& team);

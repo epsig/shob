@@ -84,7 +84,15 @@ namespace shob::pages
         {
             if (row[0] == "organising_country") organizing_country = row[1];
         }
-        hb.title = ekwk.shortNameUpper() + " Voetbal " + std::to_string(year) + " te " + organizing_country;
+        if (settings.lang == html::Language::Dutch)
+        {
+            hb.title = ekwk.shortNameUpper() + " Voetbal " + std::to_string(year) + " te " + organizing_country;
+        }
+        else
+        {
+            hb.title = ekwk.shortNameUpper() + " Football " + std::to_string(year) + " in " + organizing_country;
+        }
+        hb.lang = settings.lang;
         hb.css = StyleSheetType::SeparateFile;
         std::swap(hb.body, retVal);
 
