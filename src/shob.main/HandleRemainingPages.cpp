@@ -17,6 +17,7 @@ namespace shob::main
         fmt_rest.rebuildEpsig(20261023);
         fmt_rest.rebuildLetters();
         fmt_rest.rebuildAsciiCodes();
+        fmt_rest.rebuildReactie();
 
         if (!stats_folder.empty())
         {

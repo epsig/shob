@@ -324,4 +324,28 @@ namespace shob::pages
         return HeadBottom::getPage(hb);
     }
 
+    void FormatRest::rebuildReactie()
+    {
+        auto pageContent = getReactie();
+        UpdateIfDifferent::update(output_folder + "reactie.html", pageContent);
+    }
+
+    general::MultipleStrings FormatRest::getReactie()
+    {
+        auto content = FileIO::readFile(std::format("include/reactie_{}.html", settings.langCode()));
+
+        auto ml = MultipleStrings();
+        ml.addContent(content);
+        auto hb = HeadBottomInput(20261224);
+        hb.title = tr("rest.reactie.pageTitle");
+        hb.css = StyleSheetType::SeparateFile;
+        hb.copyTitleToH1 = false;
+        hb.footerStyle = FooterStyle::New;
+        hb.body = Table::yellowRed(ml, hb.title);
+        hb.pageInFooter = "mail-me";
+        hb.lang = settings.lang;
+        auto pageContent = HeadBottom::getPage(hb);
+        return pageContent;
+    }
+
 }

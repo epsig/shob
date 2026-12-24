@@ -34,6 +34,8 @@ namespace shob::pages
         /// Build website statistics through the year of dd, reading data_folder as the statistics directory.
         /// </summary>
         general::MultipleStrings getStats(const int dd) const;
+        void rebuildReactie();
+        general::MultipleStrings getReactie();
         void rebuildStats(const int dd) const;
 
     private:
