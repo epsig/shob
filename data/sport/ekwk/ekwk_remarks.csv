@@ -1,43 +1,53 @@
 tournement,key,value
 ek1996,allgroups,ster=1
-ek1996,organising_country,Engeland
+ek1996,organiserend_land,Engeland
+ek1996,organising_country,England
 ek1996,dd,20200725
 ek1996,sort_rule,4
 wk1998,allgroups,ster=1
-wk1998,organising_country,Frankrijk
+wk1998,organiserend_land,Frankrijk
+wk1998,organising_country,France
 wk1998,dd,20200715
 wk1998,sort_rule,2
 ek2000,allgroups,ster=1
-ek2000,organising_country,Nederland en Belgi&euml;
+ek2000,organiserend_land,Nederland en Belgi&euml;
+ek2000,organising_country,Netherlands and Belgium;
 ek2000,dd,20200711
 ek2000,sort_rule,2
 wk2002,allgroups,ster=1
-wk2002,organising_country,Japan en Zuid-Korea
+wk2002,organiserend_land,Japan en Zuid-Korea
+wk2002,organising_country,Japan and South-Korea
 wk2002,dd,20070106
 wk2002,sort_rule,2
 ek2004,allgroups,ster=1
+ek2004,organiserend_land,Portugal
 ek2004,organising_country,Portugal
 ek2004,dd,20070209
 ek2004,sort_rule,2
 wk2006,allgroups,ster=1
-wk2006,organising_country,Duitsland
+wk2006,organiserend_land,Duitsland
+wk2006,organising_country,Germany
 wk2006,dd,20200701
 wk2006,sort_rule,2
 ek2008,allgroups,ster=1
-ek2008,organising_country,Oostenrijk/Zwitserland
+ek2008,organiserend_land,Oostenrijk/Zwitserland
+ek2008,organising_country,Austria/Switserland
 ek2008,dd,20200623
 ek2008,sort_rule,4
 wk2010,allgroups,ster=1
-wk2010,organising_country,Zuid-Afrika
+wk2010,organiserend_land,Zuid-Afrika
+wk2010,organising_country,South Afrika
 wk2010,dd,20200620
 wk2010,sort_rule,5
 ek2012,allgroups,ster=1
 ek2012,dd,20200615
 ek2012,sort_rule,4
-ek2012,organising_country,Polen/Oekra&iuml;ne
+ek2012,organiserend_land,Polen/Oekra&iuml;ne
+ek2012,organising_country,Poland/Ukrain
 wk2014,allgroups,ster=1
 wk2014,dd,20140720
-wk2014,organising_country,Brazili&euml;
+wk2014,organiserend_land,Brazili&euml;
+wk2014,organising_country,Brazil
 wk2014,sort_rule,5
 ek2016,gA,ster=1
 ek2016,gB,ster=5
@@ -47,10 +57,12 @@ ek2016,gE,ster=5
 ek2016,gF,ster=5
 ek2016,sort_rule,3
 ek2016,dd,20200606
-ek2016,organising_country,Frankrijk
+ek2016,organiserend_land,Frankrijk
+ek2016,organising_country,France
 wk2018,allgroups,ster=1
 wk2018,dd,20180722
-wk2018,organising_country,Rusland
+wk2018,organiserend_land,Rusland
+wk2018,organising_country,Russia
 wkD2019,gA,ster=1
 wkD2019,gB,ster=5
 wkD2019,gC,ster=5
@@ -58,9 +70,11 @@ wkD2019,gD,ster=1
 wkD2019,gE,ster=5
 wkD2019,gF,ster=1
 wkD2019,dd,20190723
-wkD2019,organising_country,Frankrijk
+wkD2019,organiserend_land,Frankrijk
+wkD2019,organising_country,France
 wkD2019,title,WK vrouwen 2019
-ek2020,organising_country,11 Europese landen en stadions
+ek2020,organiserend_land,11 Europese landen en stadions
+ek2020,organising_country,11 Europian countries and stadions
 ek2020,sort_rule,4
 ek2020,dd,20210608
 ek2020,gA,ster=5
@@ -77,15 +91,19 @@ ek2020,summary_NL,gestuurd door Tjechi&euml;.
 ek2020,summary_NL,<p>De wedstrijd Denemarken-Finland zal vooral herinnerd worden
 ek2020,summary_NL,omdat daarin Christian Eriksen een hartstilstand krijgt.
 ek2020,summary_NL,Hij overleeft dit gelukkig wel.
-ekD2022,organising_country,Engeland
+ekD2022,organiserend_land,Engeland
+ekD2022,organising_country,England
 ekD2022,title,EK vrouwen 2022
 ekD2022,allgroups,ster=1
+wk2022,organiserend_land,Qatar
 wk2022,organising_country,Qatar
 wk2022,dd,20221115
 wk2022,allgroups,ster=1
-wkD2023,organising_country,Australi&euml; and Nieuw-Zeeland
+wkD2023,organiserend_land,Australi&euml; en Nieuw-Zeeland
+wkD2023,organising_country,Australia and New Sealand
 wkD2023,allgroups,ster=1
-ek2024,organising_country,Duitsland
+ek2024,organiserend_land,Duitsland
+ek2024,organising_country,Germany
 ek2024,sort_rule,4
 ek2024,dd,20210608
 ek2024,gA,ster=1
@@ -94,8 +112,10 @@ ek2024,gC,ster=5
 ek2024,gD,ster=5
 ek2024,gE,ster=5
 ek2024,gF,ster=5
-ekD2025,organising_country,Zwitserland
+ekD2025,organiserend_land,Zwitserland
+ekD2025,organising_country,Switserland
 ekD2025,allgroups,ster=1
+wk2026,organiserend_land,Canada;USA;Mexico
 wk2026,organising_country,Canada;USA;Mexico
 wk2026,dd,20260607
 wk2026,gA,ster=1
@@ -109,5 +129,6 @@ wk2026,gH,ster=1
 wk2026,gI,ster=5
 wk2026,gJ,ster=5
 wk2026,gK,ster=5
+ek2028,organiserend_land,Verenigd Koninkrijk en Ierland
+ek2028,organising_country,United Kingdom and Ireland
 wk2026,gL,ster=5
-ek2028,organising_country,Verenigd Koninkrijk en Ierland

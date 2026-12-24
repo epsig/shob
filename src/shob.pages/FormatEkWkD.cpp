@@ -78,9 +78,10 @@ namespace shob::pages
 
         auto hb = HeadBottomInput(dd);
         std::string organizing_country;
+        const std::string organizing_country_key = (settings.lang == html::Language::English) ? "organising_country" : "organiserend_land";
         for (const auto& row: current_remarks)
         {
-            if (row[0] == "organising_country") organizing_country = row[1];
+            if (row[0] == organizing_country_key) organizing_country = row[1];
         }
         const auto shortName = ekwk.shortNameUpper().substr(0, 2);
         hb.title = shortName + " Voetbal vrouwen " + std::to_string(year) + " te " + organizing_country;

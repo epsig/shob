@@ -45,7 +45,8 @@ namespace shob::pages
 
         auto remarksMainTournement = readers::CsvAllSeasonsReader();
         remarksMainTournement.init(dataFolder + "/ekwk/ekwk_remarks.csv");
-        auto organizingCountries = remarksMainTournement.getAll("organising_country");
+        const std::string organizing_country_key = (settings.lang == html::Language::English) ? "organising_country" : "organiserend_land";
+        auto organizingCountries = remarksMainTournement.getAll(organizing_country_key);
 
         auto national_teams = teams::ClubTeams();
         national_teams.InitFromFile(dataFolder + "/landcodes.csv", teams::ClubsOrCountries::countries, settings.lang);
