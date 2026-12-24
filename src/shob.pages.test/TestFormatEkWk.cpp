@@ -26,6 +26,22 @@ namespace shob::pages::test
         EXPECT_GE(lines.findString("Strafschoppenserie: 3-4"), 0);
     }
 
+    void TestFormatEkWk::test_translations()
+    {
+        const auto dutchSettings = html::Settings();
+        const auto dutchFormat = FormatEkWkBuilder::build(data_folder, dutchSettings);
+        const auto dutchLines = dutchFormat.getPages(2022);
+        EXPECT_GE(dutchLines.findString("voorrondes en oefenduels"), 0);
+        EXPECT_GE(dutchLines.findString("WK Voetbal 2022 te"), 0);
+
+        auto englishSettings = html::Settings();
+        englishSettings.lang = html::Language::English;
+        const auto englishFormat = FormatEkWkBuilder::build(data_folder, englishSettings);
+        const auto englishLines = englishFormat.getPages(2022);
+        EXPECT_GE(englishLines.findString("qualifiers and friendlies"), 0);
+        EXPECT_GE(englishLines.findString("WK Football 2022 in"), 0);
+    }
+
     void TestFormatEkWk::test_ekD_2022()
     {
         const auto format_ek_wk_d = FormatEkWkDBuilder::build(data_folder, settings);

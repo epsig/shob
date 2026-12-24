@@ -76,6 +76,11 @@ TEST(IntegrationTest, testWk2022)
     TestFormatEkWk::test_wk_2022();
 }
 
+TEST(IntegrationTest, testEkWkTranslations)
+{
+    TestFormatEkWk::test_translations();
+}
+
 TEST(IntegrationTest, testEkD2022)
 {
     TestFormatEkWk::test_ekD_2022();

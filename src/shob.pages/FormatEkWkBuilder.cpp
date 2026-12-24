@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "../shob.general/Glob.h"
+#include "../shob.general/Translations.h"
 
 namespace shob::pages
 {
@@ -25,7 +26,8 @@ namespace shob::pages
 
         auto menu = prepareTopMenu(data_folder_ek_wk);
 
-        auto retval = FormatEkWk(dataFolder, national_teams, settings, remarks, topScorers, players, menu);
+        auto translations = general::TranslationLoader::loadForDataFolder(dataFolder);
+        auto retval = FormatEkWk(dataFolder, national_teams, settings, remarks, topScorers, players, menu, std::move(translations));
         return retval;
     }
 
