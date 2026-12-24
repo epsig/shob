@@ -129,6 +129,7 @@ namespace shob::pages
 
         auto hb = HeadBottomInput(dd);
         hb.title = tr("nl.page.title") + " " + season.toString();
+        hb.lang = settings.lang;
         hb.css = StyleSheetType::SeparateFile;
         std::swap(hb.body, out);
 

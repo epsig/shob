@@ -85,6 +85,7 @@ namespace shob::pages
         const auto shortName = ekwk.shortNameUpper().substr(0, 2);
         hb.title = shortName + " Voetbal vrouwen " + std::to_string(year) + " te " + organizing_country;
         hb.css = StyleSheetType::SeparateFile;
+        hb.lang = settings.lang;
         std::swap(hb.body, retVal);
 
         return HeadBottom::getPage(hb);

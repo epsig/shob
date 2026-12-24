@@ -180,6 +180,7 @@ namespace shob::pages
         auto hb = HeadBottomInput(dd);
         hb.title = tr("qf.page.title") + " " + ekwk.shortNameUpper() + " " + tr("qf.page.football") + " " + std::to_string(year) + " " + tr("qf.submenu.in") + " " + organizingCountries.at(ekwk.shortNameWithYear());
         hb.css = StyleSheetType::SeparateFile;
+        hb.lang = settings.lang;
         std::swap(hb.body, retVal);
 
         return HeadBottom::getPage(hb);

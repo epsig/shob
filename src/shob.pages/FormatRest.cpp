@@ -55,10 +55,10 @@ namespace shob::pages
             content.body.push_back(std::move(row));
         }
 
-        auto settings = html::Settings();
         auto hb = HeadBottomInput(20261023);
         hb.title = tr("rest.ascii.pageTitle");
         hb.css = StyleSheetType::SeparateFile;
+        hb.lang = settings.lang;
         hb.body = html::Table(settings).buildTable(std::vector<html::TableContent>{ content });
         return HeadBottom::getPage(hb);
     }
@@ -115,6 +115,7 @@ namespace shob::pages
         }
         hb.body.addContent("</table>");
         hb.css = StyleSheetType::SeparateFile;
+        hb.lang = settings.lang;
         return HeadBottom::getPage(hb);
     }
 

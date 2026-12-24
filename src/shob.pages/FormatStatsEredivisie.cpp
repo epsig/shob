@@ -138,6 +138,7 @@ namespace shob::pages
         hb.title = tr("stats.pageTitle");
         hb.js = JavaScriptType::SortTable;
         hb.css = StyleSheetType::SeparateFile;
+        hb.lang = settings.lang;
         std::swap(hb.body, topmenu);
         hb.body.addContent(return_value1);
         hb.body.addContent(return_value2);

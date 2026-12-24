@@ -110,6 +110,7 @@ namespace shob::pages
 
         auto hb = HeadBottomInput(dd);
         hb.title = tr("yearStandings.pageTitle");
+        hb.lang = settings.lang;
         hb.css = StyleSheetType::SeparateFile;
         std::swap(hb.body, return_value);
 
