@@ -204,8 +204,8 @@ namespace shob::pages
         if (settings.lang == html::Language::Dutch)
         {
             content.addContent("<li><a href=\"anybrowser.html\">" + tr("bookmarks.overview.specialCharacters") + "</a> " + tr("bookmarks.list.and") + " <a href=\"tmp_ascii_codes.html\">" + tr("bookmarks.overview.asciiCodes") + "</a></li>");
+            content.addContent("<li><a href=\"cv.html\">" + tr("bookmarks.overview.myCv") + "</a></li>");
         }
-        content.addContent("<li><a href=\"cv.html\">" + tr("bookmarks.overview.myCv") + "</a></li>");
 
         const std::string filename_phd = settings.lang == html::Language::Dutch ? "samenvatting_proefschrift" : "summary_phd_thesis";
         content.addContent("<li><a href=\"" + filename_phd + ".html\">" + tr("bookmarks.overview.thesisSummary") + "</a></li>");
