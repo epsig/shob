@@ -36,6 +36,8 @@ namespace shob::pages
         general::MultipleStrings getStats(const int dd) const;
         void rebuildReactie();
         general::MultipleStrings getReactie();
+        void rebuildPhDThesis();
+        general::MultipleStrings getPhDThesis();
         void rebuildStats(const int dd) const;
 
     private:

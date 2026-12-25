@@ -1,0 +1,42 @@
+<h2>Numerical methods in global transport-chemistry models</h2>
+In this Ph. D. thesis we present new numerical methods
+for global air quality models.
+The performance of these techniques is extensively illustrated
+through numerical experiments.
+The experiments where chemistry and advection or diffusion are involved,
+are newly developed.
+These new benchmarks are based on commonly used chemical
+box-models and the solid-body rotation on a sphere.
+With these experiments we are able to measure both accuracy
+and efficiency in terms of cpu time for the complete
+chemistry-advection-diffusion solver.
+<p>
+Existing models use operator splitting for time stepping.
+Although we observed a small splitting error in Chapter 4, 5 and 6, the second-order
+Strang splitting seems as the best approach yet in air quality models.
+Compared to alternatives, its main advantage lies in its flexibility
+in coding and general applicability.
+</p> <p>
+Accurate results at low computational costs on high performance
+computers are obtained using a spherical reduced grid for spatial
+discretization.
+On this grid, accurate results are obtained with the advection
+solver Split-rg from Chapter 6.
+Split-rg is formulated in terms of in- and outgoing fluxes,
+and therefore mass conservative. Split-rg uses flux-limiting
+to minimize over- and undershoot.
+</p> <p>
+To obtain high performance in the chemistry part of the
+model, it is necessary to use a time step which is constant
+over a large part of the computational domain.
+This can be accomplished by using clustering as is done in
+Chapter 5 using Twostep,
+but it is easier to have the same
+time step for the whole computational domain, as is done
+in Chapter 7 using ROS2,
+a second-order Rosenbrock scheme.
+The results in Chapter 7 show that
+ROS2 is able to integrate complex chemical systems with
+a fixed time step up to twenty minutes, a very good result
+for a solver which does not use any ad-hoc rule.
+</p>

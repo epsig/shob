@@ -28,7 +28,8 @@ namespace shob::pages
     {
         Old,
         New,
-        Klaverjas
+        Klaverjas,
+        PhDThesis
     };
 
     enum class FooterSubStyle
@@ -74,7 +75,7 @@ namespace shob::pages
         static general::MultipleStrings getLinkToStyleSheet();
         static general::MultipleStrings getFooter(const general::ItDate& dd, FooterStyle footerStyle, FooterSubStyle footerSubStyle, const std::string& pageInFooter);
         static general::MultipleStrings getJsSortTable();
-        static bookmarks::ListOfEvents getFooterLinks(const general::ItDate& dd, const std::string& pageInFooter);
+        static bookmarks::ListOfEvents getFooterLinks(const general::ItDate& dd, const std::string& pageInFooter, bool minimal=false);
         static bookmarks::ListOfEvents getFooterKlaverjasLinks(FooterSubStyle footerSubStyle);
     };
 }

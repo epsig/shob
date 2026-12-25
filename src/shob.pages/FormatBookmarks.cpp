@@ -206,7 +206,9 @@ namespace shob::pages
             content.addContent("<li><a href=\"anybrowser.html\">" + tr("bookmarks.overview.specialCharacters") + "</a> " + tr("bookmarks.list.and") + " <a href=\"tmp_ascii_codes.html\">" + tr("bookmarks.overview.asciiCodes") + "</a></li>");
         }
         content.addContent("<li><a href=\"cv.html\">" + tr("bookmarks.overview.myCv") + "</a></li>");
-        content.addContent("<li><a href=\"samenvatting_proefschrift.html\">" + tr("bookmarks.overview.thesisSummary") + "</a></li>");
+
+        const std::string filename_phd = settings.lang == html::Language::Dutch ? "samenvatting_proefschrift" : "summary_phd_thesis";
+        content.addContent("<li><a href=\"" + filename_phd + ".html\">" + tr("bookmarks.overview.thesisSummary") + "</a></li>");
         content.addContent("<li><a href=\"reactie.html\">" + tr("bookmarks.overview.feedbackRequest") + "</a></li>");
         content.addContent("<li>" + tr("bookmarks.overview.technicalDocumentation") + ": <a href=\"tech_doc_kj_" + settings.langCode() + ".html\">" + tr("bookmarks.overview.klaverjas") + "</a> " + tr("bookmarks.list.and") + " <a href=\"tech_doc_shob_" + settings.langCode() + ".html\">shob</a>.</li> </ol>");
 

@@ -22,6 +22,7 @@ namespace shob::main
             fmt_rest.rebuildAsciiCodes();
         }
         fmt_rest.rebuildReactie();
+        fmt_rest.rebuildPhDThesis();
 
         if (!stats_folder.empty())
         {

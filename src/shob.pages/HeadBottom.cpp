@@ -48,13 +48,16 @@ namespace shob::pages
         return out;
     }
 
-    bookmarks::ListOfEvents HeadBottom::getFooterLinks(const general::ItDate& dd, const std::string& pageInFooter)
+    bookmarks::ListOfEvents HeadBottom::getFooterLinks(const general::ItDate& dd, const std::string& pageInFooter, bool minimal)
     {
         auto defaults = std::vector<std::pair<std::string,std::string>>();
         defaults.push_back({ "mail-me", "reactie.html" });
         defaults.push_back({ "homepage", "index.html" });
-        defaults.push_back({ "klaverjassen", "klaverjas_faq.html" });
-        defaults.push_back({ "sport", "sport.html" });
+        if (!minimal)
+        {
+            defaults.push_back({ "klaverjassen", "klaverjas_faq.html" });
+            defaults.push_back({ "sport", "sport.html" });
+        }
         defaults.push_back({ "d.d. " + dd.toString() + " ", ""});
         auto out = bookmarks::ListOfEvents();
         for (auto& e : defaults)
@@ -133,6 +136,12 @@ namespace shob::pages
         {
             auto links = getFooterKlaverjasLinks(footerSubStyle);
             auto content = links.printAsFooterOldStyle();
+            out.addContent(content);
+        }
+        else if (footerStyle == FooterStyle::PhDThesis)
+        {
+            auto links = getFooterLinks(dd, pageInFooter, true);
+            auto content = links.printAsFooterNewStyle();
             out.addContent(content);
         }
 

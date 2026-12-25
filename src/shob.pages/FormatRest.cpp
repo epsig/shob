@@ -348,4 +348,28 @@ namespace shob::pages
         return pageContent;
     }
 
+    void FormatRest::rebuildPhDThesis()
+    {
+        auto pageContent = getPhDThesis();
+        const auto filename = settings.lang == html::Language::Dutch ? "samenvatting_proefschrift" : "summary_phd_thesis";
+        UpdateIfDifferent::update(output_folder + filename + ".html", pageContent);
+    }
+
+    general::MultipleStrings FormatRest::getPhDThesis()
+    {
+        const auto filename = settings.lang == html::Language::Dutch ? "samenvatting_proefschrift" : "summary_phd_thesis";
+        auto content = FileIO::readFile(std::format("include/{}.html", filename));
+
+        auto ml = MultipleStrings();
+        ml.addContent(content);
+        auto hb = HeadBottomInput(20261225);
+        hb.title = tr("rest.phd_thesis.pageTitle");
+        hb.css = StyleSheetType::SeparateFile;
+        hb.copyTitleToH1 = false;
+        hb.footerStyle = FooterStyle::PhDThesis;
+        hb.body = Table::yellowRed(ml, hb.title);
+        hb.lang = settings.lang;
+        auto pageContent = HeadBottom::getPage(hb);
+        return pageContent;
+    }
 }
