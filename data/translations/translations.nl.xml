@@ -108,6 +108,8 @@
   <text key="qf.qualified.nr">nr</text>
   <text key="qf.qualified.country">land</text>
   <text key="qf.qualified.note">opm</text>
+  <text key="ekwk.summary.title">Samenvatting</text>
+  <text key="ekwk.summary.description">Samenvatting</text>
   <text key="ekwk.round.intermediate">Tussenronde</text>
   <text key="ekwk.round.intermediateLower">tussenronde</text>
   <text key="ekwk.round.title.last16">de laatste 16</text>

@@ -58,6 +58,7 @@ namespace shob::pages
 
         std::string tr(const std::string& key) const;
         general::UniqueStrings getGroups() const;
+        PageBlock getSummary();
         PageBlock getRound2(int& dd) const;
         PageBlock getLast16(int& dd) const;
         PageBlock getGroupResults(int& dd) const;

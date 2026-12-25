@@ -108,6 +108,8 @@
   <text key="qf.qualified.nr">nr</text>
   <text key="qf.qualified.country">country</text>
   <text key="qf.qualified.note">note</text>
+  <text key="ekwk.summary.title">Summary</text>
+  <text key="ekwk.summary.description">Summary</text>
   <text key="ekwk.round.intermediate">Intermediate round</text>
   <text key="ekwk.round.intermediateLower">intermediate round</text>
   <text key="ekwk.round.title.last16">last 16</text>

@@ -28,17 +28,43 @@ namespace shob::pages
 
     std::vector<PageBlock> EkWkOneYear::getAllPageBlocks(int& dd)
     {
-        auto pageBlocks = std::vector<PageBlock>(5);
-        pageBlocks[0] = getLast16(dd);
-        pageBlocks[1] = getRound2(dd);
-        pageBlocks[2] = getGroupResults(dd);
-        pageBlocks[3] = getStats();
-        pageBlocks[4] = getTopscorers();
+        auto pageBlocks = std::vector<PageBlock>(6);
+        pageBlocks[0] = getSummary();
+        pageBlocks[1] = getLast16(dd);
+        pageBlocks[2] = getRound2(dd);
+        pageBlocks[3] = getGroupResults(dd);
+        pageBlocks[4] = getStats();
+        pageBlocks[5] = getTopscorers();
         if (reader.isReady())
         {
             pageBlocks.push_back(printExtras());
         }
         return pageBlocks;
+    }
+
+    PageBlock EkWkOneYear::getSummary()
+    {
+        auto key = "summary_" + settings.langCode();
+        auto lines = MultipleStrings();
+        for (const auto& row : current_remarks)
+        {
+            if (row[0] == key)
+            {
+                lines.addContent(row[1]);
+            }
+        }
+        
+        auto ret_val = PageBlock();
+        if (!lines.data.empty())
+        {
+            ret_val.data.addContent("<p id=\"summary\"> </p>");
+            ret_val.data.addContent("<h2> " + tr("ekwk.summary.title") + " </h2>");
+            ret_val.data.addContent(lines);
+            ret_val.data.addContent("<hr>");
+            ret_val.linkName = "summary";
+            ret_val.description = tr("ekwk.summary.description");
+        }
+        return ret_val;
     }
 
     PageBlock EkWkOneYear::getRound2(int& dd) const
