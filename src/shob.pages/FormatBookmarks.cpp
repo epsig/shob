@@ -201,7 +201,10 @@ namespace shob::pages
         MultipleStrings content;
         content.addContent("<ol> <li>" + tr("bookmarks.overview.general") + ": <a href=\"../pages//index.html\">" + tr("bookmarks.overview.homePage") + "</a> </li>");
         content.addContent("<ol> <li><a href=\"klaverjas_faq.html\">" + tr("bookmarks.overview.klaverjasGame") + "</a></li>");
-        content.addContent("<li><a href=\"anybrowser.html\">" + tr("bookmarks.overview.specialCharacters") + "</a> " + tr("bookmarks.list.and") + " <a href=\"tmp_ascii_codes.html\">" + tr("bookmarks.overview.asciiCodes") + "</a></li>");
+        if (settings.lang == html::Language::Dutch)
+        {
+            content.addContent("<li><a href=\"anybrowser.html\">" + tr("bookmarks.overview.specialCharacters") + "</a> " + tr("bookmarks.list.and") + " <a href=\"tmp_ascii_codes.html\">" + tr("bookmarks.overview.asciiCodes") + "</a></li>");
+        }
         content.addContent("<li><a href=\"cv.html\">" + tr("bookmarks.overview.myCv") + "</a></li>");
         content.addContent("<li><a href=\"samenvatting_proefschrift.html\">" + tr("bookmarks.overview.thesisSummary") + "</a></li>");
         content.addContent("<li><a href=\"reactie.html\">" + tr("bookmarks.overview.feedbackRequest") + "</a></li>");
@@ -225,10 +228,14 @@ namespace shob::pages
         content.addContentReversed(links.ekwk_D);
         content.addContent("</li> </ol>");
 
-        content.addContent("<li>" + tr("bookmarks.overview.bookmarks") + ": <ol> <li> <a href=\"bookmarks_sport.html\">" + tr("bookmarks.overview.sportCategory") + "</a>, ");
-        content.addContent("<a href=\"bookmarks_treinen.html\">" + tr("bookmarks.overview.trains") + "</a>, ");
-        content.addContent("<a href=\"bookmarks_media.html\">" + tr("bookmarks.overview.media") + "</a> " + tr("bookmarks.list.and") + " ");
-        content.addContent("<a href=\"bookmarks_computers.html\">" + tr("bookmarks.overview.computersAndInternet") + "</a>.</li> </ol> </ol>");
+        content.addContent("<li>" + tr("bookmarks.overview.bookmarks") + ": <ol> <li> <a href=\"bookmarks_sport.html\">" + tr("bookmarks.overview.sportCategory") + "</a> ");
+        if (settings.lang == html::Language::Dutch)
+        {
+            content.addContent(", <a href=\"bookmarks_treinen.html\">" + tr("bookmarks.overview.trains") + "</a>, ");
+            content.addContent("<a href=\"bookmarks_media.html\">" + tr("bookmarks.overview.media") + "</a> " + tr("bookmarks.list.and") + " ");
+            content.addContent("<a href=\"bookmarks_computers.html\">" + tr("bookmarks.overview.computersAndInternet") + "</a>");
+        }
+        content.addContent(".</li> </ol> </ol>");
 
         auto hb = HeadBottomInput(last_dd);
         hb.lang = settings.lang;

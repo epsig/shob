@@ -39,7 +39,7 @@ namespace shob::pages::test
     {
         const auto format_bookmarks = FormatBookmarks(data_folder, 20260913);
         const auto lines = format_bookmarks.getOverzicht();
-        ASSERT_EQ(lines.data.size(), 139);
+        ASSERT_EQ(lines.data.size(), 140);
     }
 
 }

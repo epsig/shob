@@ -15,8 +15,12 @@ namespace shob::main
 
         auto fmt_rest = FormatRest("./", settings);
         fmt_rest.rebuildEpsig(20261023);
-        fmt_rest.rebuildLetters();
-        fmt_rest.rebuildAsciiCodes();
+        if (settings.lang == html::Language::Dutch)
+        {   // Only rebuild letters and ascii codes for Dutch, since these are only available in Dutch
+            // And they need a major update.
+            fmt_rest.rebuildLetters();
+            fmt_rest.rebuildAsciiCodes();
+        }
         fmt_rest.rebuildReactie();
 
         if (!stats_folder.empty())
