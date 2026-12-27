@@ -84,7 +84,14 @@ namespace shob::pages
             if (row[0] == organizing_country_key) organizing_country = row[1];
         }
         const auto shortName = ekwk.shortNameUpper().substr(0, 2);
-        hb.title = shortName + " Voetbal vrouwen " + std::to_string(year) + " te " + organizing_country;
+        if (settings.lang == html::Language::English)
+        {
+            hb.title = shortName + " Women's Football " + std::to_string(year) + " in " + organizing_country;
+        }
+        else
+        {
+            hb.title = shortName + " Voetbal vrouwen " + std::to_string(year) + " te " + organizing_country;
+        }
         hb.css = StyleSheetType::SeparateFile;
         hb.lang = settings.lang;
         std::swap(hb.body, retVal);

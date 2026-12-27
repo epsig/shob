@@ -24,6 +24,8 @@
   <text key="topscorers.header.playerCountry">player (country)</text>
   <text key="topscorers.header.playerClub">player (club)</text>
   <text key="topscorers.header.goals">goals</text>
+  <text key="topscorers.others.name">{} others</text>
+  <text key="topscorers.others.team">multiple countries</text>
   <text key="stats.pageTitle">Eredivisie statistics</text>
   <text key="stats.menu.mostLeastGoals">most/least goals</text>
   <text key="stats.menu.totalGoalsTopscorers">total goals/topscorers</text>
@@ -139,6 +141,8 @@
   <text key="ekwk.extra.spectators">spectators</text>
   <text key="ekwk.extra.referee">Referee</text>
   <text key="ekwk.extra.red">red</text>
+  <text key="ekwk.extra.red2">Red:</text>
+  <text key="ekwk.extra.ownGoal">own goal</text>
   <text key="ekwk.extra.penaltyShootout">Penalty shoot-out</text>
   <text key="ekwk.block.details">details of some matches</text>
   <text key="ekwk.block.detailsTitle">Details of some matches</text>

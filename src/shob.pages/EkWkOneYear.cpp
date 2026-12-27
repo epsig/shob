@@ -295,9 +295,10 @@ namespace shob::pages
         for (const auto& [time, remark] : games)
         {
             const auto trimmed = StringUtils::trim(remark, " ");
-            const auto splitted = readers::CsvReader::split(trimmed, " ");
+            auto splitted = readers::CsvReader::split(trimmed, " ");
             if (trimmed.starts_with("Rood"))
             {
+                splitted.column[0] = tr("ekwk.extra.red2");
                 std::string line = time + "'";
                 for (size_t i = 1; i < splitted.column.size(); i++)
                 {
@@ -312,6 +313,12 @@ namespace shob::pages
                 {
                     auto expanded = players.expand(splitted.column[1]);
                     return_value.addContent(std::format("{}' {} {}<br>", time, splitted.column[0], expanded));
+                }
+                else if (splitted.column.back() == "(ed)")
+                {
+                    auto expanded = players.expand(splitted.column[1]);
+                    auto owngoal = tr("ekwk.extra.ownGoal");
+                    return_value.addContent(std::format("{}' {} {} ({}) <br>", time, splitted.column[0], expanded, owngoal));
                 }
                 else if (splitted.column.back() == "(p)")
                 {
