@@ -44,7 +44,7 @@ int main(int argc, char* argv[])
 
         part = "copy style sheets";
         UpdateIfDifferent::update("../code/test/epsig.css", "../pages/epsig.css");
-        UpdateIfDifferent::update("../code/test/epsig.css", "../pages_new/epsig.css");
+        UpdateIfDifferent::update("../code/test/epsig.css", "../pages/en/epsig.css");
     }
     catch (const std::exception& e)
     {

@@ -10,7 +10,7 @@ namespace shob::pages
     public:
         explicit FormatKlaverjas(shob::html::Settings settings) : settings(settings)
         {
-            output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages_new/");
+            output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages/en/");
         }
         void rebuildKlaverjas(std::string_view type, std::string_view location);
         general::MultipleStrings getKlaverjas(std::string_view type, std::string_view location);

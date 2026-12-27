@@ -24,7 +24,7 @@ namespace shob::pages
               { std::filesystem::path(data_folder) / "translations" }, {
               "../../data/translations", "../../../data/translations", "../../../../data/translations" }))
     {
-        output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages_new/");
+        output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages/en/");
     }
 
     std::string FormatRest::tr(const std::string& key) const

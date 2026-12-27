@@ -253,6 +253,8 @@
   <text key="bookmarks.overview.trains">trains</text>
   <text key="bookmarks.overview.media">media</text>
   <text key="bookmarks.overview.computersAndInternet">computers and the internet</text>
+  <text key="bookmarks.switch.language1"> Deze pagina in het Nederlands / This page in Dutch </text>
+  <text key="bookmarks.switch.language2"> ../overzicht.html </text>
   <text key="rest.ascii.title">escape codes</text>
   <text key="rest.ascii.pageTitle">Ascii codes in HTML</text>
   <text key="rest.letters.pageTitle">Viewable with every browser</text>

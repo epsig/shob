@@ -7,6 +7,7 @@
 #include "../shob.html/List.h"
 #include "../shob.html/Table.h"
 #include "../shob.general/ShobException.h"
+#include <format>
 
 namespace shob::pages
 {
@@ -17,7 +18,7 @@ namespace shob::pages
     FormatBookmarks::FormatBookmarks(const std::string& folder, const int dd, const html::Settings& settings)
         : bookmarks(folder), dd(dd), folder(folder), settings(settings), translations(TranslationLoader::loadForDataFolder(folder))
     {
-        output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages_new/");
+        output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages/en/");
     }
 
     std::string FormatBookmarks::tr(const std::string& key) const
@@ -237,7 +238,10 @@ namespace shob::pages
             content.addContent("<a href=\"bookmarks_media.html\">" + tr("bookmarks.overview.media") + "</a> " + tr("bookmarks.list.and") + " ");
             content.addContent("<a href=\"bookmarks_computers.html\">" + tr("bookmarks.overview.computersAndInternet") + "</a>");
         }
-        content.addContent(".</li> </ol> </ol>");
+        content.addContent(".</li> </ol>");
+        auto language_switch = std::format("<a href=\"{}\"> {} </a> </li>", tr("bookmarks.switch.language2"), tr("bookmarks.switch.language1"));
+        content.addContent("<li> " + language_switch + " </li>");
+        content.addContent("</ol>");
 
         auto hb = HeadBottomInput(last_dd);
         hb.lang = settings.lang;
