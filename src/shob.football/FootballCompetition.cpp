@@ -187,7 +187,15 @@ namespace shob::football
                 const auto with_link = "<a href=#" + row.link_name + ">" + match_name + "</a>";
                 out.data = { dd, with_link, result};
             }
-            if (withRemarks) out.data.emplace_back(row.remark);
+            if (withRemarks)
+            {
+                auto remark_text = row.remark;
+                if (!remark_text.empty() && remark_text.find(" ") == std::string::npos)
+                {
+                    remark_text = tr(remark_text);
+                }
+                out.data.emplace_back(remark_text);
+            }
             table.body.push_back(out);
         }
 

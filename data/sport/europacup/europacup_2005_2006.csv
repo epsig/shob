@@ -54,7 +54,7 @@ CL,2f,G1ars,ESvlr,20060419,1-0,-1,,
 CL,2f,ESvlr,G1ars,20060425,0-0,1,,
 CL,2f,ITmln,ESbcl,20060418,0-1,-1,,
 CL,2f,ESbcl,ITmln,20060426,0-0,2,,
-CL,f,ESbcl,G1ars,20060517,2-1,1,Parijs St. Denis (Stade de France),{a => 'ESbcl'; b => 'G1ars';chronological => [[37;0;1; 'Campbell'];[76;1;1; "Eto'o"];[80;2;1; 'Belletti'] ]; arbiter => 'Hauge (NO)'; publiek => 79500; stadion => 'Parijs St. Denis (Stade de France)'; rood_b  => ['Lehmann'; 18]; trainer_a => 'Frank Rijkaard'; assistent_trainer_a => 'Henk ten Cate'; opstelling_a => ['V&iacute;ctor Vald&eacute;s'; ['Oleguer'; 'Belletti'; 71];'M&aacute;rquez'; 'Puyol'; 'v. Bronckhorst'; 'Deco'; ['Edm&iacute;lson'; 'Iniesta';46];['v. Bommel'; 'Larsson'; 61]; 'Giuly'; "Eto'o"; 'Ronaldinho']; trainer_b => 'Wenger'; opstelling_b => ['Lehmann'; 'Ebou&eacute;'; 'K. Tour&eacute;'; 'Campbell'; 'A. Cole';['Pires'; 'Almunia'; 20]; 'Silva'; 'Ljungberg'; ['Fabregas'; 'Flamini'; 75];['Hleb'; 'Reyes'; 85]; 'Henry'];}
+CL,f,ESbcl,G1ars,20060517,2-1,1,Parijs St. Denis (Stade de France)
 UEFAcup,round1,NLfyn,ROrpb,20050915,1-1,-1,,
 UEFAcup,round1,ROrpb,NLfyn,20050929,1-0,2,,
 UEFAcup,round1,CZbos,NLhrv,20050915,2-0,-1,,
