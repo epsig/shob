@@ -121,14 +121,40 @@ namespace shob::football
             addOneRound(table, quarterFinal, lineNrs8, teams, offsets[2], maxCols, settings, addCountries1);
         }
 
+        auto remarks = std::vector<std::string>();
         if (!final.matches.empty())
         {
-            if (!final.matches[0].remark.empty())
+            const auto all = getAllMatches();
+            for (const auto& m : all.matches)
+            {
+                if (!m.remark.empty())
+                {
+                    auto table2 = TableContent();
+                    general::MultipleStrings s;
+                    auto remark_text = m.remark;
+                    if (remark_text.find(" ") == std::string::npos)
+                    {
+                        remark_text = tr(remark_text);
+                    }
+                    remarks.push_back(remark_text);
+                }
+            }
+
+            if (!remarks.empty())
             {
                 auto table2 = TableContent();
+                auto remark_text = "(" + tr("routeToFinal.remark") + ": ";
+                for (size_t i = 0; i < remarks.size(); ++i)
+                {
+                    if (i > 0)
+                    {
+                        remark_text += " <br> ";
+                    }
+                    remark_text += remarks[i];
+                }
+                remark_text += ")";
                 general::MultipleStrings s;
-                auto remark = "(" + tr("routeToFinal.remark") + ": " + final.matches[0].remark + ")";
-                s.addContent(remark);
+                s.addContent(remark_text);
                 table2.body.push_back(s);
                 table2.colWidths = { static_cast<int>(maxCols) };
                 if (maxCols == 3)
@@ -137,10 +163,11 @@ namespace shob::football
                 }
                 else
                 {
-                    table.colWidths = {1, 1, 1, 1};
+                    table.colWidths = { 1, 1, 1, 1 };
                 }
                 return { table, table2 };
-            }
+            }   
+
         }
 
         return { table };
