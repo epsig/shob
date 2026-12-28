@@ -190,6 +190,11 @@
   <text key="yearStandings.menu.otherYears">Ga naar andere jaren</text>
   <text key="yearStandings.scoringChanged">Opm: puntentelling is halverwege het jaar veranderd. Tabel kalenderjaar rekent met nieuwe telling.</text>
   <text key="yearStandings.pageTitle">Winterkampioen en jaarstanden eredivisie</text>
+  <text key="homeAwayStandings.home">thuis</text>
+  <text key="homeAwayStandings.away">uit</text>
+  <text key="homeAwayStandings.combined">uit + thuis</text>
+  <text key="homeAwayStandings.menu.otherSeasons">Ga naar andere seizoenen</text>
+  <text key="homeAwayStandings.pageTitle">Uit- en thuis standen eredivisie</text>
   <text key="home.section.thisSite">Deze site</text>
   <text key="home.section.current">Actueel</text>
   <text key="home.section.sportAndGames">Sport en spel</text>

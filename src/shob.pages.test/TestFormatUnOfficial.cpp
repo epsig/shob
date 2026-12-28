@@ -32,6 +32,22 @@ namespace shob::pages::test
         ASSERT_TRUE(exists);
         const auto lines = fmt_home_away.getSeason(season);
         ASSERT_EQ(lines.data.size(), 97);
+        EXPECT_GE(lines.findString("thuis 2010-2011"), 0);
+        EXPECT_GE(lines.findString("uit 2010-2011"), 0);
+        EXPECT_GE(lines.findString("uit + thuis 2010-2011"), 0);
+        EXPECT_GE(lines.findString("<hr> Ga naar andere seizoenen: "), 0);
+        EXPECT_GE(lines.findString("Uit- en thuis standen eredivisie"), 0);
+
+        constexpr auto settingsUK = html::Settings(html::Language::English);
+        const auto fmt_home_away_uk = FormatHomeAndAwayStandingsBuilder::build(dataFolder, settingsUK);
+        const auto linesUK = fmt_home_away_uk.getSeason(season);
+        EXPECT_GE(linesUK.findString("home 2010-2011"), 0);
+        EXPECT_GE(linesUK.findString("away 2010-2011"), 0);
+        EXPECT_GE(linesUK.findString("away + home 2010-2011"), 0);
+        EXPECT_GE(linesUK.findString("<hr> Go to other seasons: "), 0);
+        EXPECT_GE(linesUK.findString("Eredivisie home and away standings"), 0);
+        EXPECT_LT(linesUK.findString("Ga naar andere seizoenen"), 0);
+        EXPECT_LT(linesUK.findString("uit + thuis 2010-2011"), 0);
     }
 
     void TestFormatUnOfficial::testYearStandingTestData1()

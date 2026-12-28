@@ -12,6 +12,11 @@ namespace shob::pages
 {
     namespace fs = std::filesystem;
 
+    std::string FormatHomeAndAwayStandings::tr(const std::string& key) const
+    {
+        return translations.translate(settings.langCode(), key);
+    }
+
     int FormatHomeAndAwayStandings::getScoring(const general::Season& season) const
     {
         const auto currentRemarks = all_seasons_reader.getSeason(season);
@@ -45,11 +50,11 @@ namespace shob::pages
         const auto stand3 = football::ResultsToStandings::u2s(matches, scoring);
 
         auto prep_table1 = stand1.prepareTable(teams, settings, translations);
-        prep_table1.title = "thuis " + season.toString();
+        prep_table1.title = tr("homeAwayStandings.home") + " " + season.toString();
         auto prep_table2 = stand2.prepareTable(teams, settings, translations);
-        prep_table2.title = "uit " + season.toString();
+        prep_table2.title = tr("homeAwayStandings.away") + " " + season.toString();
         auto prep_table3 = stand3.prepareTable(teams, settings, translations);
-        prep_table3.title = "uit + thuis " + season.toString();
+        prep_table3.title = tr("homeAwayStandings.combined") + " " + season.toString();
 
         const auto table = html::Table(settings);
         auto part1 = table.buildTable(prep_table1);
@@ -59,14 +64,14 @@ namespace shob::pages
         auto joined = table.tableOfThreeTables(part1, part2, part3);
 
         auto topMenu = menu.getMenu(season);
-        return_value.addContent("<hr> Ga naar andere seizoenen: ");
+        return_value.addContent("<hr> " + tr("homeAwayStandings.menu.otherSeasons") + ": ");
         return_value.addContent(topMenu);
         return_value.addContent("<hr>");
 
         return_value.addContent(joined);
 
         auto hb = HeadBottomInput(dd);
-        hb.title = "Uit- en thuis standen eredivisie";
+        hb.title = tr("homeAwayStandings.pageTitle");
         hb.lang = settings.lang;
         hb.css = StyleSheetType::SeparateFile;
         std::swap(hb.body, return_value);

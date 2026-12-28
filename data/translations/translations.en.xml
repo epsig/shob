@@ -190,6 +190,11 @@
   <text key="yearStandings.menu.otherYears">Go to other years</text>
   <text key="yearStandings.scoringChanged">Note: the points system changed halfway through the year. The calendar-year table uses the new system.</text>
   <text key="yearStandings.pageTitle">Winter champions and Eredivisie calendar-year standings</text>
+  <text key="homeAwayStandings.home">home</text>
+  <text key="homeAwayStandings.away">away</text>
+  <text key="homeAwayStandings.combined">away + home</text>
+  <text key="homeAwayStandings.menu.otherSeasons">Go to other seasons</text>
+  <text key="homeAwayStandings.pageTitle">Eredivisie home and away standings</text>
   <text key="home.section.thisSite">This site</text>
   <text key="home.section.current">Current</text>
   <text key="home.section.sportAndGames">Sport and games</text>

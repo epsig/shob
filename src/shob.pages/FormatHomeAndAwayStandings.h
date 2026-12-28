@@ -29,6 +29,7 @@ namespace shob::pages
         const readers::CsvAllSeasonsReader all_seasons_reader;
         const html::Settings settings;
         const general::Translations translations;
+        std::string tr(const std::string& key) const;
         readers::CsvContent readMatchesData(const general::Season& season) const;
         int getScoring(const general::Season& season) const;
     };
