@@ -66,7 +66,8 @@ namespace shob::football
         auto datum = dd->toString();
         if ( ! stadium.empty())
         {
-            datum = html::Funcs::acronym(datum, "te: " + stadium);
+            const std::string at = (settings.lang == html::Language::English ? "at" : "te");
+            datum = html::Funcs::acronym(datum, at + ": " + stadium);
         }
         if (link_name.empty())
         {
