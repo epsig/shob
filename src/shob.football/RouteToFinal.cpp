@@ -18,7 +18,7 @@ namespace shob::football
             {
                 general::MultipleStrings data;
                 for (size_t j = 0; j < offset; j++) data.data.emplace_back("");
-                data.data.push_back( matches.matches[i].printSimple(teams, false, addCountry)) ;
+                data.data.push_back( matches.matches[i].printSimple(teams, false, addCountry, settings)) ;
                 for (size_t j = offset + 1; j < maxCols; j++) data.data.emplace_back("");
                 table.body[positions[i]] = data;
             }
@@ -35,9 +35,9 @@ namespace shob::football
                     {
                         general::MultipleStrings data;
                         for (size_t j = 0; j < offset; j++) data.data.emplace_back("");
-                        auto first = matches.matches[i].printSimple(teams, false, addCountry);
+                        auto first = matches.matches[i].printSimple(teams, false, addCountry, settings);
                         auto ii = returns.couples[i];
-                        auto second = matches.matches[ii].printSimple(teams, true, addCountry);
+                        auto second = matches.matches[ii].printSimple(teams, true, addCountry, settings);
                         data.data.push_back(first + "<br>" + second);
                         for (size_t j = offset + 1; j < maxCols; j++) data.data.emplace_back("");
                         table.body[positions[ipos]] = data;

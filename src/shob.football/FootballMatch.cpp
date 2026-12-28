@@ -28,23 +28,23 @@ namespace shob::football
         return true;
     }
 
-    std::string FootballMatch::nvns() const
+    std::string FootballMatch::nvns(const html::Language& lang) const
     {
         switch (star)  // NOLINT(clang-diagnostic-switch-enum)
         {
         case StarEnum::awayWinsXt:
         case StarEnum::homeWinsXt:
-            return " nv";
+            return (lang == html::Language::English ? " a.e.t." : " n.v.");
         case StarEnum::awayWinsPenalties:
         case StarEnum::homeWinsPenalties:
-            return " ns";
+            return (lang == html::Language::English ? " p.s.o." : " n.s.");
         default:
             return "";
         }
     }
 
     std::string FootballMatch::printSimple(const teams::ClubTeams& teams, const bool isReturn,
-        const std::vector<html::AddCountryType>& addCountry) const
+        const std::vector<html::AddCountryType>& addCountry, const html::Settings& settings) const
     {
         std::vector expanded = { teams.expand(team1, addCountry[0]), teams.expand(team2, addCountry[1])};
         auto index = winner();
@@ -70,11 +70,11 @@ namespace shob::football
         }
         if (link_name.empty())
         {
-            return datum + " " + expanded[0] + " - " + expanded[1] + " " + result + nvns();
+            return datum + " " + expanded[0] + " - " + expanded[1] + " " + result + nvns(settings.lang);
         }
         else
         {
-            return datum + " <a href=#" + link_name + ">" + expanded[0] + " - " + expanded[1] + "</a> " + result + nvns();
+            return datum + " <a href=#" + link_name + ">" + expanded[0] + " - " + expanded[1] + "</a> " + result + nvns(settings.lang);
         }
     }
 

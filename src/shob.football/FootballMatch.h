@@ -5,6 +5,7 @@
 #include "../shob.general/ShobDate.h"
 #include "StarEnum.h"
 #include "../shob.teams/ClubTeams.h"
+#include "../shob.html/Settings.h"
 
 namespace shob::football
 {
@@ -20,7 +21,7 @@ namespace shob::football
             : team1(std::move(team1)), team2(std::move(team2)), dd(dd), result(std::move(result)),
               star(star), spectators(spectators), isFinal(isFinal) {}
         std::string printSimple(const teams::ClubTeams& teams, const bool isReturn,
-            const std::vector<html::AddCountryType>& addCountry) const;
+            const std::vector<html::AddCountryType>& addCountry, const html::Settings& settings) const;
         std::string matchName(const teams::ClubTeams& teams) const;
         std::string team1; // id home playing team
         std::string team2; // id away playing team
@@ -37,7 +38,7 @@ namespace shob::football
         int winner() const;
         bool withSpectator() const;
     private:
-        std::string nvns() const;
+        std::string nvns(const html::Language& lang) const;
     };
 
 }
