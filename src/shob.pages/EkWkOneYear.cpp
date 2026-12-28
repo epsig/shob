@@ -316,7 +316,16 @@ namespace shob::pages
                 }
                 else if (splitted.column.back() == "(ed)")
                 {
-                    auto expanded = players.expand(splitted.column[1]);
+                    std::string scorer;
+                    for (size_t i = 1; i + 1 < splitted.column.size(); ++i)
+                    {
+                        if (i > 1)
+                        {
+                            scorer += " ";
+                        }
+                        scorer += splitted.column[i];
+                    }
+                    auto expanded = players.expand(scorer);
                     auto owngoal = tr("ekwk.extra.ownGoal");
                     return_value.addContent(std::format("{}' {} {} ({}) <br>", time, splitted.column[0], expanded, owngoal));
                 }
