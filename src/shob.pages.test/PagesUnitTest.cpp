@@ -46,6 +46,11 @@ TEST(IntegrationTest, testFormatEc_1994_1995)
     TestFormatEc::test_1994_1995();
 }
 
+TEST(IntegrationTest, testFormatEc_1994_1995_UK)
+{
+    TestFormatEc::test_1994_1995_UK();
+}
+
 TEST(IntegrationTest, test_2019_2020_UK)
 {
     TestFormatEc::test_2019_2020_UK();

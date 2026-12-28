@@ -34,6 +34,16 @@ namespace shob::pages::test
         EXPECT_GE(lines.findString("4 x w, 2 x g en 0 x v => 10 pnt"), 0) << "check 2 points for a win";
     }
 
+    void TestFormatEc::test_1994_1995_UK()
+    {
+        constexpr auto settingsUK = html::Settings(html::Language::English);
+        const auto fmt_ec_uk = FormatEcBuilder::build(data_folder, settingsUK);
+        const auto lines = fmt_ec_uk.getSeason(general::Season(1994));
+        EXPECT_GE(lines.findString("Ajax win the Champions League!"), 0) << "check English summary";
+        EXPECT_GE(lines.findString("being hit by a plastic bottle thrown from the stands."), 0) << "check English remark";
+        EXPECT_LT(lines.findString("hij geraakt was door een vanaf de tribunes gegooide plastic fles."), 0) << "do not show Dutch remark";
+    }
+
     void TestFormatEc::test_2019_2020_UK()
     {
         constexpr auto settingsUK = html::Settings(html::Language::English);
