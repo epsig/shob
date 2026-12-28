@@ -2,6 +2,8 @@
 
 #include "../shob.general/ShobException.h"
 
+#include <iostream>
+
 namespace shob::football
 {
     using namespace shob::html;
@@ -129,9 +131,12 @@ namespace shob::football
             {
                 if (!m.remark.empty())
                 {
-                    auto table2 = TableContent();
-                    general::MultipleStrings s;
                     auto remark_text = m.remark;
+                    if (remark_text.find("=>") != std::string::npos)
+                    {
+                        std::cout << "remark is a datastructure; not parsed yet: " << remark_text << std::endl;
+                        continue;
+                    }
                     if (remark_text.find(" ") == std::string::npos)
                     {
                         remark_text = tr(remark_text);
