@@ -20,8 +20,8 @@ namespace shob::main
             return;
         }
 
-        MergeJavaScript::mergeFiles("gfx");
-        MergeJavaScript::mergeFiles("txt");
+        MergeJavaScript::mergeFiles("gfx", settings);
+        MergeJavaScript::mergeFiles("txt", settings);
         for (const auto& location : { "adam", "rdam" })
         {
             for (const auto& type : { "gfx", "txt", "klein" })
