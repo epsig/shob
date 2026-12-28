@@ -171,7 +171,7 @@ namespace shob::html
     MultipleStrings Table::yellowRed(const MultipleStrings& left, const std::string& title)
     {
         auto retVal = MultipleStrings();
-        retVal.addContent(R"(<div class="row"><div class="column1000">)");
+        retVal.addContent(R"(<div class="row"><div class="column100">)");
         retVal.addContent(R"(<div class="colh">)");
         retVal.addContent(title);
         retVal.addContent("</div>");

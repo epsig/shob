@@ -106,7 +106,15 @@ namespace shob::football::test
                 EXPECT_EQ(dutch ? "<i>3e/4e plaats:</i>" : "<i>3rd/4th place:</i>", tables[0].body[labelRow].data[1]);
                 ASSERT_EQ(1, tables[1].body.size());
                 ASSERT_EQ(1, tables[1].body[0].data.size());
-                //EXPECT_EQ(dutch ? "(opm: example)" : "(remark: example)", tables[1].body[0].data[0]);
+                if (dutch)
+                {
+                    EXPECT_GE(tables[1].body[0].findString("opm"), 0);
+                }
+                else
+                {
+                    EXPECT_GE(tables[1].body[0].findString("remark"), 0);
+                }
+                EXPECT_GE(tables[1].body[0].findString("example"), 0);
             }
         }
 

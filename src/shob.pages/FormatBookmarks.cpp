@@ -175,7 +175,15 @@ namespace shob::pages
         content.addContent("<a href=\"sport_voetbal_nl_uit_thuis.html\">" + tr("bookmarks.sport.homeAwayStandings") + "</a>.");
         content.addContent("</li> <li> " + tr("bookmarks.sport.olympicSkatingResults") + ":");
         content.addContentReversed(links.os);
-        content.addContent("</li> <li>" + tr("bookmarks.sport.seeAlso") + ": <a href=\"bookmarks_sport.html\">" + tr("bookmarks.sport.links") + "</a> </li> </ul>");
+        if (settings.lang == html::Language::Dutch)
+        {
+            content.addContent("</li> <li>" + tr("bookmarks.sport.seeAlso") + ": <a href=\"bookmarks_sport.html\">" + tr("bookmarks.sport.links") + "</a> </li> </ul>");
+        }
+        else
+        {
+            // In English, we do not have the other links, so we only show the sport links.
+            content.addContent("</li> </ul>");
+        }
 
         auto hb = HeadBottomInput(last_dd);
         hb.lang = settings.lang;
