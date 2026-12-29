@@ -37,7 +37,7 @@ namespace shob::football::test
         const auto prepTable = r2f.prepareTable(reader, html::Settings(), loadTranslations());
 
         EXPECT_EQ(16, prepTable[0].body.size());
-        EXPECT_EQ(prepTable[0].body[8].data[3], "21 apr 2025 AZ - <b>Go Ahead Eagles</b> 1-1 ns") << "check bold for winner";
+        EXPECT_EQ(prepTable[0].body[8].data[3], "21 apr 2025 AZ - <b>Go Ahead Eagles</b> 1-1 n.s.") << "check bold for winner";
     }
 
     void TestFilterResults::testGetReturns()

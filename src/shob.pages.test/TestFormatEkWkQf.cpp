@@ -26,7 +26,7 @@ namespace shob::pages::test
     {
         const auto lines = format_ek_wk_qf.getPages(2024);
         EXPECT_EQ(lines.data.size(), 123);
-        EXPECT_GE(lines.findString("18 jun 2023 <b>Spanje</b> - Kroati&euml; 0-0 ns"), 0);
+        EXPECT_GE(lines.findString("18 jun 2023 <b>Spanje</b> - Kroati&euml; 0-0 n.s."), 0);
     }
 
     void TestFormatEkWkQf::test_ek_2028()
