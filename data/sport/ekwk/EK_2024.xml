@@ -15,7 +15,7 @@
 <data min="87"> 4-1 R&uuml;diger (ed) </data>
 <data min="90+3"> 5-1 Can </data>
 </chronological>
-<stadium> M&uuml;nchen </stadium>
+<stadium> stadium.munich </stadium>
 <spectators> 65052 </spectators>
 <arbiter> Turpin (FR)</arbiter>
 </stats>
@@ -50,7 +50,7 @@
 <data min="75"> 2-2 depay </data>
 <data min="80"> 2-3 Sabitzer </data>
 </chronological>
-<stadium> Berlijn </stadium>
+<stadium> stadium.berlin </stadium>
 <spectators> 68363 </spectators>
 <arbiter> Kruzliak (SK) </arbiter>
 </stats>
@@ -66,7 +66,7 @@
 <data min="83">0-2 malen </data>
 <data min="90+3">0-3 malen </data>
 </chronological>
-<stadium> M&uuml;nchen </stadium>
+<stadium> stadium.munich </stadium>
 <spectators> 65012 </spectators>
 <arbiter> Zwayer (DE) </arbiter>
 </stats>
@@ -80,7 +80,7 @@
 <data min="70"> 1-1 De Vrij </data>
 <data min="76"> 2-1 M&uuml;ld&uuml;r (ed) </data>
 </chronological>
-<stadium> Berlijn </stadium>
+<stadium> stadium.berlin </stadium>
 <spectators> 70091 </spectators>
 <arbiter> Turpin (FR) </arbiter>
 </stats>
@@ -108,7 +108,7 @@
 <data min="73"> 1-1 Palmer </data>
 <data min="86"> 2-1 Oyarzabal </data>
 </chronological>
-<stadium> Berlijn </stadium>
+<stadium> stadium.berlin </stadium>
 <spectators> 65600 </spectators>
 <arbiter> Letexier (FR) </arbiter>
 </stats>

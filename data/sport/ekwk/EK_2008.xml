@@ -482,7 +482,7 @@ Klose (Jansen/89)
 <dow> vrijdag </dow>
 <arbiter> Rosetti (IT) </arbiter>
 <spectators> 51000 </spectators>
-<stadium>Wenen</stadium>
+<stadium>stadium.vienna</stadium>
 <chronological>
 <data min="119"> 1-0 Klasnic</data>
 <data min="120+2"> 1-1 Semih</data>
@@ -578,7 +578,7 @@ Aur&eacute;lio, Ayhan (Mevl&uuml;t/81), Ugur
 <stats>
 <arbiter> De Bleeckere (BE) </arbiter>
 <spectators> 51000 </spectators>
-<stadium> Wenen </stadium>
+<stadium> stadium.vienna </stadium>
 <chronological>
 <data min="50"> 0-1 Xavi</data>
 <data min="73"> 0-2 G&uuml;iza</data>
@@ -606,7 +606,7 @@ Silva, Villa (F&aacute;bregas/35), Torres
 <stats>
 <arbiter> Rosetti (IT) </arbiter>
 <spectators> 51428 </spectators>
-<stadium> Wenen </stadium>
+<stadium> stadium.vienna </stadium>
 <chronological>
 <data min="33"> 1-0 Torres</data>
 </chronological>

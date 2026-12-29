@@ -187,7 +187,7 @@
 <last8>
 <ES_G1>
 <wns_short> 2-4 </wns_short>
-<stadium> Londen </stadium>
+<stadium> stadium.wembley </stadium>
 </ES_G1>
 <DE_HR>
 <chronological>
@@ -217,7 +217,7 @@
 <data min="16"> 1-1 Kuntz </data>
 </chronological>
 <wns_short> 6-5 </wns_short>
-<stadium> Londen </stadium>
+<stadium> stadium.wembley </stadium>
 </G1_DE>
 <FR_CZ>
 <wns_short> 5-6 </wns_short>
@@ -232,7 +232,7 @@
 <data min="73"> 1-1 Bierhoff </data>
 <data min="95"> 2-1 Bierhoff ('Golden Goal') </data>
 </chronological>
-<stadium> Wembly, Londen </stadium>
+<stadium> stadium.wembley </stadium>
 </stats>
 </DE_CZ>
 </final>

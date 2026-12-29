@@ -87,7 +87,7 @@ Cambiasso, [Riquelme, Aimar, 80], Rodr&iacute;guez, T&eacute;vez, [Messi, Cruz, 
 <arbiter> Ivanov (RU) </arbiter>
 <yellow_card team="PT"> Maniche, Petit, Figo, Ricardo, Valente </yellow_card>
 <yellow_card team="NL"> v. Bommel, Sneijder, v.d. Vaart </yellow_card>
-<stadium> N&uuml;rnberg </stadium>
+<stadium> stadium.nuremberg </stadium>
 <spectators> 41000 </spectators>
 <chronological>
 <data min="23"> 1-0 Maniche </data>
@@ -134,7 +134,7 @@ Gattuso, Pirlo, [Perrotta, Del Piero, 104], Totti, [Toni, Gilardino, 74]
 <arbiter> Larrionda (UY) </arbiter>
 <yellow_card team="FR"> Saha </yellow_card>
 <yellow_card team="PT"> Carvalho </yellow_card>
-<stadium> M&uuml;nchen </stadium>
+<stadium> stadium.munich </stadium>
 <spectators> 66000 </spectators>
 <chronological>
 <data min="33"> 1-0 Zidane (p) </data>
@@ -160,7 +160,7 @@ Ronaldo
 <arbiter> Elizondo (AR) </arbiter>
 <yellow_card team="IT"> Zambrotta </yellow_card>
 <yellow_card team="FR"> Sagnol, Mak&eacute;l&eacute;l&eacute;, Malouda </yellow_card>
-<stadium> Berlijn </stadium>
+<stadium> stadium.berlin </stadium>
 <spectators> 69000 </spectators>
 <chronological>
 <data min="7"> 0-1 Zidane (p) </data>

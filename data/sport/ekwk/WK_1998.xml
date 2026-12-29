@@ -31,7 +31,7 @@
 <NL_BE>
 <stats>
 <spectators> 75000 </spectators>
-<stadium> St-Denis </stadium>
+<stadium> stadium.stdenis </stadium>
 <chronological>
 <data min="80"> Rood: kluivert (NL) </data>
 </chronological>
@@ -109,7 +109,7 @@
 <IT_FR>
 <stats>
 <spectators> 77000 </spectators>
-<stadium> St-Denis </stadium>
+<stadium> stadium.stdenis </stadium>
 <wns_short> 3-4 </wns_short>
 <wns_long>
 FR, IT,
@@ -163,7 +163,7 @@ BR, NL,
 <FR_HR>
 <stats>
 <spectators> 76000 </spectators>
-<stadium> St-Denis </stadium>
+<stadium> stadium.stdenis </stadium>
 <chronological>
 <data min="46"> 0-1 Suker </data>
 <data min="47"> 1-1 Thuram </data>
@@ -176,7 +176,7 @@ BR, NL,
 <final>
 <NL_HR>
 <stats>
-<stadium> Parijs </stadium>
+<stadium> stadium.parcdesprinces </stadium>
 <spectators> 45500 </spectators>
 <chronological>
 <data min="13"> 0-1 Prosinecki </data>
@@ -188,7 +188,7 @@ BR, NL,
 <BR_FR>
 <stats>
 <spectators> 75000 </spectators>
-<stadium> St-Denis </stadium>
+<stadium> stadium.stdenis </stadium>
 <chronological>
 <data min="27"> 0-1 Zidane </data>
 <data min="45"> 0-2 Zidane </data>
