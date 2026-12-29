@@ -336,4 +336,11 @@
   <text key="eredivisie.20101024">Feyenoord's biggest-ever defeat in the Eredivisie</text>
   <text key="eredivisie.20230927">abandoned at 0–3; completed 3 days later behind closed doors</text>
   <text key="eredivisie.20251214">F-side empty following fireworks at previous home match</text>
+  <text key="stadium.cologne">Cologne</text>
+  <text key="stadium.parcdesprinces">Paris, Parc des Princes</text>
+  <text key="stadium.stdenis">St-Denis (Paris, Stade de France)</text>
+  <text key="stadium.lisbon">Lisbon</text>
+  <text key="stadium.brussels">Brussels</text>
+  <text key="stadium.vienna">Vienna</text>
+  <text key="stadium.athens">Athens</text>
 </translations>
