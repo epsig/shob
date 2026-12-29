@@ -160,7 +160,8 @@ namespace shob::football
             std::string dd = settings.dateFormatShort ? row.dd->toShortString() : row.dd->toString();
             if ( ! row.stadium.empty())
             {
-                dd = html::Funcs::acronym(dd, tr("footballCompetition.match.stadiumPrefix") + row.stadium);
+                const auto stadium_full_name = tr(row.stadium);
+                dd = html::Funcs::acronym(dd, tr("footballCompetition.match.stadiumPrefix") + stadium_full_name);
             }
             auto addCountry = settings.addCountry;
             std::vector<std::string> stars = { "", "" };

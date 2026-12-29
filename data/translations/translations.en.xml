@@ -343,4 +343,13 @@
   <text key="stadium.brussels">Brussels</text>
   <text key="stadium.vienna">Vienna</text>
   <text key="stadium.athens">Athens</text>
+  <text key="stadium.wembley">London (Wembley)</text>
+  <text key="stadium.milan">Milan</text>
+  <text key="stadium.munich">Munich</text>
+  <text key="stadium.warsaw">Warsaw</text>
+  <text key="stadium.bucharest">Bucharest</text>
+  <text key="stadium.berlin">Berlin</text>
+  <text key="stadium.turin">Turin</text>
+  <text key="stadium.moscow">Moscow (Luzhniki Stadium)</text>
+  <text key="stadium.prague">Prague</text>
 </translations>
