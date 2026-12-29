@@ -32,6 +32,7 @@ namespace shob::pages
         html::Settings settings;
         general::Translations translations;
         static constexpr int last_dd = 20260912;
+        std::string output_folder;
         std::string tr(const std::string& key) const;
         SportLinks FillSportLinks() const;
         general::MultipleStrings currentEventsLinks() const;

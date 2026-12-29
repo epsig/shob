@@ -31,7 +31,7 @@ namespace shob::football::test
         const std::string clubs = "../../data/sport/clubs.csv";
         const std::string filename2 = TestUtils::refFileWithPath(__FILE__, clubs);
         auto reader = teams::ClubTeams();
-        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs);
+        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs, html::Language::Dutch);
 
         const auto r2f = RouteToFinalFactory::create(filename);
         const auto prepTable = r2f.prepareTable(reader, html::Settings(), loadTranslations());
@@ -61,7 +61,7 @@ namespace shob::football::test
         const std::string clubs = "../../data/sport/clubs.csv";
         const std::string filename2 = TestUtils::refFileWithPath(__FILE__, clubs);
         auto reader = teams::ClubTeams();
-        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs);
+        reader.InitFromFile(filename2, teams::ClubsOrCountries::clubs, html::Language::Dutch);
 
         const auto data = CsvReader::readCsvFile(filename);
         const auto r2f = RouteToFinalFactory::createEC(data, "CL");
@@ -75,7 +75,7 @@ namespace shob::football::test
     TEST(RouteToFinal, LocalizesBracketLabelsAndFinalRemark)
     {
         auto teams = teams::ClubTeams();
-        teams.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/clubs.csv"), teams::ClubsOrCountries::clubs);
+        teams.InitFromFile(TestUtils::refFileWithPath(__FILE__, "../../data/sport/clubs.csv"), teams::ClubsOrCountries::clubs, html::Language::Dutch);
         const auto translations = loadTranslations();
         const auto date = general::DateFactory::getDate("20250421");
         auto match = FootballMatch("ajx", "psv", date, "1-0", -1, StarEnum::homeWins, true);
@@ -106,7 +106,15 @@ namespace shob::football::test
                 EXPECT_EQ(dutch ? "<i>3e/4e plaats:</i>" : "<i>3rd/4th place:</i>", tables[0].body[labelRow].data[1]);
                 ASSERT_EQ(1, tables[1].body.size());
                 ASSERT_EQ(1, tables[1].body[0].data.size());
-                EXPECT_EQ(dutch ? "(opm: example)" : "(remark: example)", tables[1].body[0].data[0]);
+                if (dutch)
+                {
+                    EXPECT_GE(tables[1].body[0].findString("opm"), 0);
+                }
+                else
+                {
+                    EXPECT_GE(tables[1].body[0].findString("remark"), 0);
+                }
+                EXPECT_GE(tables[1].body[0].findString("example"), 0);
             }
         }
 

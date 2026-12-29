@@ -10,7 +10,7 @@ namespace shob::pages
         auto menu = prepareTopMenu(folder);
 
         auto teams = teams::ClubTeams();
-        teams.InitFromFile(folder + "/../clubs.csv", teams::ClubsOrCountries::clubs);
+        teams.InitFromFile(folder + "/../clubs.csv", teams::ClubsOrCountries::clubs, settings.lang);
 
         auto remarks = readers::CsvAllSeasonsReader();
         remarks.init(folder + "eredivisie_remarks.csv");

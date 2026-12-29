@@ -18,7 +18,7 @@ namespace shob::pages::test
         const auto format_home_page = FormatHomePage(data_folder);
 
         const auto lines = format_home_page.getHomePage(20260913);
-        ASSERT_EQ(lines.data.size(), 74);
+        ASSERT_EQ(lines.data.size(), 75);
         EXPECT_GE(lines.findString("<html lang=\"NL\">"), 0);
         EXPECT_GE(lines.findString("US Open"), 0) << "check event US Open is found";
         EXPECT_GE(lines.findString("Prinsjesdag"), 0) << "check event Prinsjesdag is found";

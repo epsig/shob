@@ -2,6 +2,8 @@
 
 #include "../shob.general/ShobException.h"
 
+#include <iostream>
+
 namespace shob::football
 {
     using namespace shob::html;
@@ -16,7 +18,7 @@ namespace shob::football
             {
                 general::MultipleStrings data;
                 for (size_t j = 0; j < offset; j++) data.data.emplace_back("");
-                data.data.push_back( matches.matches[i].printSimple(teams, false, addCountry)) ;
+                data.data.push_back( matches.matches[i].printSimple(teams, false, addCountry, settings)) ;
                 for (size_t j = offset + 1; j < maxCols; j++) data.data.emplace_back("");
                 table.body[positions[i]] = data;
             }
@@ -33,9 +35,9 @@ namespace shob::football
                     {
                         general::MultipleStrings data;
                         for (size_t j = 0; j < offset; j++) data.data.emplace_back("");
-                        auto first = matches.matches[i].printSimple(teams, false, addCountry);
+                        auto first = matches.matches[i].printSimple(teams, false, addCountry, settings);
                         auto ii = returns.couples[i];
-                        auto second = matches.matches[ii].printSimple(teams, true, addCountry);
+                        auto second = matches.matches[ii].printSimple(teams, true, addCountry, settings);
                         data.data.push_back(first + "<br>" + second);
                         for (size_t j = offset + 1; j < maxCols; j++) data.data.emplace_back("");
                         table.body[positions[ipos]] = data;
@@ -121,14 +123,43 @@ namespace shob::football
             addOneRound(table, quarterFinal, lineNrs8, teams, offsets[2], maxCols, settings, addCountries1);
         }
 
+        auto remarks = std::vector<std::string>();
         if (!final.matches.empty())
         {
-            if (!final.matches[0].remark.empty())
+            const auto all = getAllMatches();
+            for (const auto& m : all.matches)
+            {
+                if (!m.remark.empty())
+                {
+                    auto remark_text = m.remark;
+                    if (remark_text.find("=>") != std::string::npos)
+                    {
+                        std::cout << "remark is a datastructure; not parsed yet: " << remark_text << std::endl;
+                        continue;
+                    }
+                    if (remark_text.find(" ") == std::string::npos)
+                    {
+                        remark_text = tr(remark_text);
+                    }
+                    remarks.push_back(remark_text);
+                }
+            }
+
+            if (!remarks.empty())
             {
                 auto table2 = TableContent();
+                auto remark_text = "(" + tr("routeToFinal.remark") + ": ";
+                for (size_t i = 0; i < remarks.size(); ++i)
+                {
+                    if (i > 0)
+                    {
+                        remark_text += " <br> ";
+                    }
+                    remark_text += remarks[i];
+                }
+                remark_text += ")";
                 general::MultipleStrings s;
-                auto remark = "(" + tr("routeToFinal.remark") + ": " + final.matches[0].remark + ")";
-                s.addContent(remark);
+                s.addContent(remark_text);
                 table2.body.push_back(s);
                 table2.colWidths = { static_cast<int>(maxCols) };
                 if (maxCols == 3)
@@ -137,10 +168,11 @@ namespace shob::football
                 }
                 else
                 {
-                    table.colWidths = {1, 1, 1, 1};
+                    table.colWidths = { 1, 1, 1, 1 };
                 }
                 return { table, table2 };
-            }
+            }   
+
         }
 
         return { table };

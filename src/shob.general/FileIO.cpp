@@ -1,4 +1,5 @@
 #include "FileIO.h"
+#include "ShobException.h"
 #include <fstream>
 
 namespace shob::general
@@ -24,9 +25,16 @@ namespace shob::general
     void FileIO::writeToFile(const std::string& path, const MultipleStrings& data)
     {
         auto fileOut = std::ofstream(path);
-        for (const auto& row : data.data)
+        if (fileOut.is_open())
         {
-            fileOut << row << std::endl;
+            for (const auto& row : data.data)
+            {
+                fileOut << row << std::endl;
+            }
+        }
+        else
+        {
+            throw ShobException("Could not open file for writing: " + path);
         }
     }
 }

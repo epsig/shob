@@ -16,7 +16,7 @@ namespace shob::pages
     void FormatKlaverjas::rebuildKlaverjas(std::string_view type, std::string_view location)
     {
         const auto content = type == "klein" ? getKlaverjasKleinScherm(location) : getKlaverjas(type, location);
-        const auto filename = "../pages/kj_" + std::string(type) + "_" + std::string(location) + ".html";
+        const auto filename = output_folder + "kj_" + std::string(type) + "_" + std::string(location) + ".html";
         UpdateIfDifferent::update(filename, content);
     }
 
@@ -78,7 +78,7 @@ namespace shob::pages
     void FormatKlaverjas::rebuildFaq()
     {
         auto pageContent = getFaq();
-        UpdateIfDifferent::update("../pages/klaverjas_faq.html", pageContent);
+        UpdateIfDifferent::update(output_folder + "klaverjas_faq.html", pageContent);
     }
 
     general::MultipleStrings FormatKlaverjas::getFaq()

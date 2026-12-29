@@ -174,10 +174,14 @@ namespace shob::pages
         return table.buildTable(prepTable);
     }
 
-    std::string FormatEc::getRemarks(const std::string& part, const std::string& group, const std::vector<std::vector<std::string>>& extraU2s)
+    std::string FormatEc::getRemarks(const std::string& part, const std::string& group, const std::vector<std::vector<std::string>>& extraU2s) const
     {
         std::string remarks;
         std::string key = "remark_" + part + "_" + group;
+        if (settings.lang == Language::English)
+        {
+            key += "_UK";
+        }
         for (const auto& row : extraU2s)
         {
             if (row[0] == key)
@@ -436,6 +440,7 @@ namespace shob::pages
 
         auto hb = HeadBottomInput(dd);
         hb.css = StyleSheetType::SeparateFile;
+        hb.lang = settings.lang;
         std::swap(hb.title, title);
         std::swap(hb.body, out);
 

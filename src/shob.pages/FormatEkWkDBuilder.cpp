@@ -21,7 +21,7 @@ namespace shob::pages
         players.initFromFile(filename);
 
         auto national_teams = teams::ClubTeams();
-        national_teams.InitFromFile(dataFolder + "/landcodes.csv", teams::ClubsOrCountries::countries);
+        national_teams.InitFromFile(dataFolder + "/landcodes.csv", teams::ClubsOrCountries::countries, settings.lang);
 
         auto menu = prepareTopMenu(data_folder_ek_wk);
 

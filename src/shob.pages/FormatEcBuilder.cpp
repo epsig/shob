@@ -21,11 +21,11 @@ namespace shob::pages
         remarks.init(dataFolder + "/europacup/europacup_remarks.csv");
 
         auto national_teams = teams::NationalTeams();
-        national_teams.InitFromFile(dataFolder + "/landcodes.csv");
+        national_teams.InitFromFile(dataFolder + "/landcodes.csv", settings.lang);
 
         auto teams = teams::ClubTeams();
         auto file2 = dataFolder + "/clubs.csv";
-        teams.InitFromFile(file2, teams::ClubsOrCountries::clubs);
+        teams.InitFromFile(file2, teams::ClubsOrCountries::clubs, settings.lang);
         teams.AddLandCodes(national_teams);
 
         auto archive = general::Glob::list(dataFolder + "/europacup", "europacup_[0-9].*csv");

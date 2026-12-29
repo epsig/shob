@@ -40,7 +40,7 @@ namespace shob::pages
 
         auto teams = teams::ClubTeams();
         const auto file = getClubsFile(dataFolder, sportDataFolder);
-        teams.InitFromFile(file, teams::ClubsOrCountries::clubs);
+        teams.InitFromFile(file, teams::ClubsOrCountries::clubs, settings.lang);
 
         auto fileSummary = StatFilesSummary();
 

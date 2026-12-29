@@ -47,14 +47,14 @@ CL,4f,DEbmn,G1cls,20050412,3-2,1,,
 CL,4f,G1lvp,ITjuv,20050405,2-1,-1,,
 CL,4f,ITjuv,G1lvp,20050413,0-0,1,,
 CL,4f,ITmln,ITiml,20050406,2-0,-1,,
-CL,4f,ITiml,ITmln,20050412,0-3,1,,return gestaakt wegens vuurwerp bij 0-1
+CL,4f,ITiml,ITmln,20050412,0-3,1,,CL.20050412
 CL,4f,FRoly,NLpsv,20050405,1-1,-1,,
 CL,4f,NLpsv,FRoly,20050413,1-1,6,,
 CL,2f,G1cls,G1lvp,20050427,0-0,-1,,
-CL,2f,G1lvp,G1cls,20050503,1-0,2,,doelpunt Liverpool amper over de lijn
+CL,2f,G1lvp,G1cls,20050503,1-0,2,,CL.20050503
 CL,2f,ITmln,NLpsv,20050426,2-0,-1,,
 CL,2f,NLpsv,ITmln,20050504,3-1,1,,
-CL,f,G1lvp,ITmln,20050525,3-3,5,Istanbul,ruststand finale: 0-3 voor AC Milan
+CL,f,G1lvp,ITmln,20050525,3-3,5,Istanbul,CL.20050525
 UEFAcup,round1,NLutr,SEdjg,20040916,4-0,-1,,
 UEFAcup,round1,SEdjg,NLutr,20040930,3-0,1,,
 UEFAcup,round1,NOodg,NLfyn,20040916,0-1,-1,,

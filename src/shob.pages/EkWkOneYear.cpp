@@ -28,17 +28,43 @@ namespace shob::pages
 
     std::vector<PageBlock> EkWkOneYear::getAllPageBlocks(int& dd)
     {
-        auto pageBlocks = std::vector<PageBlock>(5);
-        pageBlocks[0] = getLast16(dd);
-        pageBlocks[1] = getRound2(dd);
-        pageBlocks[2] = getGroupResults(dd);
-        pageBlocks[3] = getStats();
-        pageBlocks[4] = getTopscorers();
+        auto pageBlocks = std::vector<PageBlock>(6);
+        pageBlocks[0] = getSummary();
+        pageBlocks[1] = getLast16(dd);
+        pageBlocks[2] = getRound2(dd);
+        pageBlocks[3] = getGroupResults(dd);
+        pageBlocks[4] = getStats();
+        pageBlocks[5] = getTopscorers();
         if (reader.isReady())
         {
             pageBlocks.push_back(printExtras());
         }
         return pageBlocks;
+    }
+
+    PageBlock EkWkOneYear::getSummary()
+    {
+        auto key = "summary_" + settings.langCode();
+        auto lines = MultipleStrings();
+        for (const auto& row : current_remarks)
+        {
+            if (row[0] == key)
+            {
+                lines.addContent(row[1]);
+            }
+        }
+        
+        auto ret_val = PageBlock();
+        if (!lines.data.empty())
+        {
+            ret_val.data.addContent("<p id=\"summary\"> </p>");
+            ret_val.data.addContent("<h2> " + tr("ekwk.summary.title") + " </h2>");
+            ret_val.data.addContent(lines);
+            ret_val.data.addContent("<hr>");
+            ret_val.linkName = "summary";
+            ret_val.description = tr("ekwk.summary.description");
+        }
+        return ret_val;
     }
 
     PageBlock EkWkOneYear::getRound2(int& dd) const
@@ -269,9 +295,10 @@ namespace shob::pages
         for (const auto& [time, remark] : games)
         {
             const auto trimmed = StringUtils::trim(remark, " ");
-            const auto splitted = readers::CsvReader::split(trimmed, " ");
+            auto splitted = readers::CsvReader::split(trimmed, " ");
             if (trimmed.starts_with("Rood"))
             {
+                splitted.column[0] = tr("ekwk.extra.red2");
                 std::string line = time + "'";
                 for (size_t i = 1; i < splitted.column.size(); i++)
                 {
@@ -286,6 +313,21 @@ namespace shob::pages
                 {
                     auto expanded = players.expand(splitted.column[1]);
                     return_value.addContent(std::format("{}' {} {}<br>", time, splitted.column[0], expanded));
+                }
+                else if (splitted.column.back() == "(ed)")
+                {
+                    std::string scorer;
+                    for (size_t i = 1; i + 1 < splitted.column.size(); ++i)
+                    {
+                        if (i > 1)
+                        {
+                            scorer += " ";
+                        }
+                        scorer += splitted.column[i];
+                    }
+                    auto expanded = players.expand(scorer);
+                    auto owngoal = tr("ekwk.extra.ownGoal");
+                    return_value.addContent(std::format("{}' {} {} ({}) <br>", time, splitted.column[0], expanded, owngoal));
                 }
                 else if (splitted.column.back() == "(p)")
                 {

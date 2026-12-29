@@ -129,6 +129,7 @@ namespace shob::pages
 
         auto hb = HeadBottomInput(dd);
         hb.title = tr("nl.page.title") + " " + season.toString();
+        hb.lang = settings.lang;
         hb.css = StyleSheetType::SeparateFile;
         std::swap(hb.body, out);
 
@@ -214,9 +215,10 @@ namespace shob::pages
         retval.data.addContent(content);
 
         auto opms = MultipleStrings();
+        const std::string key = (settings.lang == html::Language::Dutch ? "opm":  "remark");
         for (const auto& row: remarks_this_season)
         {
-            if (row[0] == "opm") opms.addContent(row[1]);
+            if (row[0] == key) opms.addContent(row[1]);
         }
         if (!opms.data.empty())
         {

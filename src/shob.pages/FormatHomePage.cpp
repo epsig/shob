@@ -23,7 +23,8 @@ namespace shob::pages
     void FormatHomePage::rebuildHomePage(const int dd) const
     {
         const auto page = getHomePage(dd);
-        html::UpdateIfDifferent::update("../pages/index.html", page);
+        const std::string output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages/en/");
+        html::UpdateIfDifferent::update(output_folder + "index.html", page);
     }
 
     MultipleStrings FormatHomePage::getHomePage(const int dd) const
@@ -33,8 +34,26 @@ namespace shob::pages
         auto block_top_left = blockTopLeft();
         auto block_bottom_right = blockBottomRight();
 
-        auto top = html::Table::yellowRed(block_top_left, current_events, tr("home.section.thisSite"), tr("home.section.current"));
-        auto bottom = html::Table::yellowRed(content, block_bottom_right, tr("home.section.sportAndGames"), tr("home.section.links"));
+        MultipleStrings top;
+        if (settings.lang == html::Language::Dutch)
+        {
+            top = html::Table::yellowRed(block_top_left, current_events, tr("home.section.thisSite"), tr("home.section.current"));
+        }
+        else
+        {
+            // English version does not have current events
+            top = html::Table::yellowRed(block_top_left, tr("home.section.thisSite"));
+        }
+        MultipleStrings bottom;
+        if (settings.lang == html::Language::Dutch)
+        {
+            bottom = html::Table::yellowRed(content, block_bottom_right, tr("home.section.sportAndGames"), tr("home.section.links"));
+        }
+        else
+        {
+            // English version does not have links
+            bottom = html::Table::yellowRed(content, tr("home.section.sportAndGames"));
+        }
 
         auto hb = HeadBottomInput(dd);
         hb.lang = settings.lang;
@@ -120,6 +139,8 @@ namespace shob::pages
         return_value.addContent("<button class=\"button\" type=\"submit\">" + tr("home.search.button") + "</button>");
         return_value.addContent("</form>");
         return_value.addContent("</li>");
+        const std::string path = (settings.lang == html::Language::Dutch ? "en/" : "../");
+        return_value.addContent("<li> <a href=\"" + path + "index.html\">" + tr("home.site.switch_language") + "</a> </li>");
         return_value.addContent("</ul>");
         return return_value;
     }

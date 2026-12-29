@@ -24,6 +24,7 @@ namespace shob::pages
               { std::filesystem::path(data_folder) / "translations" }, {
               "../../data/translations", "../../../data/translations", "../../../../data/translations" }))
     {
+        output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages/en/");
     }
 
     std::string FormatRest::tr(const std::string& key) const
@@ -34,7 +35,7 @@ namespace shob::pages
     void FormatRest::rebuildAsciiCodes() const
     {
         const auto page = getAsciiCodes();
-        html::UpdateIfDifferent::update("../pages/tmp_ascii_codes.html", page);
+        html::UpdateIfDifferent::update(output_folder + "tmp_ascii_codes.html", page);
     }
 
     general::MultipleStrings FormatRest::getAsciiCodes() const
@@ -54,10 +55,10 @@ namespace shob::pages
             content.body.push_back(std::move(row));
         }
 
-        auto settings = html::Settings();
         auto hb = HeadBottomInput(20261023);
         hb.title = tr("rest.ascii.pageTitle");
         hb.css = StyleSheetType::SeparateFile;
+        hb.lang = settings.lang;
         hb.body = html::Table(settings).buildTable(std::vector<html::TableContent>{ content });
         return HeadBottom::getPage(hb);
     }
@@ -65,7 +66,7 @@ namespace shob::pages
     void FormatRest::rebuildLetters() const
     {
         const auto page = getLetters();
-        html::UpdateIfDifferent::update("../pages/anybrowser.html", page);
+        html::UpdateIfDifferent::update(output_folder + "anybrowser.html", page);
     }
 
     general::MultipleStrings FormatRest::getLetters() const
@@ -114,6 +115,7 @@ namespace shob::pages
         }
         hb.body.addContent("</table>");
         hb.css = StyleSheetType::SeparateFile;
+        hb.lang = settings.lang;
         return HeadBottom::getPage(hb);
     }
 
@@ -125,7 +127,7 @@ namespace shob::pages
         } [type] ;
 
         const auto page = getTechDoc(type_str, type, dd);
-        html::UpdateIfDifferent::update("../pages/" + type_str, page);
+        html::UpdateIfDifferent::update(output_folder + type_str, page);
     }
 
     general::MultipleStrings FormatRest::getTechDoc(const std::string& type_str, const TechDocType type, const int dd) const
@@ -150,7 +152,7 @@ namespace shob::pages
     void FormatRest::rebuildEpsig(const int dd) const
     {
         const auto page = getEpsig(dd);
-        html::UpdateIfDifferent::update("../pages/epsig.html", page);
+        html::UpdateIfDifferent::update(output_folder + "epsig.html", page);
     }
 
     general::MultipleStrings FormatRest::getEpsig(const int dd) const
@@ -173,7 +175,7 @@ namespace shob::pages
     void FormatRest::rebuildStats(const int dd) const
     {
         const auto page = getStats(dd);
-        html::UpdateIfDifferent::update("../pages/stats.html", page);
+        html::UpdateIfDifferent::update(output_folder + "stats.html", page);
     }
 
     general::MultipleStrings FormatRest::getStats(const int dd) const
@@ -322,4 +324,52 @@ namespace shob::pages
         return HeadBottom::getPage(hb);
     }
 
+    void FormatRest::rebuildReactie()
+    {
+        auto pageContent = getReactie();
+        UpdateIfDifferent::update(output_folder + "reactie.html", pageContent);
+    }
+
+    general::MultipleStrings FormatRest::getReactie()
+    {
+        auto content = FileIO::readFile(std::format("include/reactie_{}.html", settings.langCode()));
+
+        auto ml = MultipleStrings();
+        ml.addContent(content);
+        auto hb = HeadBottomInput(20261224);
+        hb.title = tr("rest.reactie.pageTitle");
+        hb.css = StyleSheetType::SeparateFile;
+        hb.copyTitleToH1 = false;
+        hb.footerStyle = FooterStyle::New;
+        hb.body = Table::yellowRed(ml, hb.title);
+        hb.pageInFooter = "mail-me";
+        hb.lang = settings.lang;
+        auto pageContent = HeadBottom::getPage(hb);
+        return pageContent;
+    }
+
+    void FormatRest::rebuildPhDThesis()
+    {
+        auto pageContent = getPhDThesis();
+        const auto filename = settings.lang == html::Language::Dutch ? "samenvatting_proefschrift" : "summary_phd_thesis";
+        UpdateIfDifferent::update(output_folder + filename + ".html", pageContent);
+    }
+
+    general::MultipleStrings FormatRest::getPhDThesis()
+    {
+        const auto filename = settings.lang == html::Language::Dutch ? "samenvatting_proefschrift" : "summary_phd_thesis";
+        auto content = FileIO::readFile(std::format("include/{}.html", filename));
+
+        auto ml = MultipleStrings();
+        ml.addContent(content);
+        auto hb = HeadBottomInput(20261225);
+        hb.title = tr("rest.phd_thesis.pageTitle");
+        hb.css = StyleSheetType::SeparateFile;
+        hb.copyTitleToH1 = false;
+        hb.footerStyle = FooterStyle::PhDThesis;
+        hb.body = Table::yellowRed(ml, hb.title);
+        hb.lang = settings.lang;
+        auto pageContent = HeadBottom::getPage(hb);
+        return pageContent;
+    }
 }

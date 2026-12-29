@@ -1,4 +1,5 @@
 #include "Topscorers.h"
+#include <format>
 
 namespace shob::football
 {
@@ -51,6 +52,12 @@ namespace shob::football
             if (row.rank == 1)
             {
                 name = "<b>" + name + "</b>";
+            }
+            else if (name == "9 others")
+            {
+                constexpr int numOthers = 9; // TODO: this should be read from the data, but for now we hardcode it
+                name = std::vformat(tr("topscorers.others.name"), std::make_format_args(numOthers));
+                team = tr("topscorers.others.team");
             }
             data.data = { std::to_string(row.rank), name + " (" + team + ")", std::to_string(row.goals) };
             table.body.push_back(data);

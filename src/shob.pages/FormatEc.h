@@ -42,7 +42,7 @@ namespace shob::pages
         static general::UniqueStrings getGroups(const std::string& part, const readers::CsvContent& data);
         static general::UniqueStrings getQualifiers(const std::string& part, const readers::CsvContent& data);
         static general::UniqueStrings getXtra(const std::string& part, const readers::CsvContent& data);
-        static std::string getRemarks(const std::string& part, const std::string& group, const std::vector<std::vector<std::string>>& extraU2s);
+        std::string getRemarks(const std::string& part, const std::string& group, const std::vector<std::vector<std::string>>& extraU2s) const;
         general::MultipleStrings getInternalLinks(const std::vector<std::string>& ECparts, const readers::CsvContent& csvData) const;
         std::vector<std::vector<std::string>> readExtras(const general::Season& season, WnsEc& wns_cl, general::MultipleStrings& summary) const;
         static bool hasFinal(const std::string& part, const readers::CsvContent& csvData);

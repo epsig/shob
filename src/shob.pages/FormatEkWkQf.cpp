@@ -29,14 +29,14 @@ namespace shob::pages
 
     std::string FormatEkWkQf::getOutputFilename(const std::string& folder, const int year) const
     {
-        constexpr auto fmt_outfile = "../pages/sport_voetbal_{}_{}_voorronde.html";
+        const auto fmt_outfile = folder + "/sport_voetbal_{}_{}_voorronde.html";
 
         switch (year % 4)
         {
         case 0:
-            return std::format(fmt_outfile, "EK", year);
+            return std::vformat(fmt_outfile, std::make_format_args("EK", year));
         case 2:
-            return std::format(fmt_outfile, "WK", year);
+            return std::vformat(fmt_outfile, std::make_format_args("WK", year));
         default:
             return "";
         }
@@ -180,6 +180,7 @@ namespace shob::pages
         auto hb = HeadBottomInput(dd);
         hb.title = tr("qf.page.title") + " " + ekwk.shortNameUpper() + " " + tr("qf.page.football") + " " + std::to_string(year) + " " + tr("qf.submenu.in") + " " + organizingCountries.at(ekwk.shortNameWithYear());
         hb.css = StyleSheetType::SeparateFile;
+        hb.lang = settings.lang;
         std::swap(hb.body, retVal);
 
         return HeadBottom::getPage(hb);

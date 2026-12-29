@@ -7,6 +7,7 @@
 #include "../shob.html/List.h"
 #include "../shob.html/Table.h"
 #include "../shob.general/ShobException.h"
+#include <format>
 
 namespace shob::pages
 {
@@ -17,6 +18,7 @@ namespace shob::pages
     FormatBookmarks::FormatBookmarks(const std::string& folder, const int dd, const html::Settings& settings)
         : bookmarks(folder), dd(dd), folder(folder), settings(settings), translations(TranslationLoader::loadForDataFolder(folder))
     {
+        output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages/en/");
     }
 
     std::string FormatBookmarks::tr(const std::string& key) const
@@ -30,11 +32,11 @@ namespace shob::pages
 
         if (is_tmp)
         {
-            UpdateIfDifferent::update("../pages/tmp_bookmarks_" + page + ".html", pageContent);
+            UpdateIfDifferent::update(output_folder + "tmp_bookmarks_" + page + ".html", pageContent);
         }
         else
         {
-            UpdateIfDifferent::update("../pages/bookmarks_" + page + ".html", pageContent);
+            UpdateIfDifferent::update(output_folder + "bookmarks_" + page + ".html", pageContent);
         }
     }
 
@@ -151,7 +153,7 @@ namespace shob::pages
     void FormatBookmarks::rebuildOwnSportLinks() const
     {
         auto pageContent = getOwnSportLinks();
-        UpdateIfDifferent::update("../pages/sport.html", pageContent);
+        UpdateIfDifferent::update(output_folder + "sport.html", pageContent);
     }
 
     MultipleStrings FormatBookmarks::getOwnSportLinks() const
@@ -173,7 +175,15 @@ namespace shob::pages
         content.addContent("<a href=\"sport_voetbal_nl_uit_thuis.html\">" + tr("bookmarks.sport.homeAwayStandings") + "</a>.");
         content.addContent("</li> <li> " + tr("bookmarks.sport.olympicSkatingResults") + ":");
         content.addContentReversed(links.os);
-        content.addContent("</li> <li>" + tr("bookmarks.sport.seeAlso") + ": <a href=\"bookmarks_sport.html\">" + tr("bookmarks.sport.links") + "</a> </li> </ul>");
+        if (settings.lang == html::Language::Dutch)
+        {
+            content.addContent("</li> <li>" + tr("bookmarks.sport.seeAlso") + ": <a href=\"bookmarks_sport.html\">" + tr("bookmarks.sport.links") + "</a> </li> </ul>");
+        }
+        else
+        {
+            // In English, we do not have the other links, so we only show the sport links.
+            content.addContent("</li> </ul>");
+        }
 
         auto hb = HeadBottomInput(last_dd);
         hb.lang = settings.lang;
@@ -190,7 +200,7 @@ namespace shob::pages
     void FormatBookmarks::rebuildOverzicht() const
     {
         auto pageContent = getOverzicht();
-        UpdateIfDifferent::update("../pages/overzicht.html", pageContent);
+        UpdateIfDifferent::update(output_folder + "overzicht.html", pageContent);
     }
 
     MultipleStrings FormatBookmarks::getOverzicht() const
@@ -200,9 +210,14 @@ namespace shob::pages
         MultipleStrings content;
         content.addContent("<ol> <li>" + tr("bookmarks.overview.general") + ": <a href=\"../pages//index.html\">" + tr("bookmarks.overview.homePage") + "</a> </li>");
         content.addContent("<ol> <li><a href=\"klaverjas_faq.html\">" + tr("bookmarks.overview.klaverjasGame") + "</a></li>");
-        content.addContent("<li><a href=\"anybrowser.html\">" + tr("bookmarks.overview.specialCharacters") + "</a> " + tr("bookmarks.list.and") + " <a href=\"tmp_ascii_codes.html\">" + tr("bookmarks.overview.asciiCodes") + "</a></li>");
-        content.addContent("<li><a href=\"cv.html\">" + tr("bookmarks.overview.myCv") + "</a></li>");
-        content.addContent("<li><a href=\"samenvatting_proefschrift.html\">" + tr("bookmarks.overview.thesisSummary") + "</a></li>");
+        if (settings.lang == html::Language::Dutch)
+        {
+            content.addContent("<li><a href=\"anybrowser.html\">" + tr("bookmarks.overview.specialCharacters") + "</a> " + tr("bookmarks.list.and") + " <a href=\"tmp_ascii_codes.html\">" + tr("bookmarks.overview.asciiCodes") + "</a></li>");
+            content.addContent("<li><a href=\"cv.html\">" + tr("bookmarks.overview.myCv") + "</a></li>");
+        }
+
+        const std::string filename_phd = settings.lang == html::Language::Dutch ? "samenvatting_proefschrift" : "summary_phd_thesis";
+        content.addContent("<li><a href=\"" + filename_phd + ".html\">" + tr("bookmarks.overview.thesisSummary") + "</a></li>");
         content.addContent("<li><a href=\"reactie.html\">" + tr("bookmarks.overview.feedbackRequest") + "</a></li>");
         content.addContent("<li>" + tr("bookmarks.overview.technicalDocumentation") + ": <a href=\"tech_doc_kj_" + settings.langCode() + ".html\">" + tr("bookmarks.overview.klaverjas") + "</a> " + tr("bookmarks.list.and") + " <a href=\"tech_doc_shob_" + settings.langCode() + ".html\">shob</a>.</li> </ol>");
 
@@ -224,10 +239,17 @@ namespace shob::pages
         content.addContentReversed(links.ekwk_D);
         content.addContent("</li> </ol>");
 
-        content.addContent("<li>" + tr("bookmarks.overview.bookmarks") + ": <ol> <li> <a href=\"bookmarks_sport.html\">" + tr("bookmarks.overview.sportCategory") + "</a>, ");
-        content.addContent("<a href=\"bookmarks_treinen.html\">" + tr("bookmarks.overview.trains") + "</a>, ");
-        content.addContent("<a href=\"bookmarks_media.html\">" + tr("bookmarks.overview.media") + "</a> " + tr("bookmarks.list.and") + " ");
-        content.addContent("<a href=\"bookmarks_computers.html\">" + tr("bookmarks.overview.computersAndInternet") + "</a>.</li> </ol> </ol>");
+        content.addContent("<li>" + tr("bookmarks.overview.bookmarks") + ": <ol> <li> <a href=\"bookmarks_sport.html\">" + tr("bookmarks.overview.sportCategory") + "</a> ");
+        if (settings.lang == html::Language::Dutch)
+        {
+            content.addContent(", <a href=\"bookmarks_treinen.html\">" + tr("bookmarks.overview.trains") + "</a>, ");
+            content.addContent("<a href=\"bookmarks_media.html\">" + tr("bookmarks.overview.media") + "</a> " + tr("bookmarks.list.and") + " ");
+            content.addContent("<a href=\"bookmarks_computers.html\">" + tr("bookmarks.overview.computersAndInternet") + "</a>");
+        }
+        content.addContent(".</li> </ol>");
+        auto language_switch = std::format("<a href=\"{}\"> {} </a> </li>", tr("bookmarks.switch.language2"), tr("bookmarks.switch.language1"));
+        content.addContent("<li> " + language_switch + " </li>");
+        content.addContent("</ol>");
 
         auto hb = HeadBottomInput(last_dd);
         hb.lang = settings.lang;

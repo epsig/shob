@@ -60,6 +60,7 @@ namespace shob::pages
         return_value.addContent(part3);
 
         auto hb = HeadBottomInput(findDate(remarks));
+        hb.lang = settings.lang;
         hb.title = findTitle(remarks);
         hb.css = StyleSheetType::SeparateFile;
         std::swap(hb.body, return_value);
@@ -212,11 +213,12 @@ namespace shob::pages
         throw general::ShobException("Date not found in remarks");
     }
 
-    std::string FormatOs::findTitle(const std::vector<std::vector<std::string>>& remarks)
+    std::string FormatOs::findTitle(const std::vector<std::vector<std::string>>& remarks) const
     {
+        const auto key = std::format("title_{}", settings.langCode());
         for (const auto& row : remarks)
         {
-            if (row[0] == "title") return row[1];
+            if (row[0] == key) return row[1];
         }
         return "";
     }

@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "../shob.general/Glob.h"
+#include "../shob.general/Translations.h"
 
 namespace shob::pages
 {
@@ -21,11 +22,12 @@ namespace shob::pages
         players.initFromFile(filename);
 
         auto national_teams = teams::ClubTeams();
-        national_teams.InitFromFile(dataFolder + "/landcodes.csv", teams::ClubsOrCountries::countries);
+        national_teams.InitFromFile(dataFolder + "/landcodes.csv", teams::ClubsOrCountries::countries, settings.lang);
 
         auto menu = prepareTopMenu(data_folder_ek_wk);
 
-        auto retval = FormatEkWk(dataFolder, national_teams, settings, remarks, topScorers, players, menu);
+        auto translations = general::TranslationLoader::loadForDataFolder(dataFolder);
+        auto retval = FormatEkWk(dataFolder, national_teams, settings, remarks, topScorers, players, menu, std::move(translations));
         return retval;
     }
 

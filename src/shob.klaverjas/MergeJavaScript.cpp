@@ -7,9 +7,10 @@ namespace shob::klaverjas
 {
     using namespace shob::general;
 
-    void MergeJavaScript::mergeFiles(const std::string& displayType)
+    void MergeJavaScript::mergeFiles(const std::string& displayType, const shob::html::Settings& settings)
     {
-        auto outputFile = "../pages/include/kj_code_" + displayType + ".js";
+        const std::string output_folder = (settings.lang == shob::html::Language::Dutch ? "../pages/" : "../pages/en/");
+        auto outputFile = output_folder + "include/kj_code_" + displayType + ".js";
         auto inputFiles = std::vector<std::string>{
             "web_kj_main.js", "tools.js", "OTimer.js", "OHelp.js", "OSetAnalyse.js",
             "OKaart.js", "OBasicRules.js", "OStack.js", "OStrategy.js", "OEnvironment.js", "OScore.js",
