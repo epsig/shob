@@ -29,7 +29,7 @@ namespace shob::football
         FootballCompetition bronze;
         static void addOneRound(html::TableContent& table, const FootballCompetition& matches, const std::vector<int>& positions,
             const teams::ClubTeams& teams, const size_t offset, const size_t maxCols, const html::Settings& settings,
-            const std::vector<html::AddCountryType>& addCountry);
+            const std::vector<html::AddCountryType>& addCountry, const general::Translations& translations);
     };
 
 }

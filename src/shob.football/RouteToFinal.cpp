@@ -10,7 +10,7 @@ namespace shob::football
 
     void RouteToFinal::addOneRound(TableContent& table, const FootballCompetition& matches,
         const std::vector<int>& positions, const teams::ClubTeams& teams, const size_t offset, const size_t maxCols,
-        const Settings& settings, const std::vector<AddCountryType>& addCountry)
+        const Settings& settings, const std::vector<AddCountryType>& addCountry, const general::Translations& translations)
     {
         if (matches.matches.size() == positions.size())
         {
@@ -18,7 +18,7 @@ namespace shob::football
             {
                 general::MultipleStrings data;
                 for (size_t j = 0; j < offset; j++) data.data.emplace_back("");
-                data.data.push_back( matches.matches[i].printSimple(teams, false, addCountry, settings)) ;
+                data.data.push_back( matches.matches[i].printSimple(teams, false, addCountry, settings, translations)) ;
                 for (size_t j = offset + 1; j < maxCols; j++) data.data.emplace_back("");
                 table.body[positions[i]] = data;
             }
@@ -35,9 +35,9 @@ namespace shob::football
                     {
                         general::MultipleStrings data;
                         for (size_t j = 0; j < offset; j++) data.data.emplace_back("");
-                        auto first = matches.matches[i].printSimple(teams, false, addCountry, settings);
+                        auto first = matches.matches[i].printSimple(teams, false, addCountry, settings, translations);
                         auto ii = returns.couples[i];
-                        auto second = matches.matches[ii].printSimple(teams, true, addCountry, settings);
+                        auto second = matches.matches[ii].printSimple(teams, true, addCountry, settings, translations);
                         data.data.push_back(first + "<br>" + second);
                         for (size_t j = offset + 1; j < maxCols; j++) data.data.emplace_back("");
                         table.body[positions[ipos]] = data;
@@ -104,23 +104,23 @@ namespace shob::football
         std::string keep;
         if ( ! bronze.matches.empty())
         {
-            addOneRound(table, bronze, lineNrs2, teams, offsets[0], maxCols, settings, addCountries2);
+            addOneRound(table, bronze, lineNrs2, teams, offsets[0], maxCols, settings, addCountries2, translations);
             keep = table.body[lineNrs2[0]].data[offsets[0]];
         }
-        addOneRound(table, final, lineNrs2, teams, offsets[0], maxCols, settings, addCountries2);
+        addOneRound(table, final, lineNrs2, teams, offsets[0], maxCols, settings, addCountries2, translations);
         if ( ! keep.empty())
         {
             table.body[lineNrs2[0]].data[1] = keep;
         }
-        addOneRound(table, semiFinal, lineNrs4, teams, offsets[1], maxCols, settings, addCountries2);
+        addOneRound(table, semiFinal, lineNrs4, teams, offsets[1], maxCols, settings, addCountries2, translations);
         if (!last16.matches.empty())
         {
-            addOneRound(table, quarterFinal, lineNrs8, teams, offsets[2], maxCols, settings, addCountries2);
-            addOneRound(table, last16, lineNrs16, teams, offsets[3], maxCols, settings, addCountries1);
+            addOneRound(table, quarterFinal, lineNrs8, teams, offsets[2], maxCols, settings, addCountries2, translations);
+            addOneRound(table, last16, lineNrs16, teams, offsets[3], maxCols, settings, addCountries1, translations);
         }
         else
         {
-            addOneRound(table, quarterFinal, lineNrs8, teams, offsets[2], maxCols, settings, addCountries1);
+            addOneRound(table, quarterFinal, lineNrs8, teams, offsets[2], maxCols, settings, addCountries1, translations);
         }
 
         auto remarks = std::vector<std::string>();

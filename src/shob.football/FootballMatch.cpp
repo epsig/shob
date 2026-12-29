@@ -44,8 +44,14 @@ namespace shob::football
     }
 
     std::string FootballMatch::printSimple(const teams::ClubTeams& teams, const bool isReturn,
-        const std::vector<html::AddCountryType>& addCountry, const html::Settings& settings) const
+        const std::vector<html::AddCountryType>& addCountry, const html::Settings& settings,
+        const general::Translations& translations) const
     {
+        const auto tr = [&settings, &translations](const std::string& key)
+            {
+                return translations.translate(settings.langCode(), key);
+            };
+
         std::vector expanded = { teams.expand(team1, addCountry[0]), teams.expand(team2, addCountry[1])};
         auto index = winner();
         if (index >= 0)
@@ -67,7 +73,8 @@ namespace shob::football
         if ( ! stadium.empty())
         {
             const std::string at = (settings.lang == html::Language::English ? "at" : "te");
-            datum = html::Funcs::acronym(datum, at + ": " + stadium);
+            auto stadium_full_name = tr(stadium);
+            datum = html::Funcs::acronym(datum, at + ": " + stadium_full_name);
         }
         if (link_name.empty())
         {

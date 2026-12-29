@@ -279,6 +279,7 @@ namespace shob::pages
         if (!stadium.empty() && !spectators.empty())
         {
             stadium = StringUtils::trim(stadium, " ");
+            stadium = tr(stadium);
             spectators = StringUtils::trim(spectators, " ");
             return_value.addContent(std::format("{} {} {} {} {}. <br>", tr("ekwk.extra.playedAt"), stadium,
                 tr("ekwk.extra.for"), spectators, tr("ekwk.extra.spectators")));
