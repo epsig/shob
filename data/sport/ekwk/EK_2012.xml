@@ -42,7 +42,7 @@
  <data min="69"> Rood: Szczesny </data>
  <data min="71"> Karagounis mist strafschop </data>
 </chronological>
-<arbiter> Velasco (Spa) </arbiter>
+<arbiter> Velasco (ES) </arbiter>
 <spectators> 56070 </spectators>
 <yellow_card team="PL"> - </yellow_card>
 <yellow_card team="GR"> Holebas, Karagounis </yellow_card>
@@ -74,7 +74,7 @@ Samaras
  <data min="79"> 3-1 Dzagojev </data>
  <data min="82"> 4-1 Pavljoetsjenko </data>
 </chronological>
-<arbiter> Webb (Eng) </arbiter>
+<arbiter> Webb (ENG) </arbiter>
 <spectators> 40803 </spectators>
 <line_up team="RU">
 Malafejev, Anjoekov,
@@ -100,7 +100,7 @@ Pilar, Baro  (Lafata/85)
 <chronological>
 <data min="24"> 0-1 Krohn-Dehli </data>
 </chronological>
-<arbiter> Skomina (Slo) </arbiter>
+<arbiter> Skomina (SI) </arbiter>
 <spectators> 35923 </spectators>
 <yellow_card team="NL"> v. Bommel </yellow_card>
 <yellow_card team="DK"> S. Poulsen, Kvist </yellow_card>
@@ -127,7 +127,7 @@ Krohn-Dehli, Bendtner
 <chronological>
 <data min="72"> 1-0 G&oacute;mez </data>
 </chronological>
-<arbiter> Lannoy (Fra) </arbiter>
+<arbiter> Lannoy (FR) </arbiter>
 <spectators> 32990 </spectators>
 <yellow_card team="DE"> Badstuber, Boateng </yellow_card>
 <yellow_card team="PT"> H&eacute;lder, Coentr&atilde;o </yellow_card>
@@ -154,7 +154,7 @@ Veloso, Moutinho, Nani, H&eacute;lder (Oliveira/70), Ronaldo
 <data min="38"> 0-2 G&oacute;mez </data>
 <data min="73"> 1-2 v. Persie </data>
 </chronological>
-<arbiter> Eriksson (Zwe) </arbiter>
+<arbiter> Eriksson (SE) </arbiter>
 <spectators> 37750 </spectators>
 <yellow_card team="NL"> N. de Jong, Willems </yellow_card>
 <yellow_card team="DE"> Boateng </yellow_card>

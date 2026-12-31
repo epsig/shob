@@ -25,7 +25,7 @@
 <groupA>
 <CH_CZ>
 <stats>
-<arbiter> Rosetti (Ita) </arbiter>
+<arbiter> Rosetti (IT) </arbiter>
 <spectators> 39730 </spectators>
 <line_up team="CH">
 Benaglio, Lichtsteiner
@@ -43,7 +43,7 @@ Pla il, Koller (Sverkos/56)
 </CH_CZ>
 <PT_TR>
 <stats>
-<arbiter> Fandel (Dui) </arbiter>
+<arbiter> Fandel (DE) </arbiter>
 <spectators> 29106 </spectators>
 <line_up team="PT">
 Ricardo, Bosingwa, Pepe,
@@ -60,7 +60,7 @@ Nihat, Tuncay
 </PT_TR>
 <CZ_PT>
 <stats>
-<arbiter> Vassaras (Gri) </arbiter>
+<arbiter> Vassaras (GR) </arbiter>
 <spectators> 29016 </spectators>
 <line_up team="CZ">
 Cech, Grygera, Ujfalusi,
@@ -78,7 +78,7 @@ Moutinho (Meira/75), Sim&atilde;o (Quaresma/
 </CZ_PT>
 <CH_TR>
 <stats>
-<arbiter> Michel (Slw) </arbiter>
+<arbiter> Michel (SK) </arbiter>
 <spectators> 39730 </spectators>
 </stats>
 </CH_TR>

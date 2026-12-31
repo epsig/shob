@@ -15,7 +15,7 @@
 <stats>
 <spectators> 45000 </spectators>
 <stadium> Salvador </stadium>
-<arbiter> Rizzoli (Ita) </arbiter>
+<arbiter> Rizzoli (IT) </arbiter>
 <chronological>
  <data min="27"> 1-0 Xabi Alonso (p) </data>
  <data min="44"> 1-1 van Persie </data>
@@ -30,7 +30,7 @@
 <stats>
 <spectators> 42877 </spectators>
 <stadium> Porto Alegre </stadium>
-<arbiter> Haimoudi (Alg) </arbiter>
+<arbiter> Haimoudi (DZ) </arbiter>
 <chronological>
  <data min="20"> 0-1 Robben </data>
  <data min="21"> 1-1 Cahill </data>
@@ -46,7 +46,7 @@
 <stats>
 <spectators> 62996 </spectators>
 <stadium> Sao Paulo </stadium>
-<arbiter> Gassama (Gam) </arbiter>
+<arbiter> Gassama (GM) </arbiter>
 <yellow_card team="NL"> Blind </yellow_card>
 <yellow_card team="CL"> Silva </yellow_card>
 <chronological>
@@ -61,7 +61,7 @@
 <stats>
 <spectators> 51081 </spectators>
 <stadium> Salvador </stadium>
-<arbiter> Mazic (Ser) </arbiter>
+<arbiter> Mazic (CS) </arbiter>
 <chronological>
  <data min="12"> 1-0 M&uuml;ller (p) </data>
  <data min="32"> 2-0 Hummels </data>
@@ -77,7 +77,7 @@
 <stats>
 <spectators> 51003 </spectators>
 <stadium> Salvador </stadium>
-<arbiter> Kuipers (Ned) </arbiter>
+<arbiter> Kuipers (NL) </arbiter>
 <chronological>
  <data min="17"> 0-1 Giroud </data>
  <data min="18"> 0-2 Matuidi </data>
@@ -97,7 +97,7 @@
 <NL_MX>
 <stats>
 <stadium> Fortaleza </stadium>
-<arbiter> Proenca (Por) </arbiter>
+<arbiter> Proenca (PT) </arbiter>
 <spectators> 58817 </spectators>
 <chronological>
  <data min="48"> 0-1 Dos Santos </data>
@@ -120,7 +120,7 @@ Herrera, Salcido, Guardado, Peralta
 <NL_CR>
 <stats>
 <stadium> Salvador </stadium>
-<arbiter> Irmatov (Oez) </arbiter>
+<arbiter> Irmatov (UZ) </arbiter>
 <spectators> 51179 </spectators>
 <chronological>
 </chronological>
@@ -143,7 +143,7 @@ Acosta, Gonz&aacute;lez, Umana, D&iacute;az, Ruiz, Tejeda
 <BR_DE>
 <stats>
 <stadium> Belo Horizonte </stadium> dinsdag:
-<arbiter> Rodríez (Mex) </arbiter>
+<arbiter> Rodríez (MX) </arbiter>
 <spectators> 58141 </spectators>
 BRAZILI&euml;         1 DUITSLAND         7
 <chronological>
@@ -162,7 +162,7 @@ BRAZILI&euml;         1 DUITSLAND         7
 <stats>
 <wns_short> 2-4 </wns_short>
 <stadium> Sao Paulo </stadium> woensdag
-<arbiter> Çkir (Tur) </arbiter>
+<arbiter> Çkir (TR) </arbiter>
 <spectators> 63267 </spectators>
 </stats>
 </NL_AR>
@@ -171,7 +171,7 @@ BRAZILI&euml;         1 DUITSLAND         7
 <BR_NL>
 <stats>
 <stadium> Bras&iacute;lia </stadium> zaterdag:
-<arbiter> Haimoudi (Alg) </arbiter>
+<arbiter> Haimoudi (DZ) </arbiter>
 <spectators> 68034 </spectators>
 <chronological>
  <data min="3"> 0-1 van Persie (p) </data>
@@ -196,7 +196,7 @@ Cillessen (Vorm/90+3), Kuijt, De Vrij, Vlaar, Martins Indi, Blind
 <chronological>
  <data min="113"> 1-0 G&ouml;tze </data>
 </chronological>
-<arbiter> Rizzoli (Ita) </arbiter>
+<arbiter> Rizzoli (IT) </arbiter>
 <spectators> 74738 </spectators>
 </stats>
 </DE_AR>

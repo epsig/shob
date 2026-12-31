@@ -37,7 +37,7 @@
  <data min="55"> 1-0 Tshabalala </data>
  <data min="79"> 1-1 M&aacute;rquez </data>
 </chronological>
-<arbiter> Irmatov (Oez) </arbiter>
+<arbiter> Irmatov (UZ) </arbiter>
 <spectators> 84490 </spectators>
 <yellow_card team="ZA"> Dikgacoi, Masilela </yellow_card>
 <yellow_card team="MX"> Ju&aacute;rez, Torrado </yellow_card>
@@ -63,7 +63,7 @@ M&aacute;rquez, Torrado, Dos Santos, Franco
 <chronological>
  <data min="81"> Rood: Lodeiro (2xg) </data>
 </chronological>
-<arbiter> Nishimura (Jap) </arbiter>
+<arbiter> Nishimura (JP) </arbiter>
 <spectators> 64100 </spectators>
 Geel: Victorino,    Evra, Rib&eacute;ry,
 Lugano              Toulalan
@@ -91,7 +91,7 @@ Diaby, Govou (Gignac/85), Anelka (Henry/72), Rib&eacute;ry
  <data min="80"> 0-2 Forl&aacute;n (pen)</data>
  <data min="90+5"> 0-3 A. Pereira </data>
 </chronological>
-<arbiter> Busacca (Zwi) </arbiter>
+<arbiter> Busacca (SE) </arbiter>
 <spectators> 42658 </spectators>
 <yellow_card team="ZA"> Pienaar, Dikgacoi </yellow_card>
 <line_up team="ZA">
@@ -117,7 +117,7 @@ A. Pereira, Suarez, Cavani (S. Fern&aacute;ndez/89)
  <data min="64"> 0-1 Hern&aacute;ndez </data>
  <data min="79"> 0-2 Blanco (pen) </data>
 </chronological>
-<arbiter> Al Ghamdi (Sau) </arbiter>
+<arbiter> Al Ghamdi (SA) </arbiter>
 <spectators> 35370 </spectators>
 <yellow_card team="FR"> Toulalan, Abidal </yellow_card>
 <yellow_card team="MX">
@@ -139,7 +139,7 @@ Dos Santos, Franco (Blanco/62), Vela (Barrera/32) </line_up>
 <chronological>
  <data min="43"> 0-1 Suarez </data>
 </chronological>
-<arbiter> Kassai (Hon) </arbiter>
+<arbiter> Kassai (HU) </arbiter>
 <spectators> 33425 </spectators>
 <yellow_card team="MX"> Hern&aacute;ndez, Castro </yellow_card>
 <yellow_card team="UY"> Fucile </yellow_card>
@@ -165,7 +165,7 @@ Suarez (A. Fern&aacute;ndez/85), Cavani </line_up>
  <data min="37"> 0-2 Mphela </data>
  <data min="70"> 1-2 Malouda </data>
 </chronological>
-<arbiter> Ruiz (Col) </arbiter>
+<arbiter> Ruiz (CO) </arbiter>
 <spectators> 39415 </spectators>
 <yellow_card team="FR"> Diaby </yellow_card>
 <line_up team="FR">
@@ -189,7 +189,7 @@ Pienaar, Sibaya, Tshabalala, Mphela </line_up>
  <data min="7"> 1-0 Lee Jung-soo </data>
  <data min="52"> 2-0 Park Ji-sung </data>
 </chronological>
-<arbiter> Hester (NZl) </arbiter>
+<arbiter> Hester (NZ) </arbiter>
 <spectators> 31513 </spectators>
 <yellow_card team="GR"> Torosidis </yellow_card>
 <line_up team="KR">
@@ -218,7 +218,7 @@ Charisteas (Kapetanos/61)
 <chronological>
  <data min="6"> 1-0 Heinze </data>
 </chronological>
-<arbiter> Stark (Dui) </arbiter>
+<arbiter> Stark (DE) </arbiter>
 <spectators> 55686 </spectators>
 <yellow_card team="AR"> Guti&eacute;rrez </yellow_card>
 <yellow_card team="NG"> Haruna </yellow_card>
@@ -249,7 +249,7 @@ Obinna (Martins/52), Yakubu, Obasi
  <data min="76"> 3-1 Higua&iacute;n </data>
  <data min="80"> 4-1 Higua&iacute;n </data>
 </chronological>
-<arbiter> De Bleeckere (Bel) </arbiter>
+<arbiter> De Bleeckere (BE) </arbiter>
 <spectators> 82174 </spectators>
 <yellow_card team="KR"> Yeom Ki-hun, Lee Chung-yong </yellow_card>
 <yellow_card team="AR"> Guti&eacute;rrez Mascherano, Heinze </yellow_card>
@@ -279,7 +279,7 @@ Yeom Ki-hun, Park Chu-young (Lee Dong-gook/82)
  <data min="44"> 1-1 Salpingidis </data>
  <data min="71"> 2-1 Torosidis </data>
 </chronological>
-<arbiter> Ruiz (Col) </arbiter>
+<arbiter> Ruiz (CO) </arbiter>
 <spectators> 31593 </spectators>
 <yellow_card team="ZA"> Papastathopoulos, Tziolis, Samaras </yellow_card>
 <yellow_card team="NG"> Obasi </yellow_card>
@@ -309,7 +309,7 @@ Yakubu
  <data min="49"> 1-2 Park Chu-young </data>
  <data min="69"> 2-2 Yakubu (pen) </data>
 </chronological>
-<arbiter> Benqueren&ccedil;a (Por) </arbiter>
+<arbiter> Benqueren&ccedil;a (PT) </arbiter>
 <spectators> 60000 </spectators>
 <yellow_card team="NG"> Enyeama, Obasi, Ayila </yellow_card>
 <yellow_card team="KR"> Kim Nam-il </yellow_card>
@@ -333,7 +333,7 @@ Park Ji-sung, Kim Jung-woo, Yeom Ki-hun (Kim Nam-il/64), Park Chu-young
  <data min="77"> 0-1 Demichelis </data>
  <data min="89"> 0-2 Palermo </data>
 </chronological>
-<arbiter> Irmatov (Oez) </arbiter>
+<arbiter> Irmatov (UZ) </arbiter>
 <spectators> 35000 </spectators>
 <yellow_card team="GR"> Katsouranis </yellow_card>
 <yellow_card team="AR"> Bolatti </yellow_card>
@@ -357,7 +357,7 @@ Ag&uuml;ero (Pastore/77), Milito (Palermo/80) </line_up>
  <data min="4"> 1-0 Gerrard </data>
  <data min="40"> 1-1 Dempsey </data>
 </chronological>
-<arbiter> Simon (Bra) </arbiter>
+<arbiter> Simon (BR) </arbiter>
 <spectators> 38646 </spectators>
 <yellow_card team="ENG"> Geel: Milner, Carragher, Gerrard </yellow_card>
 <yellow_card team="US"> Cherundolo, DeMerit, Findley </yellow_card>
@@ -378,7 +378,7 @@ Bradley, Dempsey, Altidore (Holden/86), Findley (Buddle/77) </line_up>
  <data mio="73"> Rood: Ghezzal (2xg) </data>
  <data mio="79"> 0-1 Koren </data>
 </chronological>
-<arbiter> Batres (Gua) </arbiter>
+<arbiter> Batres (GT) </arbiter>
 <spectators> 30325 </spectators>
 <yellow_card team="DZ"> Yebda </yellow_card>
 <yellow_card team="SI"> Radosavljevic, Komac </yellow_card>
@@ -401,7 +401,7 @@ S. Handanovic, Brecko, Suler, Cesar, Jokic, Kirm, Koren, Radosavljevic
  <data min="48"> 2-1 Donovan  </data>
  <data min="82"> 2-2 Bradley </data>
 </chronological>
-<arbiter> Coulibaly (Mli) </arbiter>
+<arbiter> Coulibaly (ML) </arbiter>
 <spectators> 45573 </spectators>
 <yellow_card team="SI"> Cesar, Suler, Kirm, Jokic </yellow_card>
 <yellow_card team="US"> Findley </yellow_card>
@@ -420,7 +420,7 @@ Dempsey, Findley (Feilhaber/46), Altidore </line_up>
 <stadium> Kaapstad </stadium>
 <itdate> 20100618 </itdate> <dow> vrijdag </dow>
 <final_result> Engeland - Algerije 0-0 </final_result>
-<arbiter> Irmatov (Oez) </arbiter>
+<arbiter> Irmatov (UZ) </arbiter>
 <spectators> 64100 </spectators>
 <yellow_card team="ENG"> Carragher </yellow_card>
 <yellow_card team="DZ"> Lacen </yellow_card>
@@ -442,7 +442,7 @@ Belhadj, Boudebouz (Abdoun/74), Matmour, Ziani (Gu&eacute;dioura/81)
 <chronological>
  <data min="23"> 0-1 Defoe </data>
 </chronological>
-<arbiter> Stark (Dui) </arbiter>
+<arbiter> Stark (DE) </arbiter>
 <spectators> 36893 </spectators>
 <yellow_card team="SI"> Jokic, Birsa, Dedic </yellow_card>
 <yellow_card team="ENG"> Johnson </yellow_card>
@@ -463,7 +463,7 @@ Rooney (J. Cole/72), Defoe (Heskey/86) </line_up>
  <data min="90+1"> 1-0 Donovan </data>
  <data min="90+3"> Rood: Yahia (2xg) (DZ) </data>
 </chronological>
-<arbiter> De Bleeckere (Bel) </arbiter>
+<arbiter> De Bleeckere (BE) </arbiter>
 <spectators> 35827 </spectators>
 <yellow_card team="US"> Altidore, Beasley </yellow_card>
 <yellow_card team="DZ"> Yebda, Lacen </yellow_card>
@@ -486,7 +486,7 @@ Djebbour (Ghezzal/66), Matmour (Sa&iuml;fi/85), Ziani (Gu&eacute;dioura/69) </li
  <data min="74"> Rood: Lukovic (2xg) (RS) </data>
  <data min="84"> Gyan (pen) </data>
 </chronological>
-<arbiter> Baldassi (Arg) </arbiter>
+<arbiter> Baldassi (AR) </arbiter>
 <spectators> 38833 </spectators>
 <yellow_card team="RS"> Zigic, Kuzmanovic </yellow_card>
 <yellow_card team="GH"> Vorsah, Tagoe </yellow_card>
@@ -507,7 +507,7 @@ A. Ayew, Gyan (Owusu-Abeyie/90+3)
 <DE_AU>
 <stats>
 <itdate> 20100613 </itdate> <dow> zondag </dow>
-<arbiter> Rodriguez (Mex) </arbiter>
+<arbiter> Rodriguez (MX) </arbiter>
 <spectators> 62660 </spectators>
 <line_up team="DE">
 Neuer, Lahm, Mertesacker,
@@ -533,7 +533,7 @@ Garcia (Roekavytsja/64), Cahill
  <data min="38"> 0-1 Jovanovic </data>
  <data min="60"> Podolski (DE) mist pen. </data>
 </chronological>
-<arbiter> Undiano Mallenco, Sp </arbiter>
+<arbiter> Undiano Mallenco (ES) </arbiter>
 <spectators> 38294 </spectators>
 <yellow_card team="DE"> Khedira, Lahm, Schweinsteiger </yellow_card>
 <yellow_card team="RS"> Ivanovic, Kolarov, Subotic, Vidic </yellow_card>
@@ -575,7 +575,7 @@ WEDSTRIJDVERLOOP
  <data min="46"> 1-0 Agger (ed) </data>
  <data min="85"> 2-0 Dirk Kuyt </data>
 </chronological>
-<arbiter> Lannoy (Fra) </arbiter>
+<arbiter> Lannoy (FR) </arbiter>
 <spectators> 83465 </spectators>
 <yellow_card team="NL"> De Jong, v. Persie </yellow_card>
 <yellow_card team="DK"> Kj&aelig;r </yellow_card>
@@ -593,7 +593,7 @@ T. S&oslash;rensen, Jacobsen, Kj&aelig;r, Agger, S. Poulsen, Kahlenberg
 <stats>
 <stadium> Bloemfontein </stadium>
 <itdate> 20100614 </itdate> <dow> maandag </dow>
-<arbiter> Benqueren&ccedil;a (Por) </arbiter>
+<arbiter> Benqueren&ccedil;a (PT) </arbiter>
 <spectators> 30620 </spectators>
 <line_up team="JP">
 Kawashima, Komano, Nakazawa,
@@ -617,7 +617,7 @@ Choupo-Moting (Idrissou/75)
 <chronological>
  <data min="53"> 1-0 Wesley Sneijder </data>
 </chronological>
-<arbiter> Baldassi (Arg) </arbiter>
+<arbiter> Baldassi (AR) </arbiter>
 <spectators> 62010 </spectators>
 <yellow_card team="NL"> v. d. Wiel </yellow_card>
 <line_up team="NL"> Stekelenburg, v. d. Wiel,
@@ -639,7 +639,7 @@ Endo, Matsui (S. Nakamura/64), Honda, Okubo (Tamada/77) </line_up>
 <data min="33"> 1-1 Bendtner </data>
 <data min="61"> 1-2 Rommedahl </data>
 </chronological>
-<arbiter> Larrionda (Uru) </arbiter>
+<arbiter> Larrionda (UY) </arbiter>
 <spectators> 38074 </spectators>
 <yellow_card team="CM"> Bassong, M'Bia </yellow_card>
 <yellow_card team="DK"> T. S&oslash;rensen, Kj&aelig;r </yellow_card>
@@ -667,7 +667,7 @@ Denemarken - Japan 1-3
  <data min="81"> 1-2 Tomasson (rebound pen.) </data>
  <data min="87"> 1-3 Okazaki </data>
 </chronological>
-<arbiter> Damon (ZAf) </arbiter>
+<arbiter> Damon (ZA) </arbiter>
 <spectators> 27967 </spectators>
 <yellow_card team="DK"> Kr&oslash;ldrup, C. Poulsen, Bendtner </yellow_card>
 <yellow_card team="JP"> Endo, Nagatomo </yellow_card>
@@ -691,7 +691,7 @@ Kawashima, Komano, Nakazawa, Tanaka, Nagatomo, Abe, Hasebe, Endo
  <data min="65"> 1-1 Eto'o (pen) </data>
  <data min="83"> 1-2 Klaas-Jan Huntelaar </data>
 </chronological>
-<arbiter> Pozo (Chl) </arbiter>
+<arbiter> Pozo (CL) </arbiter>
 <spectators> 63093 </spectators>
 <yellow_card team="CM"> N'Koulou, M'Bia </yellow_card>
 <yellow_card team="NL"> Kuijt, v. d. Vaart, v. Bronckhorst </yellow_card>
@@ -714,7 +714,7 @@ v. d. Vaart (Robben/73), v. Persie (Huntelaar/59) </line_up>
 <stats>
 <stadium> Kaapstad </stadium>
 <itdate> 20100614 </itdate> <dow> maandag </dow>
-<arbiter> Archundia (Mex) </arbiter>
+<arbiter> Archundia (MX) </arbiter>
 <spectators> 65000 </spectators>
 <line_up team="IT">
 Buffon (Marchetti/46),
@@ -734,7 +734,7 @@ Barrios (Cardozo/76)
 <NZ_SK>
 <stats>
 <itdate> 20100615 </itdate> <dow> dinsdag </dow>
-<arbiter> Damon (ZAf) </arbiter>
+<arbiter> Damon (ZA) </arbiter>
 <spectators> 23871 </spectators>
 <line_up team="NZ">
 Paston, Reid, Nelsen,
@@ -761,7 +761,7 @@ Slowakije - Paraguay 0-2
  <data min="27"> 0-1 Vera </data>
  <data min="86"> 0-2 Riveros </data>
 </chronological>
-<arbiter> Maillet (Sey) </arbiter>
+<arbiter> Maillet (SC) </arbiter>
 <spectators> 26643 </spectators>
 <yellow_card team="PY"> Vera </yellow_card>
 <yellow_card team="SK"> Durica, Sest&aacute;k, Weiss </yellow_card>
@@ -784,7 +784,7 @@ V. Caceres, Riveros, Santa Cruz, Barrios (Cardozo/82), Valdez (Torres/68)
  <data min="7"> 0-1 Smeltz </data>
  <data min="29"> 1-1 Iaquinta (pen) </data>
 </chronological>
-<arbiter> Batres (Gua) </arbiter>
+<arbiter> Batres (GT) </arbiter>
 <spectators> 38229 </spectators>
 <yellow_card team="NZ"> Fallon, Smith, Nelsen </yellow_card>
 <line_up team="IT">
@@ -803,7 +803,7 @@ Smeltz, Fallon (Wood/63) </line_up>
 <stadium> Polokwane </stadium>
 <dow> donderdag </dow>
 <final_result> Paraguay - Nieuw-Zeeland 0-0 </final_result>
-<arbiter> Nishimura (Jap) </arbiter>
+<arbiter> Nishimura (JP) </arbiter>
 <spectators> 34850 </spectators>
 <yellow_card team="PY"> V. Caceres, Santa Cruz </yellow_card>
 <yellow_card team="NZ"> Nelsen </yellow_card>
@@ -820,7 +820,7 @@ Paston, Reid, Elliott, Nelsen, Vicelich, Smith, Bertos, Killen
 <CI_PT>
 <stats>
 <itdate> 20100615 </itdate> <dow> dinsdag </dow>
-<arbiter> Larrionda (Uru) </arbiter>
+<arbiter> Larrionda (UY) </arbiter>
 <spectators> 37034 </spectators>
 <line_up team="CI">
 Barry, Demel, K. Tour&eacute;, Zokora,
@@ -844,7 +844,7 @@ Liedson, Danny (Sim&atilde;o/55)
  <data min="72"> 2-0 Elano </data>
  <data min="89"> 2-1 Ji Yun-nam </data>
 </chronological>
-<arbiter> Kassai (Hon) </arbiter>
+<arbiter> Kassai (HU) </arbiter>
 <spectators> 54331 </spectators>
 <line_up team="BR">
 J&uacute;lio C&eacute;sar, Maicon, L&uacute;cio,
@@ -874,7 +874,7 @@ Jong Tae-se
  <data min="79"> 3-1 Drogba </data>
  <data min="88"> 3-1 Rood: Kak&aacute; (BR) (2xg) </data>
 </chronological>
-<arbiter> Lannoy (Fra) </arbiter>
+<arbiter> Lannoy (FR) </arbiter>
 <spectators> 84455 </spectators>
 <yellow_card team="CI">
 Ti&eacute;n&eacute;, Ke&iuml;ta, Tiot&eacute; </yellow_card>
@@ -903,7 +903,7 @@ Dindane (Gervinho/54), Drogba, Kalou, (Ke&iuml;ta/68) </line_up>
  <data min="87"> 6-0 Ronaldo </data>
  <data min="89"> 7-0 Tiago </data>
 </chronological>
-<arbiter> Pozo (Chl) </arbiter>
+<arbiter> Pozo (CL) </arbiter>
 <spectators> 63644 </spectators>
 <yellow_card team="PT"> Mendes, Almeida </yellow_card>
 <yellow_card team="KP"> Pak Chol-jin, Hong Young-jo </yellow_card>
@@ -929,7 +929,7 @@ Jong Tae-se </line_up>
  <data min="20"> 0-2 Romaric </data>
  <data min="82"> 0-3 Kalou </data>
 </chronological>
-<arbiter> Undiano (Spa) </arbiter>
+<arbiter> Undiano (ES) </arbiter>
 <spectators> 34763 </spectators>
 <line_up team="KP">
 Ri Myong-guk, Cha Jong-hyok, Pak Chol-jin, Ri Jun-il,
@@ -948,7 +948,7 @@ Tiot&eacute;, Ke&iuml;ta (Kalou/64), Drogba, Gervinho
 <stadium> Durban </stadium>
 <itdate> 20100625 (16:00h) </itdate> <dow> vrijdag </dow>
 <final_result> Portugal - Brazili&euml; 0-0 </final_result>
-<arbiter> Archundia (Mex) </arbiter>
+<arbiter> Archundia (MX) </arbiter>
 <spectators> 62712 </spectators>
 <yellow_card team="PT"> Duda, Tiago, Pepe, Coentr&atilde;o </yellow_card>
 <yellow_card team="BR"> Fabiano, Juan, Melo </yellow_card>
@@ -974,7 +974,7 @@ Fabiano (Grafite/85) </line_up>
 <chronological>
  <data min="34"> 0-1 Beausejour </data>
 </chronological>
-<arbiter> Maillet (Sey) </arbiter>
+<arbiter> Maillet (SC) </arbiter>
 <spectators> 32664 </spectators>
 <yellow_card team="HN"> W. Palacios </yellow_card>
 <yellow_card team="CL"> Carmona, Fern&aacute;ndez </yellow_card>
@@ -1000,7 +1000,7 @@ Carmona, Fern&aacute;ndez, S&aacute;nchez, Vald&iacute;via
 <chronological>
  <data min="52"> 0-1 Fernandes </data>
 </chronological>
-<arbiter> Webb (Eng) </arbiter>
+<arbiter> Webb (ENG) </arbiter>
 <spectators> 62453 </spectators>
 <yellow_card team="CH"> Grichting, Ziegler, Benaglio, Yakin </yellow_card>
 <line_up team="ES">
@@ -1022,7 +1022,7 @@ Huggel, Fernandes, Derdiyok (Yakin/79), N'Kufo </line_up>
  <data min="31"> Rood: Behrami (CH) </data>
  <data min="75"> Gonz&aacute;lez </data>
 </chronological>
-<arbiter> Al Ghamdi (Sau) </arbiter>
+<arbiter> Al Ghamdi (SA) </arbiter>
 <spectators> 34872 </spectators>
 <yellow_card team="CL">
 Suazo, Carmona, Ponce, Fern&aacute;ndez, Medel, Vald&iacute;via </yellow_card>
@@ -1046,7 +1046,7 @@ Inler, Huggel, Fernandes (Bunjaku/77), Frei (Barnetta/42), N'Kufo (Derdiyok/68) 
  <data min="51"> 2-0 Villa </data>
  <data min="62"> Villa (ES) mist pen. </data>
 </chronological>
-<arbiter> Nishimura (Jap) </arbiter>
+<arbiter> Nishimura (JP) </arbiter>
 <spectators> 54386 </spectators>
 <yellow_card team="HN"> Turcios, Izaguirre </yellow_card>
 <line_up team="ES">
@@ -1069,7 +1069,7 @@ Turcios (N&uacute;&ntilde;ez/63), W. Palacios, Mart&iacute;nez, Guevara, Espinoz
  <data min="37"> Rood: Estrada (CL,2xg) </data>
  <data min="47"> 1-2 Millar </data>
 </chronological>
-<arbiter> Rodriguez (Mex) </arbiter>
+<arbiter> Rodriguez (MX) </arbiter>
 <spectators> 41958 </spectators>
 <yellow_card team="CL"> Medel, Ponce </yellow_card>
 <line_up team="CL">
@@ -1089,7 +1089,7 @@ Xabi Alonso (Mart&iacute;nez/73), Villa, Torres
 <stadium> Bloemfontein </stadium>
 <itdate> 20100626 (20:30h) </itdate> <dow> vrijdag </dow>
 <final_result> Zwitserland - Honduras 0-0 </final_result>
-<arbiter> Baldassi (Arg) </arbiter>
+<arbiter> Baldassi (AR) </arbiter>
 <spectators> 28042 </spectators>
 <yellow_card team="CH"> Fernandes </yellow_card>
 <yellow_card team="HN"> Thomas, Suazo, Ch&aacute;vez, W. Palacios </yellow_card>
@@ -1118,7 +1118,7 @@ Thomas, N&uacute;&ntilde;ez (Mart&iacute;nez/67), Je. Palacios
  <data min="68"> 1-1 Lee Chung-yong </data>
  <data min="80"> 2-1 Suarez </data>
 </chronological>
-<arbiter> Stark (Dui) </arbiter>
+<arbiter> Stark (DE) </arbiter>
 <spectators> 30597 </spectators>
 <yellow_card team="KR"> Kim Jung-woo, Cha Doo-ri, Cho Yong-hyung </yellow_card>
 <line_up team="UY">
@@ -1142,7 +1142,7 @@ Park Ji-sung </line_up>
  <data min="62"> 1-1 Donovan (pen) </data>
  <data min="93"> 1-2 Gyan </data>
 </chronological>
-<arbiter> Kassai (Hon) </arbiter>
+<arbiter> Kassai (HU) </arbiter>
 <spectators> 34976 </spectators>
 <yellow_card team="US"> Clark, Cherundolo, Bocanegra </yellow_card>
 <yellow_card team="GH"> Jon. Mensah, A. Ayew </yellow_card>
@@ -1168,7 +1168,7 @@ Kingson, Paintsil, Jon. Mensah, Joh. Mensah, Sarpei (Addy/73), Inkoom
  <data min="67"> 3-1 M&uuml;ller </data>
  <data min="70"> 4-1 M&uuml;ller </data>
 </chronological>
-<arbiter> Larrionda (Uru) </arbiter>
+<arbiter> Larrionda (UY) </arbiter>
 <spectators> 40510 </spectators>
 <yellow_card team="DE"> Friedrich </yellow_card>
 <yellow_card team="ENG"> Johnson </yellow_card>
@@ -1193,7 +1193,7 @@ Lampard, Gerrard, Rooney, Defoe (Heskey/71) </line_up>
  <data min="52"> 3-0 T&eacute;vez </data>
  <data min="71"> 3-1 Hern&aacute;ndez </data>
 </chronological>
-<arbiter> Rosetti (Ita) </arbiter>
+<arbiter> Rosetti (IT) </arbiter>
 <spectators> 84377 </spectators>
 <yellow_card team="MX"> M&aacute;rquez </yellow_card>
 <line_up team="AR">
@@ -1218,7 +1218,7 @@ Nederland - Slowakije 2-1
  <data min="84"> 2-0 Wesley Sneijder </data>
  <data min="90+4"> 2-1 Vittek (pen) </data>
 </chronological>
-<arbiter> Undiano (Spa) </arbiter>
+<arbiter> Undiano (ES) </arbiter>
 <spectators> 61962 </spectators>
 <yellow_card team="NL"> Robben, Stekelenburg </yellow_card>
 <yellow_card team="SK"> Kucka, Kop&uacute;nek, Skrtel </yellow_card>
@@ -1243,7 +1243,7 @@ Hams&iacute;k (Sapara/87), Weiss, Jendrisek
  <data min="38"> 2-0 Fabiano </data>
  <data min="59"> 3-0 Robinho </data>
 </chronological>
-<arbiter> Webb (Eng) </arbiter>
+<arbiter> Webb (ENG) </arbiter>
 <spectators> 54096 </spectators>
 <yellow_card team="BR"> Kak&aacute;, Ramires </yellow_card>
 <yellow_card team="CL"> Vidal, Fuentes, Millar </yellow_card>
@@ -1267,7 +1267,7 @@ Gonz&aacute;lez (Vald&iacute;via/46) </line_up>
 Paraguay - Japan 0-0
  (Paraguay wint na strafschoppen: 5-3)
 </final_result>
-<arbiter> De Bleeckere (Bel) </arbiter>
+<arbiter> De Bleeckere (BE) </arbiter>
 <spectators> 36742 </spectators>
 <yellow_card team="PY"> Riveros </yellow_card>
 <yellow_card team="JP"> Matsui, Nagatomo, Honda, Endo </yellow_card>
@@ -1289,7 +1289,7 @@ Okubo (Tamada/106) </line_up>
  <data min="63"> 1-0 Villa </data>
  <data min="89"> Rood: Costa (PT) </data>
 </chronological>
-<arbiter> Baldassi (Arg) </arbiter>
+<arbiter> Baldassi (AR) </arbiter>
 <spectators> 62955 </spectators>
 <yellow_card team="ES"> Xabi Alonso </yellow_card>
 <yellow_card team="PT"> Tiago </yellow_card>
@@ -1316,7 +1316,7 @@ Meireles, Ronaldo, Almeida (Danny/59), Sim&atilde;o (Liedson/72)
  <data min="68"> 2-1 Wesley Sneijder </data>
  <data min="73"> Rood: Melo </data>
 </chronological>
-<arbiter> Nishimura (Jap) </arbiter>
+<arbiter> Nishimura (JP) </arbiter>
 <spectators> 40186 </spectators>
 <yellow_card team="NL">
 Heitinga, v. d. Wiel, De Jong, Ooijer </yellow_card>
@@ -1342,7 +1342,7 @@ Fabiano (Nilmar/77), Robinho </line_up>
  <data min="120+1"> Rood: Suarez </data>
  <data min="120+2"> Bijz: Gyan mist pen. </data>
 </chronological>
-<arbiter> Benqueren&ccedil;a (Por) </arbiter>
+<arbiter> Benqueren&ccedil;a (PT) </arbiter>
 <spectators> 84017 </spectators>
 <yellow_card team="UY"> Fucile, Ar&eacute;valo, P&eacute;rez </yellow_card>
 <yellow_card team="GH"> Paintsil, Sarpei, Joh. Mensah </yellow_card>
@@ -1366,7 +1366,7 @@ K. Boateng, Inkoom (Appiah/74), Gyan, Muntari (Adiyiah/88) </line_up>
 <data min="74"> 0-3 Friedrich </data>
 <data min="89"> 0-4 Klose </data>
 </chronological>
-<arbiter> Irmatov (Oez) </arbiter>
+<arbiter> Irmatov (UZ) </arbiter>
 <spectators> 64100 </spectators>
 <yellow_card team="AR"> Otamendi, Mascherano </yellow_card>
 <yellow_card team="DE"> M&uuml;ller </yellow_card>
@@ -1390,7 +1390,7 @@ Neuer, Lahm, Mertesacker, Friedrich, Boateng (Jansen/72), M&uuml;ller
  <data min="61"> Xabi Alonso mist pen. (ES) </data>
  <data min="83"> 0-1 Villa </data>
 </chronological>
-<arbiter> Batres (Gua) </arbiter>
+<arbiter> Batres (GT) </arbiter>
 <spectators> 55359 </spectators>
 <yellow_card team="PY"> Alcaraz, V. Caceres, Morel, Santana </yellow_card>
 <yellow_card team="ES"> Piqu&eacute;, Busquets </yellow_card>
@@ -1418,7 +1418,7 @@ Villa, Torres (F&aacute;bregas/56) </line_up>
  <data min="73"> 1-3 Arjen Robben </data>
  <data min="90+2"> 2-3 M. Pereira </data>
 </chronological>
-<arbiter> Irmatov (Oez) </arbiter>
+<arbiter> Irmatov (UZ) </arbiter>
 <spectators> 62479 </spectators>
 <yellow_card team="UY"> M. Pereira, C&aacute;ceres </yellow_card>
 <yellow_card team="NL"> Sneijder, Boulahrouz, v. Bommel </yellow_card>
@@ -1442,7 +1442,7 @@ Duitsland - Spanje 0-1
 <chronological>
  <data min="73"> 0-1 Puyol </data>
 </chronological>
-<arbiter> Kassai (Hon) </arbiter>
+<arbiter> Kassai (HU) </arbiter>
 <spectators> 60960 </spectators>
 <line_up team="DE">
 Neuer, Lahm, Mertesacker, Friedrich, Boateng (Jansen/52), Trochowski (Kroos/62),
@@ -1466,7 +1466,7 @@ Xabi Alonso (Marchena/90+3), Pedro (Silva/86), Villa (Torres/81) </line_up>
  <data min="56"> 2-2 Jansen </data>
  <data min="82"> 3-2 Khedira </data>
 </chronological>
-<arbiter> Archundia (Mex) </arbiter>
+<arbiter> Archundia (MX) </arbiter>
 <spectators> 36254 </spectators>
 <yellow_card team="UY"> P&eacute;rez </yellow_card>
 <yellow_card team="DE"> Aogo, Cacau, Friedrich </yellow_card>
@@ -1491,7 +1491,7 @@ Butt, Boateng, Mertesacker, Friedrich, Aogo, M&uuml;ller, Khedira,
  <data min="109"> Rood: Heitinga (2xg) (NL) </data>
  <data min="116"> 1-0 Iniesta </data>
 </chronological>
-<arbiter> Webb (Eng) </arbiter>
+<arbiter> Webb (ENG) </arbiter>
 <spectators> 84490 </spectators>
 <yellow_card team="NL"> v. Persie, v. Bommel, De Jong,
 v. Bronckhorst, Robben, v. d. Wiel, Mathijsen </yellow_card>

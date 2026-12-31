@@ -21,7 +21,7 @@
 <data min="55"> 3-2 Dzsudzs&aacute;k </data>
 <data min="62"> 3-3 Ronaldo </data>
 </chronological>
-<arbiter> Atkinson (Eng) </arbiter>
+<arbiter> Atkinson (ENG) </arbiter>
 <spectators>  55514 </spectators>
 </stats>
 </HU_PT>
@@ -40,7 +40,7 @@
 <data min="79"> 0-3 Hazard </data>
 <data min="90+1"> 0-4 Carrasco </data>
 </chronological>
-<arbiter> Mazic (Ser) </arbiter>
+<arbiter> Mazic (CS) </arbiter>
 <spectators> 30000</spectators>
 </stats>
 </HU_BE>
@@ -60,7 +60,7 @@
 <data min="59"> 5-1 Giroud </data>
 <data min="84"> 5-2 B. Bjarnason </data>
 </chronological>
-<arbiter> Kuipers (Ned) </arbiter>
+<arbiter> Kuipers (NL) </arbiter>
 <spectators> 75000 </spectators>
 </stats>
 </FR_IS>
@@ -75,7 +75,7 @@
 <data min="50"> 1-0 Ronaldo </data>
 <data min="53"> 2-0 Nani </data>
 </chronological>
-<arbiter> Eriksson (Zwe) </arbiter>
+<arbiter> Eriksson (SE) </arbiter>
 <spectators> 55679 </spectators>
 </stats>
 </PT_WALES>
@@ -88,7 +88,7 @@
 <data min="45+2"> 0-1 Griezmann (pen.) </data>
 <data min="72"> 0-2 Griezmann </data>
 </chronological>
-<arbiter> Rizzoli (Ita) </arbiter>
+<arbiter> Rizzoli (IT) </arbiter>
 <spectators> 64078 </spectators>
 </stats>
 </DE_FR>
@@ -102,7 +102,7 @@
 <chronological>
 <data min="109"> 1-0 &Eacute;der </data>
 </chronological>
-<arbiter> Clattenburg (Eng) </arbiter>
+<arbiter> Clattenburg (ENG) </arbiter>
 <spectators> 75868 </spectators>
 </stats>
 </PT_FR>
